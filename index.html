@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextOne - 目標達成サポート</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --accent-bg: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+      height: min(900px, calc(100dvh - 40px));
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0;
+        background: var(--card);
+      }
+      .app-shell {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .date-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .sync-pill:hover {
+      background: #f1f5f9;
+    }
+
+    .sync-pill.connected {
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .sync-pill.error {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    main {
+      flex: 1;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 16px;
+      }
+    }
+
+    .tab-content {
+      display: none;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ウェルカム＆今日の名言（1列） */
+    .welcome-banner {
+      width: 100%;
+      background: var(--accent-bg);
+      border: 1px solid #dbeafe;
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .welcome-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .welcome-greeting {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .btn-reroll {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #bfdbfe;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quote-display {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #1e293b;
+      font-weight: 500;
+    }
+
+    .quote-author {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* やること・お掃除1タスク表示共通 */
+    .home-task-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .template-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+    }
+
+    .task-card {
+      width: 100%;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      margin-bottom: 14px;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .task-card.cleaning-theme {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .task-step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .task-card.cleaning-theme .task-step-label {
+      color: var(--teal);
+    }
+
+    .task-title {
+      font-size: clamp(19px, 3vw, 24px);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 22px;
+      word-break: break-word;
+    }
+
+    .btn-complete {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-complete:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-complete.cleaning-btn {
+      background: var(--teal);
+    }
+
+    .btn-complete.cleaning-btn:hover {
+      background: var(--teal-hover);
+    }
+
+    .btn-complete:active {
+      transform: scale(0.98);
+    }
+
+    .progress-box {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.3s ease;
+    }
+
+    .home-sub-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-text {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .all-done-box {
+      width: 100%;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 24px 16px;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    /* MILESTONEエリア */
+    .milestone-section {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .milestone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .milestone-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .milestone-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .milestone-focus-card {
+      width: 100%;
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid var(--primary);
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.1);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-align: left;
+    }
+
+    .milestone-focus-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .milestone-focus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .focus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .milestone-div-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .milestone-focus-text {
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .milestone-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .milestone-sub-card {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .milestone-sub-card:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .milestone-sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .div-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .milestone-sub-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .milestone-sub-text {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .edit-icon {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    /* 事業部タブ（閲覧専用カード＋編集ボタン） */
+    .division-view-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .division-view-card.is-focus {
+      background: #f8fafc;
+    }
+
+    .division-view-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .division-view-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .division-view-milestone {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .btn-edit-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-edit-open:hover {
+      background: #f1f5f9;
+    }
+
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .color-dot-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot-btn.selected {
+      border-color: #0f172a;
+      transform: scale(1.15);
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* セクション共通 */
+    .section-divider {
+      border: none;
+      border-top: 2px dashed var(--border);
+      margin: 28px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .template-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .item-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .item-card.done-mark {
+      opacity: 0.6;
+      background: #f1f5f9;
+    }
+
+    .item-card-col {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .item-text {
+      flex: 1;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .mini-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .mini-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .mini-btn.danger {
+      color: #ef4444;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .input-row input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      width: auto;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .btn-small {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-small:hover {
+      background: var(--primary-hover);
+    }
+
+    /* カレンダー */
+    .cal-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0;
+      font-weight: 600;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .cal-day.selected {
+      border: 2px solid var(--primary);
+      background: #eff6ff;
+    }
+
+    .cal-day.today {
+      font-weight: 700;
+    }
+
+    .cal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 4px;
+    }
+
+    .day-editor {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .weekday-rules {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    /* モーダル（編集画面） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sync-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 下部ナビゲーション（4タブ） */
+    nav {
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 10px 4px;
+      border: none;
+      background: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 18px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header>
+    <div class="header-left">
+      <h1>NextOne</h1>
+      <div class="date-label" id="headerDate"></div>
+    </div>
+    <button class="sync-pill" id="openSyncBtn">
+      <span id="syncDot">☁️</span>
+      <span id="syncLabel">同期設定</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- 1. HOME画面 -->
+    <section id="tab-home" class="tab-content active">
+      <div id="welcomeBannerArea"></div>
+      <div class="home-task-area" id="homeTaskArea"></div>
+      <div class="milestone-section" id="homeMilestoneArea"></div>
+    </section>
+
+    <!-- 2. 事業部タブ（閲覧画面・編集ボタンで編集モーダルを開く） -->
+    <section id="tab-divisions" class="tab-content">
+      <div class="section-heading" style="margin-bottom:6px;">🎯 3つの事業部とMILESTONE</div>
+      <p class="section-sub">
+        「✎ 編集」をタップすると、事業部名・中間目標・カラー・重点設定を編集できます。
+      </p>
+      <div id="divisionsViewList"></div>
+    </section>
+
+    <!-- 3. 予定・テンプレタブ（上：カレンダー → 下：テンプレート） -->
+    <section id="tab-schedule" class="tab-content">
+      <!-- カレンダー -->
+      <div class="cal-wrapper">
+        <div class="section-heading" style="margin-bottom:12px;">📅 カレンダー連携</div>
+        <div class="cal-header">
+          <button class="mini-btn" id="prevMonthBtn">◀</button>
+          <strong id="calMonthLabel"></strong>
+          <button class="mini-btn" id="nextMonthBtn">▶</button>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="day-editor" id="dayEditor"></div>
+
+        <div class="section-title">基本の曜日ルール（自動適用）</div>
+        <div class="weekday-rules" id="weekdayRules"></div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- テンプレート管理 -->
+      <div>
+        <div class="section-heading" style="margin-bottom:12px;">📋 テンプレート管理</div>
+        <div class="template-pills" id="templatePills"></div>
+
+        <div class="input-row">
+          <input type="text" id="newTemplateName" placeholder="新しいテンプレート名（例：試験前日）" />
+          <button class="btn-small" id="addTemplateBtn">追加</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="section-title" style="margin:0;" id="editingTemplateTitle">タスク編集</div>
+          <button class="mini-btn danger" id="deleteTemplateBtn">このテンプレを削除</button>
+        </div>
+
+        <ul class="item-list" id="templateTaskList"></ul>
+
+        <div class="input-row" style="margin-bottom:0;">
+          <input type="text" id="newTaskText" placeholder="やるべきことを入力" />
+          <button class="btn-small" id="addTaskBtn">追加</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 会社管理タブ（上：お掃除マップ → 下：名言集、編集ボタンで編集画面を開く） -->
+    <section id="tab-company" class="tab-content">
+      <!-- お掃除マップ -->
+      <div>
+        <div class="section-header-row">
+          <div class="section-heading">🧹 お掃除マップ</div>
+          <button class="btn-edit-open" onclick="openCleaningEditModal()">✎ 編集</button>
+        </div>
+        <p class="section-sub">
+          次にやる掃除が1つだけ表示されます。最後まで完了するとチェックが解除され、1番目から繰り返せます。
+        </p>
+
+        <div class="home-task-area" id="cleaningPlayArea" style="margin-bottom:18px;"></div>
+
+        <div class="section-title" style="font-size:13px; color:var(--muted);">登録中の項目リスト（全 <span id="cleaningCountLabel">0</span> 件）</div>
+        <ul class="item-list" id="cleaningReadOnlyList"></ul>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- 名言集 -->
+      <div>
+        <div class="section-header-row">
+          <div class="section-heading">💬 モチベ名言集</div>
+          <button class="btn-edit-open" onclick="openQuotesEditModal()">✎ 編集</button>
+        </div>
+        <p class="section-sub">
+          登録されている名言の中から毎日1つランダムでHOMEに表示されます。
+        </p>
+
+        <ul class="item-list" id="quotesReadOnlyList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" data-tab="home">
+      <span>🏠</span><span>HOME</span>
+    </button>
+    <button class="nav-btn" data-tab="divisions">
+      <span>🎯</span><span>事業部</span>
+    </button>
+    <button class="nav-btn" data-tab="schedule">
+      <span>📅</span><span>予定・テンプレ</span>
+    </button>
+    <button class="nav-btn" data-tab="company">
+      <span>🏢</span><span>会社管理</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 事業部 / MILESTONE 編集モーダル -->
+<div class="modal-backdrop" id="divisionEditModal">
+  <div class="modal-card">
+    <div class="modal-title">
+      <span>事業部・MILESTONEを編集</span>
+      <button class="mini-btn" onclick="closeDivisionModal()">✕</button>
+    </div>
+    <div>
+      <label class="field-label">事業部名</label>
+      <input type="text" id="modalDivName" />
+    </div>
+    <div>
+      <label class="field-label">中間目標（MILESTONE）</label>
+      <textarea id="modalDivMilestone"></textarea>
+    </div>
+    <div>
+      <label class="field-label">テーマカラー</label>
+      <div class="color-dots" id="modalDivColorDots"></div>
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; cursor:pointer; margin-top:4px;">
+      <input type="checkbox" id="modalDivFocus" style="width:18px; height:18px;" />
+      この事業部を「重点」（HOMEで大きく表示）にする
+    </label>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+      <button class="mini-btn" onclick="closeDivisionModal()">キャンセル</button>
+      <button class="btn-small" onclick="saveDivisionModal()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- お掃除マップ 編集モーダル -->
+<div class="modal-backdrop" id="cleaningEditModal">
+  <div class="modal-card">
+    <div class="modal-title">
+      <span>🧹 お掃除マップを編集</span>
+      <button class="mini-btn" onclick="closeCleaningEditModal()">閉じる</button>
+    </div>
+
+    <div class="input-row" style="margin-bottom:4px;">
+      <input type="text" id="newCleaningText" placeholder="掃除項目を追加（例：デスクの上を拭く）" />
+      <button class="btn-small" id="addCleaningBtn" style="background:var(--teal);">追加</button>
+    </div>
+
+    <ul class="item-list" id="cleaningModalList" style="margin-bottom:0;"></ul>
+  </div>
+</div>
+
+<!-- モチベ名言集 編集モーダル -->
+<div class="modal-backdrop" id="quotesEditModal">
+  <div class="modal-card">
+    <div class="modal-title">
+      <span>💬 モチベ名言集を編集</span>
+      <button class="mini-btn" onclick="closeQuotesEditModal()">閉じる</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border);">
+      <textarea id="newQuoteText" placeholder="モチベーションが上がる言葉を入力"></textarea>
+      <div class="input-row" style="margin-bottom:0;">
+        <input type="text" id="newQuoteAuthor" placeholder="誰の言葉か（任意・例：イチロー）" />
+        <button class="btn-small" id="addQuoteBtn">追加</button>
+      </div>
+    </div>
+
+    <ul class="item-list" id="quotesModalList" style="margin-bottom:0;"></ul>
+  </div>
+</div>
+
+<!-- クラウド同期＆バックアップモーダル -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal-card">
+    <div class="modal-title">
+      <span>☁️ PC・スマホ データ共有</span>
+      <button class="mini-btn" onclick="closeSyncModal()">✕</button>
+    </div>
+
+    <div class="sync-box">
+      <div style="font-size:13px; font-weight:700;">1. Firebase設定（接続先）</div>
+      <p style="font-size:12px; color:var(--muted); line-height:1.5;">
+        Firebaseコンソールでコピーした <code>firebaseConfig</code> をそのまま貼り付けてください。
+      </p>
+      <textarea id="fbConfigInput" placeholder='const firebaseConfig = { apiKey: "...", ... };' style="font-size:12px; min-height:76px;"></textarea>
+      <button class="btn-small" id="saveFbConfigBtn">設定を保存して接続</button>
+    </div>
+
+    <div class="sync-box" id="fbAuthBox" style="display:none;">
+      <div style="font-size:13px; font-weight:700;">2. アカウントでログイン（PCとスマホで同じID）</div>
+      <div id="fbAuthLoggedOut">
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+          <input type="email" id="fbEmail" placeholder="メールアドレス" />
+          <input type="password" id="fbPassword" placeholder="パスワード（6文字以上）" />
+          <div style="display:flex; gap:8px;">
+            <button class="btn-small" style="flex:1;" id="fbLoginBtn">ログイン</button>
+            <button class="mini-btn" style="flex:1;" id="fbSignupBtn">新規登録</button>
+          </div>
+        </div>
+      </div>
+      <div id="fbAuthLoggedIn" style="display:none;">
+        <p style="font-size:13px; color:#047857; font-weight:700; margin-bottom:8px;">
+          ✓ 同期中：<span id="fbUserEmail"></span>
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mini-btn" id="fbForcePushBtn">この端末のデータを送信</button>
+          <button class="mini-btn" id="fbForcePullBtn">クラウドから最新を取得</button>
+          <button class="mini-btn danger" id="fbLogoutBtn">ログアウト</button>
+        </div>
+      </div>
+      <div id="fbErrorMsg" style="font-size:12px; color:#dc2626;"></div>
+    </div>
+
+    <div class="sync-box">
+      <div style="font-size:13px; font-weight:700;">手動バックアップ（JSON）</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="mini-btn" id="exportJsonBtn">データを書き出す</button>
+        <label class="mini-btn" style="cursor:pointer;">
+          データを読み込む
+          <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DEFAULT_FIREBASE_CONFIG = null;
+
+  const STORAGE_KEY = "nextone_goal_app_v5";
+  const FB_CONFIG_KEY = "nextone_fb_config_v1";
+  const COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
+  const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+
+  function uid() {
+    return Math.random().toString(36).slice(2, 10);
+  }
+
+  function formatDateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  const defaultData = {
+    templates: [
+      {
+        id: "work",
+        name: "仕事の日",
+        color: "#3b82f6",
+        tasks: [
+          { id: "w1", text: "朝コップ1杯の水を飲む" },
+          { id: "w2", text: "今日の最優先タスクを1つ確認する" },
+          { id: "w3", text: "目標に向けた作業を15分だけやる" },
+          { id: "w4", text: "寝る前に明日の準備をする" }
+        ]
+      },
+      {
+        id: "off",
+        name: "休みの日",
+        color: "#10b981",
+        tasks: [
+          { id: "o1", text: "ゆっくりストレッチをする" },
+          { id: "o2", text: "目標に向けた読書や学習を30分する" },
+          { id: "o3", text: "部屋の片付けを10分する" }
+        ]
+      },
+      {
+        id: "event",
+        name: "予定がある日",
+        color: "#f59e0b",
+        tasks: [
+          { id: "e1", text: "持ち物と移動時間をチェックする" },
+          { id: "e2", text: "スキマ時間で5分だけインプットする" },
+          { id: "e3", text: "帰宅後に今日の振り返りを1行書く" }
+        ]
+      }
+    ],
+    weekdayRules: {
+      0: "off", 1: "work", 2: "work", 3: "work", 4: "work", 5: "work", 6: "off"
+    },
+    calendarOverrides: {},
+    progress: {},
+    completedWorkDays: {},
+    quotes: [
+      { id: "q1", text: "小さなことを重ねることが、とんでもないところへ行くただ一つの道。", author: "イチロー" },
+      { id: "q2", text: "完璧を目指すより、まず終わらせろ。", author: "マーク・ザッカーバーグ" },
+      { id: "q3", text: "昨日の自分より、ほんの1ミリだけ前に進もう。", author: "" },
+      { id: "q4", text: "やる気は待っていても来ない。行動を始めた瞬間に湧いてくる。", author: "" },
+      { id: "q5", text: "今日できることを明日に延ばすな。", author: "ベンジャミン・フランクリン" }
+    ],
+    dailyQuote: null,
+    divisions: [
+      { id: "div1", name: "第1事業部（本業・キャリア）", milestone: "今月中にプロジェクトの試作品を完成させる", color: "#3b82f6" },
+      { id: "div2", name: "第2事業部（副業・発信）", milestone: "毎週2本アウトプットを継続する", color: "#8b5cf6" },
+      { id: "div3", name: "第3事業部（健康・基盤）", milestone: "週3回の運動と7時間睡眠をキープする", color: "#10b981" }
+    ],
+    focusDivisionId: "div1",
+    cleaningTasks: [
+      { id: "c1", text: "デスクの上の不要な物を片付けて拭く" },
+      { id: "c2", text: "ゴミ箱のゴミをまとめる" },
+      { id: "c3", text: "床の掃除機・クイックルワイパーをかける" },
+      { id: "c4", text: "トイレ・洗面台をサッと拭く" }
+    ],
+    cleaningCompletedIds: [],
+    updatedAt: 0
+  };
+
+  function isWorkTemplate(tpl) {
+    return !!(tpl && (tpl.id === "work" || tpl.name === "仕事の日"));
+  }
+
+  function getTemplateFromData(dataObj, dateKey) {
+    const overrideId = dataObj.calendarOverrides[dateKey];
+    let tpl = dataObj.templates.find(t => t.id === overrideId);
+    if (!tpl) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dayOfWeek = new Date(y, m - 1, d).getDay();
+      const ruleId = dataObj.weekdayRules[dayOfWeek];
+      tpl = dataObj.templates.find(t => t.id === ruleId) || dataObj.templates[0];
+    }
+    return tpl;
+  }
+
+  function migrateState(parsed) {
+    const base = JSON.parse(JSON.stringify(defaultData));
+    const merged = Object.assign({}, base, parsed || {});
+    if (!Array.isArray(merged.templates) || merged.templates.length === 0) merged.templates = base.templates;
+    if (!Array.isArray(merged.quotes)) merged.quotes = base.quotes;
+    if (!Array.isArray(merged.divisions) || merged.divisions.length !== 3) merged.divisions = base.divisions;
+    if (!merged.focusDivisionId || !merged.divisions.some(d => d.id === merged.focusDivisionId)) {
+      merged.focusDivisionId = merged.divisions[0].id;
+    }
+    if (!Array.isArray(merged.cleaningTasks)) merged.cleaningTasks = base.cleaningTasks;
+    if (!Array.isArray(merged.cleaningCompletedIds)) merged.cleaningCompletedIds = [];
+    if (!merged.completedWorkDays || typeof merged.completedWorkDays !== "object") {
+      merged.completedWorkDays = {};
+    }
+    for (const [dateKey, doneIds] of Object.entries(merged.progress || {})) {
+      if (merged.completedWorkDays[dateKey]) continue;
+      const tpl = getTemplateFromData(merged, dateKey);
+      if (isWorkTemplate(tpl) && tpl.tasks.length > 0 && Array.isArray(doneIds)) {
+        if (tpl.tasks.every(t => doneIds.includes(t.id))) {
+          merged.completedWorkDays[dateKey] = true;
+        }
+      }
+    }
+    if (!merged.updatedAt) merged.updatedAt = 0;
+    return merged;
+  }
+
+  let state = loadState();
+  let selectedTemplateId = state.templates[0]?.id;
+  let editingQuoteId = null;
+  let editingCleaningId = null;
+  let editingDivisionId = null;
+  let modalSelectedColor = COLORS[0];
+  const today = new Date();
+  const todayKey = formatDateKey(today);
+  let calViewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selectedDateKey = todayKey;
+
+  function loadState() {
+    try {
+      const raw =
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem("nextone_goal_app_v4") ||
+        localStorage.getItem("nextone_goal_app_v3") ||
+        localStorage.getItem("nextone_goal_app_v2") ||
+        localStorage.getItem("nextone_goal_app_v1");
+      if (raw) return migrateState(JSON.parse(raw));
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  function saveState(skipCloud = false) {
+    if (!skipCloud) {
+      state.updatedAt = Date.now();
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (!skipCloud) {
+      pushToCloud();
+    }
+  }
+
+  function getActiveTab() {
+    return document.querySelector(".nav-btn.active")?.dataset.tab || "home";
+  }
+
+  function renderCurrentTab() {
+    const tab = getActiveTab();
+    if (tab === "home") renderHome();
+    if (tab === "divisions") renderDivisions();
+    if (tab === "schedule") renderSchedule();
+    if (tab === "company") renderCompany();
+  }
+
+  // ==========================
+  // HOME: ウェルカム＆名言
+  // ==========================
+  function getTodayQuote(forceReroll = false) {
+    if (!state.quotes || state.quotes.length === 0) return null;
+    if (!forceReroll && state.dailyQuote && state.dailyQuote.date === todayKey) {
+      const found = state.quotes.find(q => q.id === state.dailyQuote.quoteId);
+      if (found) return found;
+    }
+    let candidates = state.quotes;
+    if (forceReroll && state.quotes.length > 1 && state.dailyQuote) {
+      candidates = state.quotes.filter(q => q.id !== state.dailyQuote.quoteId);
+    }
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    state.dailyQuote = { date: todayKey, quoteId: picked.id };
+    saveState();
+    return picked;
+  }
+
+  window.rerollTodayQuote = function() {
+    getTodayQuote(true);
+    renderWelcomeBanner();
+  };
+
+  function renderWelcomeBanner() {
+    const bannerArea = document.getElementById("welcomeBannerArea");
+    const quote = getTodayQuote(false);
+    if (!quote) {
+      bannerArea.innerHTML = `
+        <div class="welcome-banner">
+          <div class="welcome-top">
+            <div class="welcome-greeting">☀️ おかえりなさい</div>
+          </div>
+          <div class="quote-display" style="color:var(--muted); font-size:13px;">
+            「会社管理」タブの名言集から言葉を登録すると、ここに今日の名言が表示されます。
+          </div>
+        </div>
+      `;
+      return;
+    }
+    bannerArea.innerHTML = `
+      <div class="welcome-banner">
+        <div class="welcome-top">
+          <div class="welcome-greeting">☀️ おかえりなさい</div>
+          <button class="btn-reroll" onclick="rerollTodayQuote()">↻ 別の名言</button>
+        </div>
+        <div class="quote-display">「${escapeHtml(quote.text)}」</div>
+        ${quote.author ? `<div class="quote-author">― ${escapeHtml(quote.author)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  // ==========================
+  // HOME: やること & 仕事の日連続記録
+  // ==========================
+  function getTemplateForDate(dateKey) {
+    return getTemplateFromData(state, dateKey);
+  }
+
+  function isWorkDayCompleted(dateKey) {
+    if (state.completedWorkDays && state.completedWorkDays[dateKey]) return true;
+    const tpl = getTemplateForDate(dateKey);
+    if (!isWorkTemplate(tpl) || tpl.tasks.length === 0) return false;
+    const doneIds = state.progress[dateKey] || [];
+    return tpl.tasks.every(t => doneIds.includes(t.id));
+  }
+
+  function getWorkDayStreak() {
+    let streak = 0;
+    const todayTpl = getTemplateForDate(todayKey);
+    if (isWorkTemplate(todayTpl) && isWorkDayCompleted(todayKey)) {
+      streak++;
+    }
+
+    for (let i = 1; i <= 365; i++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      const key = formatDateKey(d);
+      const tpl = getTemplateForDate(key);
+      if (!isWorkTemplate(tpl)) {
+        continue;
+      }
+      if (isWorkDayCompleted(key)) {
+        streak++;
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function syncTodayWorkDayStatus() {
+    const tpl = getTemplateForDate(todayKey);
+    if (!isWorkTemplate(tpl) || tpl.tasks.length === 0) return;
+    const doneIds = state.progress[todayKey] || [];
+    if (tpl.tasks.every(t => doneIds.includes(t.id))) {
+      state.completedWorkDays[todayKey] = true;
+    } else {
+      delete state.completedWorkDays[todayKey];
+    }
+  }
+
+  function renderHomeTasks() {
+    const container = document.getElementById("homeTaskArea");
+    const tpl = getTemplateForDate(todayKey);
+
+    if (!tpl || tpl.tasks.length === 0) {
+      container.innerHTML = `
+        <div class="all-done-box">
+          <p style="font-size:14px;">今日のテンプレートにタスクがありません。「予定・テンプレ」タブから追加してください。</p>
+        </div>
+      `;
+      return;
+    }
+
+    const completedIds = state.progress[todayKey] || [];
+    const remainingTasks = tpl.tasks.filter(t => !completedIds.includes(t.id));
+    const completedCount = tpl.tasks.length - remainingTasks.length;
+    const progressPercent = Math.round((completedCount / tpl.tasks.length) * 100);
+
+    const showWorkStreak = isWorkTemplate(tpl);
+    const workStreak = showWorkStreak ? getWorkDayStreak() : 0;
+    const badgeRowHtml = `
+      <div class="badge-row">
+        <div class="template-badge" style="background:${tpl.color}">
+          本日のモード：${escapeHtml(tpl.name)}
+        </div>
+        ${showWorkStreak ? `<div class="streak-badge">🔥 仕事の日 連続達成：${workStreak}日</div>` : ""}
+      </div>
+    `;
+
+    if (remainingTasks.length === 0) {
+      container.innerHTML = `
+        ${badgeRowHtml}
+        <div class="all-done-box">
+          <div style="font-size:36px; margin-bottom:6px;">🎉</div>
+          <h3 style="margin-bottom:4px;">今日のタスクはすべて完了！</h3>
+          <p style="color:var(--muted); font-size:13px;">素晴らしい積み重ねです。</p>
+          <div class="home-sub-actions" style="margin-top:14px;">
+            <button class="btn-text" onclick="undoLastTask()">1つ前に戻す</button>
+            <button class="btn-text" onclick="resetTodayProgress()">最初からやり直す</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const currentTask = remainingTasks[0];
+    container.innerHTML = `
+      ${badgeRowHtml}
+
+      <div class="task-card" key="${currentTask.id}">
+        <div class="task-step-label">今やること (${completedCount + 1} / ${tpl.tasks.length})</div>
+        <div class="task-title">${escapeHtml(currentTask.text)}</div>
+        <button class="btn-complete" onclick="completeTask('${currentTask.id}')">
+          <span>✓</span> 完了して次へ
+        </button>
+      </div>
+
+      <div class="progress-box">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span>今日の進捗</span>
+          <span>${completedCount} / ${tpl.tasks.length} 完了</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width:${progressPercent}%"></div>
+        </div>
+      </div>
+
+      ${completedCount > 0 ? `
+        <div class="home-sub-actions">
+          <button class="btn-text" onclick="undoLastTask()">1つ前のタスクに戻す</button>
+        </div>
+      ` : ""}
+    `;
+  }
+
+  window.completeTask = function(taskId) {
+    if (!state.progress[todayKey]) state.progress[todayKey] = [];
+    if (!state.progress[todayKey].includes(taskId)) {
+      state.progress[todayKey].push(taskId);
+      syncTodayWorkDayStatus();
+      saveState();
+    }
+    renderHomeTasks();
+  };
+
+  window.undoLastTask = function() {
+    if (state.progress[todayKey] && state.progress[todayKey].length > 0) {
+      state.progress[todayKey].pop();
+      syncTodayWorkDayStatus();
+      saveState();
+      renderHomeTasks();
+    }
+  };
+
+  window.resetTodayProgress = function() {
+    delete state.progress[todayKey];
+    delete state.completedWorkDays[todayKey];
+    saveState();
+    renderHomeTasks();
+  };
+
+  // ==========================
+  // HOME: MILESTONE（3事業部）
+  // ==========================
+  function renderHomeMilestones() {
+    const area = document.getElementById("homeMilestoneArea");
+    const focusDiv = state.divisions.find(d => d.id === state.focusDivisionId) || state.divisions[0];
+    const otherDivs = state.divisions.filter(d => d.id !== focusDiv.id);
+
+    area.innerHTML = `
+      <div class="milestone-header">
+        <h2>MILESTONE</h2>
+        <span class="milestone-hint">タップで編集できます</span>
+      </div>
+
+      <div class="milestone-focus-card"
+        style="border-color:${focusDiv.color}; box-shadow:0 6px 20px ${focusDiv.color}22;"
+        onclick="openDivisionModal('${focusDiv.id}')">
+        <div class="milestone-focus-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="focus-badge" style="background:${focusDiv.color};">🔥 重点</span>
+            <span class="milestone-div-name">${escapeHtml(focusDiv.name)}</span>
+          </div>
+          <span class="edit-icon">✎</span>
+        </div>
+        <div class="milestone-focus-text">
+          ${escapeHtml(focusDiv.milestone || "中間目標を設定しましょう")}
+        </div>
+      </div>
+
+      <div class="milestone-sub-grid">
+        ${otherDivs.map(d => `
+          <div class="milestone-sub-card" onclick="openDivisionModal('${d.id}')">
+            <div class="milestone-sub-top">
+              <span class="div-dot" style="background:${d.color};"></span>
+              <span class="milestone-sub-name">${escapeHtml(d.name)}</span>
+              <span class="edit-icon">✎</span>
+            </div>
+            <div class="milestone-sub-text">
+              ${escapeHtml(d.milestone || "未設定")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderHome() {
+    renderWelcomeBanner();
+    renderHomeTasks();
+    renderHomeMilestones();
+  }
+
+  // ==========================
+  // 事業部タブ（閲覧画面 ＋ 編集モーダル）
+  // ==========================
+  function renderDivisions() {
+    const list = document.getElementById("divisionsViewList");
+    list.innerHTML = state.divisions.map(div => {
+      const isFocus = div.id === state.focusDivisionId;
+      return `
+        <div class="division-view-card ${isFocus ? "is-focus" : ""}" style="${isFocus ? `border-color:${div.color};` : ""}">
+          <div class="division-view-top">
+            <div class="division-view-title">
+              ${isFocus
+                ? `<span class="focus-badge" style="background:${div.color};">🔥 重点</span>`
+                : `<span class="div-dot" style="background:${div.color};"></span>`}
+              <span>${escapeHtml(div.name)}</span>
+            </div>
+            <button class="btn-edit-open" onclick="openDivisionModal('${div.id}')">✎ 編集</button>
+          </div>
+          <div class="division-view-milestone">
+            ${escapeHtml(div.milestone || "中間目標が設定されていません")}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderModalColorDots() {
+    const dotsEl = document.getElementById("modalDivColorDots");
+    dotsEl.innerHTML = COLORS.map(c => `
+      <button type="button" class="color-dot-btn ${modalSelectedColor === c ? "selected" : ""}"
+        style="background:${c};"
+        onclick="selectModalColor('${c}')"></button>
+    `).join("");
+  }
+
+  window.selectModalColor = function(color) {
+    modalSelectedColor = color;
+    renderModalColorDots();
+  };
+
+  window.openDivisionModal = function(divId) {
+    const div = state.divisions.find(d => d.id === divId);
+    if (!div) return;
+    editingDivisionId = divId;
+    modalSelectedColor = div.color || COLORS[0];
+    document.getElementById("modalDivName").value = div.name;
+    document.getElementById("modalDivMilestone").value = div.milestone;
+    document.getElementById("modalDivFocus").checked = (state.focusDivisionId === divId);
+    renderModalColorDots();
+    document.getElementById("divisionEditModal").classList.add("open");
+  };
+
+  window.closeDivisionModal = function() {
+    editingDivisionId = null;
+    document.getElementById("divisionEditModal").classList.remove("open");
+  };
+
+  window.saveDivisionModal = function() {
+    const div = state.divisions.find(d => d.id === editingDivisionId);
+    if (!div) return;
+    const newName = document.getElementById("modalDivName").value.trim();
+    const newMilestone = document.getElementById("modalDivMilestone").value.trim();
+    const isFocus = document.getElementById("modalDivFocus").checked;
+
+    if (!newName) {
+      alert("事業部名を入力してください。");
+      return;
+    }
+    div.name = newName;
+    div.milestone = newMilestone;
+    div.color = modalSelectedColor;
+    if (isFocus) state.focusDivisionId = div.id;
+
+    saveState();
+    closeDivisionModal();
+    renderCurrentTab();
+    showToast("事業部・MILESTONEを保存しました ✓");
+  };
+
+  document.getElementById("divisionEditModal").addEventListener("click", e => {
+    if (e.target.id === "divisionEditModal") closeDivisionModal();
+  });
+
+  // ==========================
+  // 予定・テンプレタブ（上：カレンダー → 下：テンプレート）
+  // ==========================
+  function renderCalendar() {
+    const year = calViewDate.getFullYear();
+    const month = calViewDate.getMonth();
+    document.getElementById("calMonthLabel").textContent = `${year}年 ${month + 1}月`;
+
+    const grid = document.getElementById("calGrid");
+    let html = WEEKDAYS.map(w => `<div class="cal-weekday">${w}</div>`).join("");
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const tpl = getTemplateForDate(key);
+      const isSelected = key === selectedDateKey;
+      const isToday = key === todayKey;
+      html += `
+        <button class="cal-day ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}"
+          onclick="selectCalendarDay('${key}')">
+          <span>${d}</span>
+          <span class="cal-dot" style="background:${tpl.color}"></span>
+        </button>
+      `;
+    }
+    grid.innerHTML = html;
+
+    const overrideId = state.calendarOverrides[selectedDateKey];
+    const currentTpl = getTemplateForDate(selectedDateKey);
+    const editor = document.getElementById("dayEditor");
+    editor.innerHTML = `
+      <div style="font-size:13px; font-weight:700; margin-bottom:8px;">
+        ${selectedDateKey} のテンプレート設定
+        ${overrideId ? '<span style="color:var(--primary); font-size:11px;">(個別指定中)</span>' : '<span style="color:var(--muted); font-size:11px;">(曜日ルール適用)</span>'}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${state.templates.map(t => `
+          <button class="pill ${currentTpl.id === t.id ? "active" : ""}"
+            style="${currentTpl.id === t.id ? `background:${t.color}` : ""}"
+            onclick="setDateOverride('${selectedDateKey}', '${t.id}')">
+            ${escapeHtml(t.name)}
+          </button>
+        `).join("")}
+        ${overrideId ? `<button class="mini-btn" onclick="clearDateOverride('${selectedDateKey}')">基本ルールに戻す</button>` : ""}
+      </div>
+    `;
+
+    const rulesEl = document.getElementById("weekdayRules");
+    rulesEl.innerHTML = WEEKDAYS.map((w, idx) => `
+      <div class="rule-row">
+        <strong>${w}曜日</strong>
+        <select onchange="setWeekdayRule(${idx}, this.value)" style="max-width:220px;">
+          ${state.templates.map(t => `
+            <option value="${t.id}" ${state.weekdayRules[idx] === t.id ? "selected" : ""}>
+              ${escapeHtml(t.name)}
+            </option>
+          `).join("")}
+        </select>
+      </div>
+    `).join("");
+  }
+
+  window.selectCalendarDay = function(key) {
+    selectedDateKey = key;
+    renderCalendar();
+  };
+
+  window.setDateOverride = function(dateKey, tplId) {
+    state.calendarOverrides[dateKey] = tplId;
+    saveState();
+    renderCalendar();
+  };
+
+  window.clearDateOverride = function(dateKey) {
+    delete state.calendarOverrides[dateKey];
+    saveState();
+    renderCalendar();
+  };
+
+  window.setWeekdayRule = function(dayIdx, tplId) {
+    state.weekdayRules[dayIdx] = tplId;
+    saveState();
+    renderCalendar();
+  };
+
+  document.getElementById("prevMonthBtn").addEventListener("click", () => {
+    calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1);
+    renderCalendar();
+  });
+
+  document.getElementById("nextMonthBtn").addEventListener("click", () => {
+    calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1);
+    renderCalendar();
+  });
+
+  function renderTemplates() {
+    const pillsEl = document.getElementById("templatePills");
+    if (!state.templates.find(t => t.id === selectedTemplateId)) {
+      selectedTemplateId = state.templates[0]?.id;
+    }
+
+    pillsEl.innerHTML = state.templates.map(t => {
+      const active = t.id === selectedTemplateId;
+      return `
+        <button class="pill ${active ? "active" : ""}"
+          style="${active ? `background:${t.color}` : ""}"
+          onclick="selectTemplate('${t.id}')">
+          ${escapeHtml(t.name)}
+        </button>
+      `;
+    }).join("");
+
+    const tpl = state.templates.find(t => t.id === selectedTemplateId);
+    const listEl = document.getElementById("templateTaskList");
+    document.getElementById("editingTemplateTitle").textContent = `「${tpl.name}」のタスク順`;
+
+    if (tpl.tasks.length === 0) {
+      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだタスクがありません</li>`;
+    } else {
+      listEl.innerHTML = tpl.tasks.map((task, idx) => `
+        <li class="item-card">
+          <span style="color:var(--muted); font-size:12px; width:20px;">${idx + 1}.</span>
+          <span class="item-text">${escapeHtml(task.text)}</span>
+          <div class="mini-btns">
+            <button class="mini-btn" onclick="moveTask(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button class="mini-btn" onclick="moveTask(${idx}, 1)" ${idx === tpl.tasks.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="mini-btn danger" onclick="deleteTask(${idx})">✕</button>
+          </div>
+        </li>
+      `).join("");
+    }
+  }
+
+  function renderSchedule() {
+    renderCalendar();
+    renderTemplates();
+  }
+
+  window.selectTemplate = function(id) {
+    selectedTemplateId = id;
+    renderTemplates();
+  };
+
+  window.moveTask = function(index, dir) {
+    const tpl = state.templates.find(t => t.id === selectedTemplateId);
+    const target = index + dir;
+    if (target < 0 || target >= tpl.tasks.length) return;
+    [tpl.tasks[index], tpl.tasks[target]] = [tpl.tasks[target], tpl.tasks[index]];
+    saveState();
+    renderTemplates();
+  };
+
+  window.deleteTask = function(index) {
+    const tpl = state.templates.find(t => t.id === selectedTemplateId);
+    tpl.tasks.splice(index, 1);
+    syncTodayWorkDayStatus();
+    saveState();
+    renderTemplates();
+  };
+
+  function addNewTask() {
+    const input = document.getElementById("newTaskText");
+    const text = input.value.trim();
+    if (!text) return;
+    const tpl = state.templates.find(t => t.id === selectedTemplateId);
+    tpl.tasks.push({ id: uid(), text });
+    input.value = "";
+    syncTodayWorkDayStatus();
+    saveState();
+    renderTemplates();
+  }
+
+  document.getElementById("addTaskBtn").addEventListener("click", addNewTask);
+  document.getElementById("newTaskText").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) addNewTask();
+  });
+
+  function addNewTemplate() {
+    const input = document.getElementById("newTemplateName");
+    const name = input.value.trim();
+    if (!name) return;
+    const newTpl = {
+      id: uid(),
+      name,
+      color: COLORS[state.templates.length % COLORS.length],
+      tasks: []
+    };
+    state.templates.push(newTpl);
+    selectedTemplateId = newTpl.id;
+    input.value = "";
+    saveState();
+    renderSchedule();
+  }
+
+  document.getElementById("addTemplateBtn").addEventListener("click", addNewTemplate);
+  document.getElementById("newTemplateName").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) addNewTemplate();
+  });
+
+  document.getElementById("deleteTemplateBtn").addEventListener("click", () => {
+    if (state.templates.length <= 1) {
+      alert("テンプレートは最低1つ必要です。");
+      return;
+    }
+    state.templates = state.templates.filter(t => t.id !== selectedTemplateId);
+    selectedTemplateId = state.templates[0].id;
+    saveState();
+    renderSchedule();
+  });
+
+  // ==========================
+  // 会社管理タブ（閲覧表示 ＋ 編集モーダル）
+  // ==========================
+  function renderCleaningView() {
+    const playArea = document.getElementById("cleaningPlayArea");
+    const listEl = document.getElementById("cleaningReadOnlyList");
+    document.getElementById("cleaningCountLabel").textContent = state.cleaningTasks.length;
+
+    if (state.cleaningTasks.length === 0) {
+      playArea.innerHTML = `
+        <div class="all-done-box" style="background:#f0fdfa; border-color:#99f6e4;">
+          <p style="font-size:14px;">まだ掃除項目がありません。右上の「✎ 編集」から追加してください。</p>
+        </div>
+      `;
+      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">項目が登録されていません</li>`;
+      return;
+    }
+
+    const completedSet = new Set(state.cleaningCompletedIds || []);
+    let remaining = state.cleaningTasks.filter(t => !completedSet.has(t.id));
+
+    if (remaining.length === 0) {
+      state.cleaningCompletedIds = [];
+      remaining = state.cleaningTasks;
+      saveState();
+    }
+
+    const currentTask = remaining[0];
+    const completedCount = state.cleaningTasks.length - remaining.length;
+    const progressPercent = Math.round((completedCount / state.cleaningTasks.length) * 100);
+
+    playArea.innerHTML = `
+      <div class="task-card cleaning-theme" key="${currentTask.id}">
+        <div class="task-step-label">お掃除マップ (${completedCount + 1} / ${state.cleaningTasks.length})</div>
+        <div class="task-title">${escapeHtml(currentTask.text)}</div>
+        <button class="btn-complete cleaning-btn" onclick="completeCleaningTask('${currentTask.id}')">
+          <span>✓</span> 完了して次へ
+        </button>
+      </div>
+
+      <div class="progress-box">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span>1周の進捗（最後まで行くとリセット）</span>
+          <span>${completedCount} / ${state.cleaningTasks.length} 完了</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width:${progressPercent}%; background:var(--teal);"></div>
+        </div>
+      </div>
+
+      ${completedCount > 0 ? `
+        <div class="home-sub-actions">
+          <button class="btn-text" onclick="undoCleaningTask()">1つ前のお掃除に戻す</button>
+        </div>
+      ` : ""}
+    `;
+
+    listEl.innerHTML = state.cleaningTasks.map((task, idx) => {
+      const isDone = completedSet.has(task.id);
+      return `
+        <li class="item-card ${isDone ? "done-mark" : ""}">
+          <span style="color:var(--muted); font-size:12px; width:20px;">${isDone ? "✓" : `${idx + 1}.`}</span>
+          <span class="item-text" style="${isDone ? "text-decoration:line-through;" : ""}">${escapeHtml(task.text)}</span>
+        </li>
+      `;
+    }).join("");
+  }
+
+  window.completeCleaningTask = function(taskId) {
+    if (!Array.isArray(state.cleaningCompletedIds)) state.cleaningCompletedIds = [];
+    if (!state.cleaningCompletedIds.includes(taskId)) {
+      state.cleaningCompletedIds.push(taskId);
+    }
+    const remaining = state.cleaningTasks.filter(t => !state.cleaningCompletedIds.includes(t.id));
+    if (remaining.length === 0 && state.cleaningTasks.length > 0) {
+      state.cleaningCompletedIds = [];
+      showToast("お掃除マップ1周完了！最初からリセットしました 🎉");
+    }
+    saveState();
+    renderCleaningView();
+  };
+
+  window.undoCleaningTask = function() {
+    if (state.cleaningCompletedIds && state.cleaningCompletedIds.length > 0) {
+      state.cleaningCompletedIds.pop();
+      saveState();
+      renderCleaningView();
+    }
+  };
+
+  window.openCleaningEditModal = function() {
+    editingCleaningId = null;
+    renderCleaningModalList();
+    document.getElementById("cleaningEditModal").classList.add("open");
+  };
+
+  window.closeCleaningEditModal = function() {
+    editingCleaningId = null;
+    document.getElementById("cleaningEditModal").classList.remove("open");
+    renderCleaningView();
+  };
+
+  document.getElementById("cleaningEditModal").addEventListener("click", e => {
+    if (e.target.id === "cleaningEditModal") closeCleaningEditModal();
+  });
+
+  function renderCleaningModalList() {
+    const listEl = document.getElementById("cleaningModalList");
+    if (state.cleaningTasks.length === 0) {
+      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ項目がありません</li>`;
+      return;
+    }
+
+    listEl.innerHTML = state.cleaningTasks.map((task, idx) => {
+      if (editingCleaningId === task.id) {
+        return `
+          <li class="item-card item-card-col">
+            <input type="text" id="editCleaningInput_${task.id}" value="${escapeHtml(task.text)}" />
+            <div class="mini-btns" style="justify-content:flex-end;">
+              <button class="mini-btn" onclick="cancelEditCleaning()">キャンセル</button>
+              <button class="mini-btn primary" onclick="saveEditCleaning('${task.id}')">保存</button>
+            </div>
+          </li>
+        `;
+      }
+      return `
+        <li class="item-card">
+          <span style="color:var(--muted); font-size:12px; width:20px;">${idx + 1}.</span>
+          <span class="item-text">${escapeHtml(task.text)}</span>
+          <div class="mini-btns">
+            <button class="mini-btn" onclick="moveCleaningTask(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button class="mini-btn" onclick="moveCleaningTask(${idx}, 1)" ${idx === state.cleaningTasks.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="mini-btn" onclick="startEditCleaning('${task.id}')">編集</button>
+            <button class="mini-btn danger" onclick="deleteCleaningTask(${idx})">✕</button>
+          </div>
+        </li>
+      `;
+    }).join("");
+  }
+
+  window.moveCleaningTask = function(index, dir) {
+    const target = index + dir;
+    if (target < 0 || target >= state.cleaningTasks.length) return;
+    [state.cleaningTasks[index], state.cleaningTasks[target]] = [state.cleaningTasks[target], state.cleaningTasks[index]];
+    saveState();
+    renderCleaningModalList();
+    renderCleaningView();
+  };
+
+  window.startEditCleaning = function(id) {
+    editingCleaningId = id;
+    renderCleaningModalList();
+  };
+
+  window.cancelEditCleaning = function() {
+    editingCleaningId = null;
+    renderCleaningModalList();
+  };
+
+  window.saveEditCleaning = function(id) {
+    const input = document.getElementById(`editCleaningInput_${id}`);
+    const val = input.value.trim();
+    if (!val) {
+      alert("掃除項目を入力してください。");
+      return;
+    }
+    const target = state.cleaningTasks.find(t => t.id === id);
+    if (target) target.text = val;
+    editingCleaningId = null;
+    saveState();
+    renderCleaningModalList();
+    renderCleaningView();
+    showToast("掃除項目を更新しました ✓");
+  };
+
+  window.deleteCleaningTask = function(index) {
+    const removed = state.cleaningTasks.splice(index, 1)[0];
+    if (removed) {
+      state.cleaningCompletedIds = state.cleaningCompletedIds.filter(id => id !== removed.id);
+    }
+    saveState();
+    renderCleaningModalList();
+    renderCleaningView();
+  };
+
+  function addNewCleaningTask() {
+    const input = document.getElementById("newCleaningText");
+    const text = input.value.trim();
+    if (!text) return;
+    state.cleaningTasks.push({ id: uid(), text });
+    input.value = "";
+    saveState();
+    renderCleaningModalList();
+    renderCleaningView();
+    showToast("お掃除項目を追加しました ✓");
+  }
+
+  document.getElementById("addCleaningBtn").addEventListener("click", addNewCleaningTask);
+  document.getElementById("newCleaningText").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) addNewCleaningTask();
+  });
+
+  function renderQuotesView() {
+    const listEl = document.getElementById("quotesReadOnlyList");
+    if (state.quotes.length === 0) {
+      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ名言が登録されていません。右上の「✎ 編集」から追加してください。</li>`;
+      return;
+    }
+    listEl.innerHTML = state.quotes.map(q => `
+      <li class="item-card">
+        <div class="item-text">
+          <div>「${escapeHtml(q.text)}」</div>
+          ${q.author ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">― ${escapeHtml(q.author)}</div>` : ""}
+        </div>
+      </li>
+    `).join("");
+  }
+
+  window.openQuotesEditModal = function() {
+    editingQuoteId = null;
+    renderQuotesModalList();
+    document.getElementById("quotesEditModal").classList.add("open");
+  };
+
+  window.closeQuotesEditModal = function() {
+    editingQuoteId = null;
+    document.getElementById("quotesEditModal").classList.remove("open");
+    renderQuotesView();
+  };
+
+  document.getElementById("quotesEditModal").addEventListener("click", e => {
+    if (e.target.id === "quotesEditModal") closeQuotesEditModal();
+  });
+
+  function renderQuotesModalList() {
+    const listEl = document.getElementById("quotesModalList");
+    if (state.quotes.length === 0) {
+      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ名言が登録されていません</li>`;
+      return;
+    }
+
+    listEl.innerHTML = state.quotes.map(q => {
+      if (editingQuoteId === q.id) {
+        return `
+          <li class="item-card item-card-col">
+            <textarea id="editQuoteText_${q.id}">${escapeHtml(q.text)}</textarea>
+            <input type="text" id="editQuoteAuthor_${q.id}" value="${escapeHtml(q.author || "")}" placeholder="誰の言葉か（任意）" />
+            <div class="mini-btns" style="justify-content:flex-end;">
+              <button class="mini-btn" onclick="cancelEditQuote()">キャンセル</button>
+              <button class="mini-btn primary" onclick="saveEditQuote('${q.id}')">保存</button>
+            </div>
+          </li>
+        `;
+      }
+
+      return `
+        <li class="item-card">
+          <div class="item-text">
+            <div>「${escapeHtml(q.text)}」</div>
+            ${q.author ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">― ${escapeHtml(q.author)}</div>` : ""}
+          </div>
+          <div class="mini-btns">
+            <button class="mini-btn" onclick="startEditQuote('${q.id}')">編集</button>
+            <button class="mini-btn danger" onclick="deleteQuote('${q.id}')">削除</button>
+          </div>
+        </li>
+      `;
+    }).join("");
+  }
+
+  window.startEditQuote = function(id) {
+    editingQuoteId = id;
+    renderQuotesModalList();
+  };
+
+  window.cancelEditQuote = function() {
+    editingQuoteId = null;
+    renderQuotesModalList();
+  };
+
+  window.saveEditQuote = function(id) {
+    const textEl = document.getElementById(`editQuoteText_${id}`);
+    const authorEl = document.getElementById(`editQuoteAuthor_${id}`);
+    const newText = textEl.value.trim();
+    if (!newText) {
+      alert("名言のテキストを入力してください。");
+      return;
+    }
+    const target = state.quotes.find(q => q.id === id);
+    if (target) {
+      target.text = newText;
+      target.author = authorEl.value.trim();
+      saveState();
+    }
+    editingQuoteId = null;
+    renderQuotesModalList();
+    renderQuotesView();
+    showToast("名言を更新しました ✓");
+  };
+
+  window.deleteQuote = function(id) {
+    state.quotes = state.quotes.filter(q => q.id !== id);
+    saveState();
+    renderQuotesModalList();
+    renderQuotesView();
+  };
+
+  function addNewQuote() {
+    const textInput = document.getElementById("newQuoteText");
+    const authorInput = document.getElementById("newQuoteAuthor");
+    const text = textInput.value.trim();
+    if (!text) return;
+
+    state.quotes.unshift({
+      id: uid(),
+      text,
+      author: authorInput.value.trim()
+    });
+    textInput.value = "";
+    authorInput.value = "";
+    saveState();
+    renderQuotesModalList();
+    renderQuotesView();
+    showToast("名言を登録しました ✓");
+  }
+
+  document.getElementById("addQuoteBtn").addEventListener("click", addNewQuote);
+  document.getElementById("newQuoteAuthor").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) addNewQuote();
+  });
+
+  function renderCompany() {
+    renderCleaningView();
+    renderQuotesView();
+  }
+
+  // ==========================
+  // タブ切り替え
+  // ==========================
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      document.getElementById(`tab-${tab}`).classList.add("active");
+      renderCurrentTab();
+    });
+  });
+
+  // ==========================
+  // クラウド同期（Firebase Firestore）
+  // ==========================
+  const FIREBASE_SDK_VER = "13.5.1";
+  let fb = { ready: false, auth: null, db: null, fsMod: null, authMod: null, user: null, unsub: null };
+
+  function updateSyncPill(status, label) {
+    const pill = document.getElementById("openSyncBtn");
+    const lbl = document.getElementById("syncLabel");
+    pill.classList.remove("connected", "error");
+    if (status === "connected") pill.classList.add("connected");
+    if (status === "error") pill.classList.add("error");
+    lbl.textContent = label;
+  }
+
+  function parseFirebaseConfig(raw) {
+    if (!raw) return null;
+    if (typeof raw === "object") return raw;
+    try {
+      const obj = JSON.parse(raw);
+      if (obj.apiKey && obj.projectId) return obj;
+    } catch (e) {}
+    const extracted = {};
+    const keys = ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId"];
+    for (const k of keys) {
+      const m = raw.match(new RegExp(`["']?${k}["']?\\s*[:=]\\s*["']([^"']+)["']`));
+      if (m) extracted[k] = m[1];
+    }
+    return extracted.apiKey && extracted.projectId ? extracted : null;
+  }
+
+  function getSavedFbConfig() {
+    if (DEFAULT_FIREBASE_CONFIG) return DEFAULT_FIREBASE_CONFIG;
+    try {
+      const saved = localStorage.getItem(FB_CONFIG_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function initFirebase(config) {
+    if (!config) return;
+    try {
+      updateSyncPill("", "接続中...");
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VER}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VER}/firebase-auth.js`),
+        import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VER}/firebase-firestore.js`)
+      ]);
+
+      const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(config);
+      fb.auth = authMod.getAuth(app);
+      fb.db = fsMod.getFirestore(app);
+      fb.authMod = authMod;
+      fb.fsMod = fsMod;
+      fb.ready = true;
+
+      document.getElementById("fbAuthBox").style.display = "flex";
+
+      authMod.onAuthStateChanged(fb.auth, user => {
+        fb.user = user;
+        if (fb.unsub) {
+          fb.unsub();
+          fb.unsub = null;
+        }
+
+        if (user) {
+          document.getElementById("fbAuthLoggedOut").style.display = "none";
+          document.getElementById("fbAuthLoggedIn").style.display = "block";
+          document.getElementById("fbUserEmail").textContent = user.email;
+          document.getElementById("fbErrorMsg").textContent = "";
+          updateSyncPill("connected", "同期済み");
+          startRealtimeListener(user.uid);
+        } else {
+          document.getElementById("fbAuthLoggedOut").style.display = "block";
+          document.getElementById("fbAuthLoggedIn").style.display = "none";
+          updateSyncPill("", "要ログイン");
+        }
+      });
+    } catch (err) {
+      console.error(err);
+      updateSyncPill("error", "接続エラー");
+      document.getElementById("fbErrorMsg").textContent = "Firebaseの初期化に失敗しました: " + err.message;
+    }
+  }
+
+  function startRealtimeListener(uidStr) {
+    const docRef = fb.fsMod.doc(fb.db, "users", uidStr, "appData", "main");
+    let initialDone = false;
+
+    fb.unsub = fb.fsMod.onSnapshot(docRef, async snap => {
+      if (snap.metadata.hasPendingWrites) return;
+
+      if (!snap.exists()) {
+        if (!initialDone) {
+          initialDone = true;
+          await pushToCloud();
+        }
+        return;
+      }
+
+      const data = snap.data();
+      const remoteUpdated = data.updatedAt || 0;
+      const localUpdated = state.updatedAt || 0;
+
+      if (remoteUpdated > localUpdated && data.stateJson) {
+        try {
+          state = migrateState(JSON.parse(data.stateJson));
+          saveState(true);
+          renderCurrentTab();
+          if (document.getElementById("cleaningEditModal").classList.contains("open")) renderCleaningModalList();
+          if (document.getElementById("quotesEditModal").classList.contains("open")) renderQuotesModalList();
+          if (initialDone) showToast("他端末の変更を反映しました ☁️");
+        } catch (e) {}
+      } else if (!initialDone && localUpdated > remoteUpdated) {
+        await pushToCloud();
+      }
+      initialDone = true;
+    }, err => {
+      console.error(err);
+      updateSyncPill("error", "同期エラー");
+      document.getElementById("fbErrorMsg").textContent = "同期エラー: " + err.message;
+    });
+  }
+
+  async function pushToCloud() {
+    if (!fb.ready || !fb.user) return;
+    try {
+      const docRef = fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main");
+      await fb.fsMod.setDoc(docRef, {
+        stateJson: JSON.stringify(state),
+        updatedAt: state.updatedAt || Date.now()
+      });
+      updateSyncPill("connected", "同期済み");
+    } catch (err) {
+      console.error(err);
+      updateSyncPill("error", "送信エラー");
+    }
+  }
+
+  // 同期モーダル操作
+  document.getElementById("openSyncBtn").addEventListener("click", () => {
+    const cfg = getSavedFbConfig();
+    if (cfg) {
+      document.getElementById("fbConfigInput").value = JSON.stringify(cfg, null, 2);
+    }
+    document.getElementById("syncModal").classList.add("open");
+  });
+
+  window.closeSyncModal = function() {
+    document.getElementById("syncModal").classList.remove("open");
+  };
+
+  document.getElementById("syncModal").addEventListener("click", e => {
+    if (e.target.id === "syncModal") closeSyncModal();
+  });
+
+  document.getElementById("saveFbConfigBtn").addEventListener("click", () => {
+    const parsed = parseFirebaseConfig(document.getElementById("fbConfigInput").value);
+    if (!parsed) {
+      alert("Firebase設定が正しく読み取れませんでした。apiKey や projectId を含む設定を貼り付けてください。");
+      return;
+    }
+    localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+    initFirebase(parsed);
+    showToast("Firebase設定を保存しました");
+  });
+
+  document.getElementById("fbLoginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("fbEmail").value.trim();
+    const pass = document.getElementById("fbPassword").value;
+    document.getElementById("fbErrorMsg").textContent = "";
+    try {
+      await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+      showToast("ログインしました ✓");
+    } catch (e) {
+      document.getElementById("fbErrorMsg").textContent = "ログイン失敗: " + e.message;
+    }
+  });
+
+  document.getElementById("fbSignupBtn").addEventListener("click", async () => {
+    const email = document.getElementById("fbEmail").value.trim();
+    const pass = document.getElementById("fbPassword").value;
+    document.getElementById("fbErrorMsg").textContent = "";
+    try {
+      await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass);
+      showToast("アカウントを作成しました ✓");
+    } catch (e) {
+      document.getElementById("fbErrorMsg").textContent = "登録失敗: " + e.message;
+    }
+  });
+
+  document.getElementById("fbLogoutBtn").addEventListener("click", async () => {
+    await fb.authMod.signOut(fb.auth);
+    showToast("ログアウトしました");
+  });
+
+  document.getElementById("fbForcePushBtn").addEventListener("click", async () => {
+    state.updatedAt = Date.now();
+    saveState(true);
+    await pushToCloud();
+    showToast("この端末のデータをクラウドへ送信しました ✓");
+  });
+
+  document.getElementById("fbForcePullBtn").addEventListener("click", async () => {
+    if (!fb.user) return;
+    const docRef = fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main");
+    const snap = await fb.fsMod.getDoc(docRef);
+    if (snap.exists() && snap.data().stateJson) {
+      state = migrateState(JSON.parse(snap.data().stateJson));
+      saveState(true);
+      renderCurrentTab();
+      showToast("クラウドから最新データを読み込みました ✓");
+    } else {
+      alert("クラウドにまだデータがありません。");
+    }
+  });
+
+  // 手動JSONバックアップ
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `nextone_backup_${todayKey}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("importJsonInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        state = migrateState(JSON.parse(ev.target.result));
+        saveState();
+        renderCurrentTab();
+        closeSyncModal();
+        showToast("バックアップを読み込みました ✓");
+      } catch (err) {
+        alert("ファイルの読み込みに失敗しました。");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // ==========================
+  // 初期起動
+  // ==========================
+  document.getElementById("headerDate").textContent =
+    `${today.getMonth() + 1}/${today.getDate()} (${WEEKDAYS[today.getDay()]})`;
+  renderHome();
+
+  const initialFbConfig = getSavedFbConfig();
+  if (initialFbConfig) {
+    initFirebase(initialFbConfig);
+  }
+</script>
+
+</body>
+</html>
