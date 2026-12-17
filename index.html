@@ -372,6 +372,72 @@ html
       display: block;
     }
 
+    /* タブ内セクション切り替え（サブタブ） */
+    .subtab-bar {
+      display: flex;
+      gap: 8px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: #4b5563;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.18s, color 0.18s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .subtab-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #a7ebd0 0%, #8ee1c1 100%);
+      color: #16221d;
+      box-shadow: 0 2px 8px rgba(142, 225, 193, 0.35);
+    }
+
+    .subtab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .subtab-btn.active .subtab-dot {
+      display: inline-block;
+    }
+
+    .subtab-panel {
+      display: none;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .subtab-panel.active {
+      display: block;
+    }
+
     /* スマホ・タブレット向けレスポンシブ */
     @media (max-width: 860px) {
       .sidebar {
@@ -441,6 +507,19 @@ html
 
       main {
         padding: 18px 14px 92px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .subtab-bar {
+        gap: 5px;
+        padding: 5px;
+      }
+      .subtab-btn {
+        min-width: 0;
+        padding: 10px 8px;
+        font-size: 12px;
+        gap: 5px;
       }
     }
 
@@ -1126,12 +1205,6 @@ html
     }
 
     /* セクション共通 */
-    .section-divider {
-      border: none;
-      border-top: 1px dashed var(--border);
-      margin: 26px 0;
-    }
-
     .section-header-row {
       display: flex;
       justify-content: space-between;
@@ -1828,7 +1901,7 @@ html
           </div>
           <div class="hero-actions">
             <div class="hero-date-chip">📅 <span id="heroDateText"></span></div>
-            <button type="button" class="btn-hero-cta" onclick="switchTab('records')">＋ 記録をつける ↗</button>
+            <button type="button" class="btn-hero-cta" onclick="openDailyRecordFromHome()">＋ 記録をつける ↗</button>
           </div>
         </div>
 
@@ -1886,7 +1959,7 @@ html
         <div id="divisionsViewList"></div>
       </section>
 
-      <!-- 3. 予定・テンプレタブ（上：カレンダー → 下：テンプレート） -->
+      <!-- 3. 予定・テンプレタブ（サブタブ切り替え：カレンダー / テンプレート） -->
       <section id="tab-schedule" class="tab-content">
         <div class="page-hero" style="margin-bottom:18px;">
           <div>
@@ -1896,47 +1969,62 @@ html
           </div>
         </div>
 
-        <div class="content-panel" style="margin-bottom:24px;">
-          <div class="cal-wrapper">
-            <div class="section-heading" style="margin-bottom:14px;">📅 カレンダー連携</div>
-            <div class="cal-header">
-              <button class="mini-btn" id="prevMonthBtn">◀</button>
-              <strong id="calMonthLabel"></strong>
-              <button class="mini-btn" id="nextMonthBtn">▶</button>
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="schedule-calendar">
+            <span>📅 カレンダー</span>
+            <span class="subtab-dot"></span>
+          </button>
+          <button type="button" class="subtab-btn" data-subtab="schedule-templates">
+            <span>📋 テンプレート</span>
+            <span class="subtab-dot"></span>
+          </button>
+        </div>
+
+        <div id="subtab-schedule-calendar" class="subtab-panel active">
+          <div class="content-panel">
+            <div class="cal-wrapper">
+              <div class="section-heading" style="margin-bottom:14px;">📅 カレンダー連携</div>
+              <div class="cal-header">
+                <button class="mini-btn" id="prevMonthBtn">◀</button>
+                <strong id="calMonthLabel"></strong>
+                <button class="mini-btn" id="nextMonthBtn">▶</button>
+              </div>
+
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="day-editor" id="dayEditor"></div>
+
+              <div class="section-title">基本の曜日ルール（自動適用）</div>
+              <div class="weekday-rules" id="weekdayRules"></div>
             </div>
-
-            <div class="cal-grid" id="calGrid"></div>
-            <div class="day-editor" id="dayEditor"></div>
-
-            <div class="section-title">基本の曜日ルール（自動適用）</div>
-            <div class="weekday-rules" id="weekdayRules"></div>
           </div>
         </div>
 
-        <div class="content-panel">
-          <div class="section-heading" style="margin-bottom:14px;">📋 テンプレート管理</div>
-          <div class="template-pills" id="templatePills"></div>
+        <div id="subtab-schedule-templates" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-heading" style="margin-bottom:14px;">📋 テンプレート管理</div>
+            <div class="template-pills" id="templatePills"></div>
 
-          <div class="input-row">
-            <input type="text" id="newTemplateName" placeholder="新しいテンプレート名（例：試験前日）" />
-            <button class="btn-small" id="addTemplateBtn">追加</button>
-          </div>
+            <div class="input-row">
+              <input type="text" id="newTemplateName" placeholder="新しいテンプレート名（例：試験前日）" />
+              <button class="btn-small" id="addTemplateBtn">追加</button>
+            </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-            <div class="section-title" style="margin:0;" id="editingTemplateTitle">タスク編集</div>
-            <button class="mini-btn danger" id="deleteTemplateBtn">このテンプレを削除</button>
-          </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+              <div class="section-title" style="margin:0;" id="editingTemplateTitle">タスク編集</div>
+              <button class="mini-btn danger" id="deleteTemplateBtn">このテンプレを削除</button>
+            </div>
 
-          <ul class="item-list" id="templateTaskList"></ul>
+            <ul class="item-list" id="templateTaskList"></ul>
 
-          <div class="input-row" style="margin-bottom:0;">
-            <input type="text" id="newTaskText" placeholder="やるべきことを入力" />
-            <button class="btn-small" id="addTaskBtn">追加</button>
+            <div class="input-row" style="margin-bottom:0;">
+              <input type="text" id="newTaskText" placeholder="やるべきことを入力" />
+              <button class="btn-small" id="addTaskBtn">追加</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. 会社管理タブ（上：お掃除マップ → 中：買い物リスト → 下：名言集） -->
+      <!-- 4. 会社管理タブ（サブタブ切り替え：お掃除マップ / 買い物リスト / 名言集） -->
       <section id="tab-company" class="tab-content">
         <div class="page-hero" style="margin-bottom:18px;">
           <div>
@@ -1946,58 +2034,79 @@ html
           </div>
         </div>
 
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="company-cleaning">
+            <span>🧹 お掃除マップ</span>
+            <span class="subtab-dot"></span>
+          </button>
+          <button type="button" class="subtab-btn" data-subtab="company-shopping">
+            <span>🛒 買い物リスト</span>
+            <span class="subtab-dot"></span>
+          </button>
+          <button type="button" class="subtab-btn" data-subtab="company-quotes">
+            <span>💬 名言集</span>
+            <span class="subtab-dot"></span>
+          </button>
+        </div>
+
         <!-- お掃除マップ -->
-        <div class="content-panel" style="margin-bottom:20px;">
-          <div class="section-header-row">
-            <div class="section-heading">🧹 お掃除マップ</div>
-            <button class="btn-edit-open" onclick="openCleaningEditModal()">✎ 編集</button>
+        <div id="subtab-company-cleaning" class="subtab-panel active">
+          <div class="content-panel">
+            <div class="section-header-row">
+              <div class="section-heading">🧹 お掃除マップ</div>
+              <button class="btn-edit-open" onclick="openCleaningEditModal()">✎ 編集</button>
+            </div>
+            <p class="section-sub">
+              次にやる掃除が1つだけ表示されます。最後まで完了するとチェックが解除され、1番目から繰り返せます。
+            </p>
+
+            <div class="home-task-area" id="cleaningPlayArea" style="margin-bottom:18px;"></div>
+
+            <div class="section-title" style="font-size:13px; color:var(--muted);">登録中の項目リスト（全 <span id="cleaningCountLabel">0</span> 件）</div>
+            <ul class="item-list" id="cleaningReadOnlyList" style="margin-bottom:0;"></ul>
           </div>
-          <p class="section-sub">
-            次にやる掃除が1つだけ表示されます。最後まで完了するとチェックが解除され、1番目から繰り返せます。
-          </p>
-
-          <div class="home-task-area" id="cleaningPlayArea" style="margin-bottom:18px;"></div>
-
-          <div class="section-title" style="font-size:13px; color:var(--muted);">登録中の項目リスト（全 <span id="cleaningCountLabel">0</span> 件）</div>
-          <ul class="item-list" id="cleaningReadOnlyList" style="margin-bottom:0;"></ul>
         </div>
 
         <!-- 買い物リスト -->
-        <div class="content-panel" style="margin-bottom:20px;">
-          <div class="section-header-row">
-            <div class="section-heading">🛒 買い物リスト</div>
-          </div>
-          <p class="section-sub">
-            チェックするとリストから消去されます。「日常」と「いつか」のセクションに分けて管理できます。
-          </p>
+        <div id="subtab-company-shopping" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-header-row">
+              <div class="section-heading">🛒 買い物リスト</div>
+            </div>
+            <p class="section-sub">
+              チェックするとリストから消去されます。「日常」と「いつか」のセクションに分けて管理できます。
+            </p>
 
-          <div class="input-row">
-            <select id="newShoppingCategory" style="width:auto; flex-shrink:0;">
-              <option value="daily">日常</option>
-              <option value="someday">いつか</option>
-            </select>
-            <input type="text" id="newShoppingText" placeholder="買うものを入力（例：トイレットペーパー）" />
-            <button class="btn-small" id="addShoppingBtn">追加</button>
-          </div>
+            <div class="input-row">
+              <select id="newShoppingCategory" style="width:auto; flex-shrink:0;">
+                <option value="daily">日常</option>
+                <option value="someday">いつか</option>
+              </select>
+              <input type="text" id="newShoppingText" placeholder="買うものを入力（例：トイレットペーパー）" />
+              <button class="btn-small" id="addShoppingBtn">追加</button>
+            </div>
 
-          <div id="shoppingListArea"></div>
+            <div id="shoppingListArea"></div>
+          </div>
         </div>
 
         <!-- 名言集 -->
-        <div class="content-panel">
-          <div class="section-header-row">
-            <div class="section-heading">💬 モチベ名言集</div>
-            <button class="btn-edit-open" onclick="openQuotesEditModal()">✎ 編集</button>
-          </div>
-          <p class="section-sub">
-            登録されている名言の中から毎日1つランダムでHOMEに表示されます。
-          </p>
+        <div id="subtab-company-quotes" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-header-row">
+              <div class="section-heading">💬 モチベ名言集</div>
+              <button class="btn-edit-open" onclick="openQuotesEditModal()">✎ 編集</button>
+            </div>
+            <p class="section-sub">
+              登録されている名言の中から毎日1つランダムでHOMEに表示されます。
+            </p>
 
-          <ul class="item-list" id="quotesReadOnlyList" style="margin-bottom:0;"></ul>
+            <ul class="item-list" id="quotesReadOnlyList" style="margin-bottom:0;"></ul>
+          </div>
         </div>
       </section>
 
-      <!-- 5. 記録タブ（日次・週次・月次） -->
+      <!-- 5. 記録タブ（サブタブ切り替え：日次 / 週次 / 月次） -->
       <section id="tab-records" class="tab-content">
         <div class="page-hero" style="margin-bottom:18px;">
           <div>
@@ -2007,8 +2116,23 @@ html
           </div>
         </div>
 
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="records-daily">
+            <span>📝 日次記録</span>
+            <span class="subtab-dot"></span>
+          </button>
+          <button type="button" class="subtab-btn" data-subtab="records-weekly">
+            <span>📆 週次記録</span>
+            <span class="subtab-dot"></span>
+          </button>
+          <button type="button" class="subtab-btn" data-subtab="records-monthly">
+            <span>🗓️ 月次記録</span>
+            <span class="subtab-dot"></span>
+          </button>
+        </div>
+
         <!-- 日次 -->
-        <div style="margin-bottom:26px;">
+        <div id="subtab-records-daily" class="subtab-panel active">
           <div class="section-heading" style="margin-bottom:6px;">📝 日次記録</div>
           <p class="section-sub">
             その日の点数（0〜100点）と、気づきや振り返りを残せます。
@@ -2017,10 +2141,8 @@ html
           <div id="dailyRecordHistory" class="record-history-list"></div>
         </div>
 
-        <hr class="section-divider" />
-
         <!-- 週次 -->
-        <div style="margin-bottom:26px;">
+        <div id="subtab-records-weekly" class="subtab-panel">
           <div class="section-heading" style="margin-bottom:6px;">📆 週次記録</div>
           <p class="section-sub">
             週の目標とまとめを記録できます。まとめはコピーしてAIに振り返りフィードバックをもらえます。
@@ -2028,10 +2150,8 @@ html
           <div id="weeklyRecordArea"></div>
         </div>
 
-        <hr class="section-divider" />
-
         <!-- 月次 -->
-        <div>
+        <div id="subtab-records-monthly" class="subtab-panel">
           <div class="section-heading" style="margin-bottom:6px;">🗓️ 月次記録</div>
           <p class="section-sub">
             月の目標とまとめを記録できます。週次と同様にコピーしてAIにフィードバックをもらえます。
@@ -2431,6 +2551,16 @@ html
     if (targetBtn) targetBtn.click();
   };
 
+  function activateSubTab(subtabName) {
+    const targetBtn = document.querySelector(`.subtab-btn[data-subtab="${subtabName}"]`);
+    if (targetBtn) targetBtn.click();
+  }
+
+  window.openDailyRecordFromHome = function() {
+    window.switchTab("records");
+    activateSubTab("records-daily");
+  };
+
   function renderCurrentTab() {
     const tab = getActiveTab();
     if (tab === "home") renderHome();
@@ -2439,6 +2569,21 @@ html
     if (tab === "company") renderCompany();
     if (tab === "records") renderRecords();
   }
+
+  // ==========================
+  // サブタブ切り替え
+  // ==========================
+  document.querySelectorAll(".subtab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const bar = btn.closest(".subtab-bar");
+      const tabSection = btn.closest(".tab-content");
+      bar.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      tabSection.querySelectorAll(".subtab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = document.getElementById(`subtab-${btn.dataset.subtab}`);
+      if (panel) panel.classList.add("active");
+    });
+  });
 
   // ==========================
   // HOME: ウェルカム＆名言
@@ -2810,7 +2955,7 @@ html
   });
 
   // ==========================
-  // 予定・テンプレタブ（上：カレンダー → 下：テンプレート）
+  // 予定・テンプレタブ（カレンダー / テンプレート）
   // ==========================
   function renderCalendar() {
     const year = calViewDate.getFullYear();
@@ -3024,7 +3169,7 @@ html
   });
 
   // ==========================
-  // 会社管理タブ（お掃除マップ ／ 買い物リスト ／ 名言集）
+  // 会社管理タブ（お掃除マップ / 買い物リスト / 名言集）
   // ==========================
   function renderCleaningView() {
     const playArea = document.getElementById("cleaningPlayArea");
