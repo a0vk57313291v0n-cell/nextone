@@ -4,7 +4,7 @@ html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextOne - 目標達成サポート</title>
+  <title>東　彼方 - 目標達成サポート</title>
   <style>
     :root {
       --bg: #f6f3eb;
@@ -75,7 +75,7 @@ html
     .tab-content { display: none; max-width: 1020px; margin: 0 auto; }
     .tab-content.active { display: block; }
 
-    /* タブ内セクション切り替え（添付画像上部の選択肢ボタン） */
+    /* タブ内セクション切り替え（選択肢ボタン） */
     .subtab-bar { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; align-items: center; }
     .subtab-btn { padding: 9px 18px; border: none; border-radius: 10px; background: transparent; color: #374151; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.16s, color 0.16s; white-space: nowrap; }
     .subtab-btn:hover { background: #dff6eb; color: #163327; }
@@ -254,16 +254,21 @@ html
     .record-history-item:hover { background: var(--surface-subtle); }
     .record-score-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; background: #fff0f3; color: #c8143e; flex-shrink: 0; }
 
-    /* カレンダー */
+    /* カレンダー＆🌟シール */
     .cal-wrapper { max-width: 620px; margin: 0 auto; }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
     .cal-weekday { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0; font-weight: 700; }
-    .cal-day { aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; background: var(--surface); color: var(--text); }
+    .cal-day { position: relative; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; background: var(--surface); color: var(--text); }
     .cal-day.selected { border: 2px solid var(--primary); background: #fff5f7; }
     .cal-day.today { font-weight: 800; }
     .cal-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+    .cal-star { position: absolute; top: 3px; right: 4px; font-size: 12px; line-height: 1; pointer-events: none; }
+    @media (max-width: 480px) { .cal-star { top: 2px; right: 2px; font-size: 10px; } }
     .day-editor { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 20px; }
+    .btn-star-toggle { padding: 7px 14px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .btn-star-toggle:hover { background: #fef3c7; }
+    .btn-star-toggle.active { background: #fde68a; border-color: #f59e0b; color: #78350f; }
     .weekday-rules { display: flex; flex-direction: column; gap: 8px; }
     .rule-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
 
@@ -286,7 +291,7 @@ html
         <span class="logo-tile-1"></span><span class="logo-tile-2"></span><span class="logo-tile-3"></span><span class="logo-tile-4"></span>
       </div>
       <div class="brand-text-wrap">
-        <div class="brand-name">NextOne</div>
+        <div class="brand-name">東　彼方</div>
         <div class="brand-sub">GOAL SUPPORT</div>
       </div>
     </div>
@@ -304,7 +309,7 @@ html
       </button>
       <button class="nav-btn" data-tab="schedule">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-        <span class="nav-text-group"><span class="nav-title">予定・テンプレ</span><span class="nav-sub">カレンダーと曜日設定</span></span>
+        <span class="nav-text-group"><span class="nav-title">予定</span><span class="nav-sub">カレンダーとテンプレ</span></span>
         <span class="nav-active-dot"></span>
       </button>
       <button class="nav-btn" data-tab="company">
@@ -331,14 +336,14 @@ html
           <div class="brand-logo" style="width:24px; height:24px; gap:2.5px;" aria-hidden="true">
             <span class="logo-tile-1"></span><span class="logo-tile-2"></span><span class="logo-tile-3"></span><span class="logo-tile-4"></span>
           </div>
-          <span>NextOne</span>
+          <span>東　彼方</span>
         </div>
         <div class="breadcrumb"><span>MY WORKSPACE</span><span>/</span><span class="breadcrumb-current" id="breadcrumbCurrent">HOME</span></div>
       </div>
       <div class="topbar-right">
         <div class="date-label" id="headerDate"></div>
         <button class="sync-pill" id="openSyncBtn"><span id="syncDot">☁️</span><span id="syncLabel">同期設定</span></button>
-        <div class="user-avatar-badge" title="NextOne">N</div>
+        <div class="user-avatar-badge" title="東　彼方">東</div>
       </div>
     </header>
 
@@ -348,7 +353,7 @@ html
         <div class="page-hero">
           <div>
             <div class="hero-eyebrow">GOAL SUPPORT WORKSPACE</div>
-            <h1 class="hero-title">NextOne<span class="accent-dot">.</span></h1>
+            <h1 class="hero-title">東　彼方<span class="accent-dot">.</span></h1>
             <p class="hero-subtitle">今日も、あなたらしい一歩を。</p>
           </div>
           <div class="hero-actions">
@@ -398,13 +403,13 @@ html
         <div id="divisionsViewList"></div>
       </section>
 
-      <!-- 3. 予定・テンプレ -->
+      <!-- 3. 予定 -->
       <section id="tab-schedule" class="tab-content">
         <div class="page-hero" style="margin-bottom:14px;">
           <div>
             <div class="hero-eyebrow">SCHEDULE &amp; TEMPLATES</div>
-            <h2 class="hero-title" style="font-size:26px;">予定・テンプレ<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">カレンダーのモード割り当てと、各テンプレートのタスク順を管理できます。</p>
+            <h2 class="hero-title" style="font-size:26px;">予定<span class="accent-dot">.</span></h2>
+            <p class="hero-subtitle">カレンダーのモード割り当て・🌟シール管理と、テンプレートのタスク順を管理できます。</p>
           </div>
         </div>
         <div class="subtab-bar">
@@ -631,7 +636,7 @@ html
   const FB_CONFIG_KEY = "nextone_fb_config_v1";
   const COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
   const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
-  const TAB_LABELS = { home: "HOME", divisions: "事業部", schedule: "予定・テンプレ", company: "会社管理", records: "記録" };
+  const TAB_LABELS = { home: "HOME", divisions: "事業部", schedule: "予定", company: "会社管理", records: "記録" };
 
   function uid() { return Math.random().toString(36).slice(2, 10); }
   function formatDateKey(date) {
@@ -702,6 +707,7 @@ html
     ],
     weekdayRules: { 0: "off", 1: "work", 2: "work", 3: "work", 4: "work", 5: "work", 6: "off" },
     calendarOverrides: {},
+    calendarStars: {},
     progress: {},
     completedWorkDays: {},
     quotes: [
@@ -753,6 +759,7 @@ html
     if (!Array.isArray(merged.cleaningCompletedIds)) merged.cleaningCompletedIds = [];
     if (!Array.isArray(merged.shoppingList)) merged.shoppingList = [];
     merged.shoppingList = merged.shoppingList.map(item => ({ id: item.id || uid(), text: item.text || "", category: item.category === "someday" ? "someday" : "daily" }));
+    if (!merged.calendarStars || typeof merged.calendarStars !== "object") merged.calendarStars = {};
     if (!merged.records || typeof merged.records !== "object") merged.records = { daily: {}, weekly: {}, monthly: {} };
     if (!merged.records.daily || typeof merged.records.daily !== "object") merged.records.daily = {};
     if (!merged.records.weekly || typeof merged.records.weekly !== "object") merged.records.weekly = {};
@@ -937,7 +944,7 @@ html
     const tpl = getTemplateForDate(todayKey);
     if (!tpl || tpl.tasks.length === 0) {
       if (countPill) countPill.textContent = "0 / 0";
-      container.innerHTML = `<div class="all-done-box"><p style="font-size:14px;">今日のテンプレートにタスクがありません。「予定・テンプレ」タブから追加してください。</p></div>`;
+      container.innerHTML = `<div class="all-done-box"><p style="font-size:14px;">今日のテンプレートにタスクがありません。「予定」タブから追加してください。</p></div>`;
       return;
     }
     const completedIds = state.progress[todayKey] || [];
@@ -1094,7 +1101,7 @@ html
   };
   document.getElementById("divisionEditModal").addEventListener("click", e => { if (e.target.id === "divisionEditModal") closeDivisionModal(); });
 
-  // 予定・テンプレタブ
+  // 予定タブ（カレンダー＋🌟シール ＆ テンプレート）
   function renderCalendar() {
     const year = calViewDate.getFullYear(), month = calViewDate.getMonth();
     document.getElementById("calMonthLabel").textContent = `${year}年 ${month + 1}月`;
@@ -1106,12 +1113,14 @@ html
     for (let d = 1; d <= daysInMonth; d++) {
       const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const tpl = getTemplateForDate(key);
-      html += `<button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="selectCalendarDay('${key}')"><span>${d}</span><span class="cal-dot" style="background:${tpl.color}"></span></button>`;
+      const hasStar = !!(state.calendarStars && state.calendarStars[key]);
+      html += `<button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="selectCalendarDay('${key}')">${hasStar ? '<span class="cal-star">🌟</span>' : ''}<span>${d}</span><span class="cal-dot" style="background:${tpl.color}"></span></button>`;
     }
     grid.innerHTML = html;
 
     const overrideId = state.calendarOverrides[selectedDateKey];
     const currentTpl = getTemplateForDate(selectedDateKey);
+    const hasSelectedStar = !!(state.calendarStars && state.calendarStars[selectedDateKey]);
     document.getElementById("dayEditor").innerHTML = `
       <div style="font-size:13px; font-weight:700; margin-bottom:8px;">
         ${selectedDateKey} のテンプレート設定
@@ -1120,6 +1129,12 @@ html
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         ${state.templates.map(t => `<button class="pill ${currentTpl.id === t.id ? "active" : ""}" style="${currentTpl.id === t.id ? `background:${t.color}` : ""}" onclick="setDateOverride('${selectedDateKey}', '${t.id}')">${escapeHtml(t.name)}</button>`).join("")}
         ${overrideId ? `<button class="mini-btn" onclick="clearDateOverride('${selectedDateKey}')">基本ルールに戻す</button>` : ""}
+      </div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:12.5px; font-weight:700; color:var(--muted);">カレンダーシール</span>
+        <button type="button" class="btn-star-toggle ${hasSelectedStar ? "active" : ""}" onclick="toggleCalendarStar('${selectedDateKey}')">
+          ${hasSelectedStar ? "🌟 シールを貼っています（外す）" : "🌟 シールを貼る"}
+        </button>
       </div>`;
 
     document.getElementById("weekdayRules").innerHTML = WEEKDAYS.map((w, idx) => `
@@ -1133,6 +1148,18 @@ html
   window.selectCalendarDay = function(key) { selectedDateKey = key; renderCalendar(); };
   window.setDateOverride = function(dateKey, tplId) { state.calendarOverrides[dateKey] = tplId; saveState(); renderCalendar(); };
   window.clearDateOverride = function(dateKey) { delete state.calendarOverrides[dateKey]; saveState(); renderCalendar(); };
+  window.toggleCalendarStar = function(dateKey) {
+    if (!state.calendarStars || typeof state.calendarStars !== "object") state.calendarStars = {};
+    if (state.calendarStars[dateKey]) {
+      delete state.calendarStars[dateKey];
+      showToast("🌟 シールを外しました");
+    } else {
+      state.calendarStars[dateKey] = true;
+      showToast("🌟 シールを貼りました！");
+    }
+    saveState();
+    renderCalendar();
+  };
   window.setWeekdayRule = function(dayIdx, tplId) { state.weekdayRules[dayIdx] = tplId; saveState(); renderCalendar(); };
   document.getElementById("prevMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderCalendar(); });
   document.getElementById("nextMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderCalendar(); });
@@ -1533,7 +1560,7 @@ html
         <div><label class="field-label">🎯 月の目標</label><textarea id="monthlyRecordGoal" placeholder="今月達成したい目標やマイルストーンとの連動を入力">${escapeHtml(rec.goal || "")}</textarea></div>
         <div>
           <div class="record-field-header"><label class="field-label" style="margin:0;">📝 月のまとめ（振り返り）</label><div class="mini-btns"><button type="button" class="mini-btn primary" onclick="copyMonthlySummary()">📋 まとめをコピー</button><button type="button" class="mini-btn" onclick="copyMonthlyForAI()">🤖 目標も一緒にコピー</button></div></div>
-          <textarea id="monthlyRecordSummary" style="min-height:110px;" placeholder="今月の成果・反省・来月へ活かしたいことを書いて、コピーしてAIにフィードバックをもらいましょう">${escapeHtml(rec.summary || "")}</textarea>
+          <textarea id="monthlyRecordSummary" style="min-height:110px;" placeholder="今月の成果・反省・来月へ活かしたいことを書いて、コピーしてAIにフィードバックをもらえます">${escapeHtml(rec.summary || "")}</textarea>
         </div>
         <div class="record-footer-row"><span class="record-status">${state.records.monthly[recordMonthKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveMonthlyRecord()">保存する</button></div>
       </div>`;
@@ -1691,7 +1718,7 @@ html
   document.getElementById("exportJsonBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = `nextone_backup_${todayKey}.json`; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement("a"); a.href = url; a.download = `azuma_kanata_backup_${todayKey}.json`; a.click(); URL.revokeObjectURL(url);
   });
   document.getElementById("importJsonInput").addEventListener("change", e => {
     const file = e.target.files[0]; if (!file) return;
@@ -1712,4 +1739,3 @@ html
 </script>
 </body>
 </html>
-
