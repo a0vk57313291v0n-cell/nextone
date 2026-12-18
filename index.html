@@ -4,7 +4,7 @@ html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextOne - 目標達成サポート</title>
+  <title>東　彼方 - 目標達成サポート</title>
   <style>
     :root {
       --bg: #f6f3eb;
@@ -18,1838 +18,360 @@ html
       --border: #e7e2d6;
       --success: #10b981;
       --mint: #97e3c4;
-      --mint-light: #a6ead0;
-      --mint-deep: #155e46;
       --sage: #6e8b57;
       --teal: #2a8c72;
       --teal-hover: #21705b;
       --accent-bg: linear-gradient(135deg, #a1e8ca 0%, #8edec0 100%);
       --shadow-sm: 0 2px 10px rgba(31, 36, 43, 0.04);
-      --shadow-md: 0 10px 28px rgba(31, 36, 43, 0.06);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-    }
-
-    /* 全体シェル（PC：左サイドバー + 右ワークスペース） */
-    .app-shell {
-      width: 100%;
-      min-height: 100dvh;
-      display: flex;
-      background: var(--bg);
-      position: relative;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; }
+    .app-shell { width: 100%; min-height: 100dvh; display: flex; background: var(--bg); position: relative; }
 
     /* 左サイドバー */
-    .sidebar {
-      width: 248px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      padding: 22px 16px 20px;
-      position: sticky;
-      top: 0;
-      height: 100dvh;
-      z-index: 40;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 8px 22px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .brand-logo span {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .logo-tile-1 {
-      background: #f41e4e;
-      border-radius: 5px;
-      transform: rotate(-6deg);
-    }
-
-    .logo-tile-2 {
-      background: #97e3c4;
-      border-radius: 5px;
-    }
-
-    .logo-tile-3 {
-      background: #6e8b57;
-      border-radius: 999px;
-    }
-
-    .logo-tile-4 {
-      background: #f5c443;
-      border-radius: 5px;
-    }
-
-    .brand-text-wrap {
-      min-width: 0;
-    }
-
-    .brand-name {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .sidebar-section-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #9ca3af;
-      padding: 6px 10px 10px;
-    }
-
-    nav.sidebar-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .nav-btn {
-      width: 100%;
-      padding: 11px 12px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: #374151;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-align: left;
-      transition: background 0.18s, color 0.18s, transform 0.12s;
-      position: relative;
-    }
-
-    .nav-btn:hover {
-      background: var(--surface-subtle);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, #a7ebd0 0%, #8ee1c1 100%);
-      color: #16221d;
-    }
-
-    .nav-icon {
-      width: 20px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #4b5563;
-    }
-
-    .nav-btn.active .nav-icon {
-      color: #16221d;
-    }
-
-    .nav-text-group {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .nav-title {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    .nav-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-btn.active .nav-sub {
-      color: #2c5243;
-    }
-
-    .nav-active-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--primary);
-      opacity: 0;
-      flex-shrink: 0;
-      transition: opacity 0.15s;
-    }
-
-    .nav-btn.active .nav-active-dot {
-      opacity: 1;
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      padding: 14px 10px 4px;
-      border-top: 1px solid var(--border);
-    }
-
-    .sidebar-sparkle {
-      color: #4b9b74;
-      font-size: 14px;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .sidebar-catch {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.45;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
+    .sidebar { width: 248px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 22px 16px 20px; position: sticky; top: 0; height: 100dvh; z-index: 40; }
+    .brand-box { display: flex; align-items: center; gap: 12px; padding: 4px 8px 22px; }
+    .brand-logo { width: 36px; height: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex-shrink: 0; }
+    .brand-logo span { display: block; width: 100%; height: 100%; }
+    .logo-tile-1 { background: #f41e4e; border-radius: 5px; transform: rotate(-6deg); }
+    .logo-tile-2 { background: #97e3c4; border-radius: 5px; }
+    .logo-tile-3 { background: #6e8b57; border-radius: 999px; }
+    .logo-tile-4 { background: #f5c443; border-radius: 5px; }
+    .brand-text-wrap { min-width: 0; }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1.2; }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
+    .sidebar-section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #9ca3af; padding: 6px 10px 10px; }
+    nav.sidebar-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-btn { width: 100%; padding: 11px 12px; border: none; border-radius: 12px; background: transparent; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 11px; text-align: left; transition: background 0.18s, color 0.18s; position: relative; }
+    .nav-btn:hover { background: var(--surface-subtle); }
+    .nav-btn.active { background: linear-gradient(135deg, #a7ebd0 0%, #8ee1c1 100%); color: #16221d; }
+    .nav-icon { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #4b5563; }
+    .nav-btn.active .nav-icon { color: #16221d; }
+    .nav-text-group { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .nav-title { font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+    .nav-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-btn.active .nav-sub { color: #2c5243; }
+    .nav-active-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); opacity: 0; flex-shrink: 0; }
+    .nav-btn.active .nav-active-dot { opacity: 1; }
+    .sidebar-footer { margin-top: auto; padding: 14px 10px 4px; border-top: 1px solid var(--border); }
+    .sidebar-sparkle { color: #4b9b74; font-size: 14px; margin-bottom: 4px; display: block; }
+    .sidebar-catch { font-size: 14px; font-weight: 800; line-height: 1.45; color: var(--text); }
 
     /* 右側ワークスペース */
-    .workspace {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
-    }
+    .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
+    header.topbar { height: 54px; padding: 0 28px; border-bottom: 1px solid var(--border); background: rgba(250, 248, 242, 0.92); backdrop-filter: blur(8px); display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 30; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mobile-brand { display: none; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--text); }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+    .breadcrumb-current { color: var(--text); }
+    .topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .date-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .sync-pill:hover { background: var(--surface-subtle); }
+    .sync-pill.connected { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+    .sync-pill.error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+    .user-avatar-badge { width: 30px; height: 30px; border-radius: 50%; background: #eaf6ef; border: 1px solid #bfe3cf; color: #21664c; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    main { flex: 1; padding: 28px 34px 48px; }
+    .tab-content { display: none; max-width: 1020px; margin: 0 auto; }
+    .tab-content.active { display: block; }
 
-    header.topbar {
-      height: 54px;
-      padding: 0 28px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(250, 248, 242, 0.9);
-      backdrop-filter: blur(8px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
+    /* タブ内セクション切り替え（選択肢ボタン） */
+    .subtab-bar { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; align-items: center; }
+    .subtab-btn { padding: 9px 18px; border: none; border-radius: 10px; background: transparent; color: #374151; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.16s, color 0.16s; white-space: nowrap; }
+    .subtab-btn:hover { background: #dff6eb; color: #163327; }
+    .subtab-btn.active { background: #a3eccb; color: #132c21; }
+    .subtab-panel { display: none; animation: fadeSlideIn 0.22s ease; }
+    .subtab-panel.active { display: block; }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .mobile-brand {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .breadcrumb-current {
-      color: var(--text);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .date-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .sync-pill:hover {
-      background: var(--surface-subtle);
-    }
-
-    .sync-pill.connected {
-      border-color: #a7f3d0;
-      background: #ecfdf5;
-      color: #047857;
-    }
-
-    .sync-pill.error {
-      border-color: #fecaca;
-      background: #fef2f2;
-      color: #b91c1c;
-    }
-
-    .user-avatar-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #eaf6ef;
-      border: 1px solid #bfe3cf;
-      color: #21664c;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    main {
-      flex: 1;
-      padding: 28px 34px 48px;
-    }
-
-    .tab-content {
-      display: none;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    /* スマホ・タブレット向けレスポンシブ */
     @media (max-width: 860px) {
-      .sidebar {
-        position: fixed;
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: 66px;
-        flex-direction: row;
-        padding: 4px 6px;
-        border-right: none;
-        border-top: 1px solid var(--border);
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
-      }
-
-      .brand-box,
-      .sidebar-section-label,
-      .sidebar-footer,
-      .nav-sub,
-      .nav-active-dot {
-        display: none;
-      }
-
-      nav.sidebar-nav {
-        flex-direction: row;
-        gap: 2px;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .nav-btn {
-        flex: 1;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 3px;
-        padding: 6px 2px;
-        border-radius: 10px;
-        text-align: center;
-      }
-
-      .nav-text-group {
-        align-items: center;
-      }
-
-      .nav-title {
-        font-size: 10.5px;
-      }
-
-      header.topbar {
-        padding: 0 14px;
-      }
-
-      .mobile-brand {
-        display: inline-flex;
-      }
-
-      .breadcrumb {
-        display: none;
-      }
-
-      .user-avatar-badge {
-        display: none;
-      }
-
-      main {
-        padding: 18px 14px 92px;
-      }
+      .sidebar { position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: 66px; flex-direction: row; padding: 4px 6px; border-right: none; border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04); }
+      .brand-box, .sidebar-section-label, .sidebar-footer, .nav-sub, .nav-active-dot { display: none; }
+      nav.sidebar-nav { flex-direction: row; gap: 2px; align-items: center; justify-content: space-between; }
+      .nav-btn { flex: 1; flex-direction: column; justify-content: center; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 10px; text-align: center; }
+      .nav-text-group { align-items: center; }
+      .nav-title { font-size: 10.5px; }
+      header.topbar { padding: 0 14px; }
+      .mobile-brand { display: inline-flex; }
+      .breadcrumb, .user-avatar-badge { display: none; }
+      main { padding: 18px 14px 92px; }
     }
-
-    /* ヒーローヘッダー */
-    .page-hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .hero-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .hero-title {
-      font-size: clamp(26px, 4vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--text);
-    }
-
-    .hero-title .accent-dot {
-      color: var(--primary);
-    }
-
-    .hero-subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hero-date-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #4b5563;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid var(--border);
-    }
-
-    .btn-hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(244, 30, 78, 0.25);
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    .btn-hero-cta:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    /* ウェルカム＆今日の名言（ミントグリーンバナー） */
-    .welcome-banner {
-      width: 100%;
-      background: var(--accent-bg);
-      border: 1px solid #82d7b6;
-      border-radius: 18px;
-      padding: 24px 28px;
-      margin-bottom: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 8px 24px rgba(142, 222, 192, 0.22);
-    }
-
-    .welcome-main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .welcome-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .welcome-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #1f4d3b;
-    }
-
-    .welcome-eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-
-    .welcome-greeting {
-      font-size: clamp(20px, 3vw, 26px);
-      font-weight: 800;
-      color: #17231e;
-      letter-spacing: -0.02em;
-    }
-
-    .btn-reroll {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(31, 77, 59, 0.18);
-      color: #1b4d3a;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-
-    .btn-reroll:hover {
-      background: #ffffff;
-    }
-
-    .quote-display {
-      font-size: 14px;
-      line-height: 1.65;
-      color: #1f352c;
-      font-weight: 600;
-    }
-
-    .quote-author {
-      font-size: 12px;
-      color: #2f5747;
-      font-weight: 600;
-    }
-
-    .welcome-illustration {
-      flex-shrink: 0;
-      width: 210px;
-      height: 132px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     @media (max-width: 640px) {
-      .welcome-banner {
-        padding: 18px;
-      }
-      .welcome-illustration {
-        display: none;
-      }
-    }
-
-    /* TODAY'S FOCUS セクション */
-    .focus-section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .focus-section-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-    }
-
-    .focus-section-hint {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .home-focus-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 860px) {
-      .home-focus-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* 共通パネルカード（上部カラーライン付き） */
-    .focus-panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .focus-panel-card.pink-top {
-      border-top: 3.5px solid var(--primary);
-    }
-
-    .focus-panel-card.sage-top {
-      border-top: 3.5px solid var(--sage);
-    }
-
-    .panel-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .panel-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .panel-icon-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .panel-icon-badge.pink {
-      background: #fff0f3;
-      color: var(--primary);
-    }
-
-    .panel-icon-badge.sage {
-      background: #eef4eb;
-      color: var(--sage);
-    }
-
-    .panel-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-
-    .panel-heading {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 1px;
-    }
-
-    .panel-count-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #4b5563;
-      white-space: nowrap;
-    }
-
-    /* やること・お掃除1タスク表示共通 */
-    .home-task-area {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      text-align: left;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .template-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .streak-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #b45309;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-    }
-
-    .task-card {
-      width: 100%;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 18px;
-      margin-bottom: 14px;
-      animation: fadeSlideIn 0.3s ease;
-    }
-
-    .task-card.cleaning-theme {
-      background: #f2fbf7;
-      border-color: #bcebd7;
-    }
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .task-step-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .task-card.cleaning-theme .task-step-label {
-      color: var(--teal);
-    }
-
-    .task-title {
-      font-size: clamp(17px, 2.2vw, 21px);
-      font-weight: 800;
-      line-height: 1.45;
-      margin-bottom: 18px;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .btn-complete {
-      width: 100%;
-      padding: 13px 20px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(244, 30, 78, 0.2);
-    }
-
-    .btn-complete:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-complete.cleaning-btn {
-      background: var(--teal);
-      box-shadow: 0 4px 12px rgba(42, 140, 114, 0.2);
-    }
-
-    .btn-complete.cleaning-btn:hover {
-      background: var(--teal-hover);
-    }
-
-    .btn-complete:active {
-      transform: scale(0.98);
-    }
-
-    .progress-box {
-      width: 100%;
-      margin-top: auto;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 7px;
-      background: #eae5d9;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: #4ab88d;
-      transition: width 0.3s ease;
-    }
-
-    .home-sub-actions {
-      margin-top: 12px;
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-    }
-
-    .btn-text {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .all-done-box {
-      width: 100%;
-      background: #f0fdf6;
-      border: 1px solid #bcebd3;
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      animation: fadeSlideIn 0.3s ease;
-    }
-
-    /* MILESTONEエリア */
-    .milestone-section {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .milestone-focus-card {
-      width: 100%;
-      border-radius: 14px;
-      padding: 16px 18px;
-      border: 1.5px solid var(--sage);
-      background: var(--surface-subtle);
-      cursor: pointer;
-      margin-bottom: 12px;
-      transition: transform 0.15s, box-shadow 0.15s;
-      text-align: left;
-    }
-
-    .milestone-focus-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .milestone-focus-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .focus-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .milestone-div-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .milestone-focus-text {
-      font-size: clamp(16px, 2vw, 19px);
-      font-weight: 800;
-      line-height: 1.45;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .milestone-sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    @media (max-width: 500px) {
-      .milestone-sub-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .milestone-sub-card {
-      border-radius: 12px;
-      padding: 12px 13px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      cursor: pointer;
-      transition: background 0.15s, transform 0.15s;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .milestone-sub-card:hover {
-      background: #f1ede2;
-      transform: translateY(-1px);
-    }
-
-    .milestone-sub-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .div-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .milestone-sub-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .milestone-sub-text {
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .edit-icon {
-      font-size: 13px;
-      color: var(--muted);
-      opacity: 0.75;
-    }
-
-    /* 事業部タブ・各タブ用ホワイトパネル */
-    .content-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .division-view-card {
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .division-view-card.is-focus {
-      background: #fafcf9;
-    }
-
-    .division-view-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .division-view-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .division-view-milestone {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.5;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .btn-edit-open {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-edit-open:hover {
-      background: var(--surface-subtle);
-    }
-
-    .color-dots {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .color-dot-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .color-dot-btn.selected {
-      border-color: #1f242b;
-      transform: scale(1.15);
-    }
-
-    .field-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-      display: block;
-    }
-
-    /* セクション共通 */
-    .section-divider {
-      border: none;
-      border-top: 1px dashed var(--border);
-      margin: 26px 0;
-    }
-
-    .section-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .section-heading {
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-    }
-
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .template-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .pill {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .pill.active {
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .item-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .item-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-    }
-
-    .item-card.done-mark {
-      opacity: 0.6;
-      background: #f1ede3;
-    }
-
-    .item-card-col {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .item-text {
-      flex: 1;
-      word-break: break-word;
-      line-height: 1.5;
-    }
-
-    .mini-btns {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .mini-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .mini-btn:hover:not(:disabled) {
-      background: var(--surface-subtle);
-    }
-
-    .mini-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-
-    .mini-btn.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .mini-btn.primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .mini-btn.danger {
-      color: #dc2626;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="number"],
-    input[type="date"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-      border-color: #97e3c4;
-      box-shadow: 0 0 0 3px rgba(151, 227, 196, 0.35);
-    }
-
-    .input-row input[type="text"] {
-      flex: 1;
-      min-width: 180px;
-      width: auto;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 64px;
-    }
-
-    .btn-small {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-
-    .btn-small:hover {
-      background: var(--primary-hover);
-    }
+      .subtab-bar { gap: 6px; }
+      .subtab-btn { padding: 8px 13px; font-size: 12.5px; background: rgba(255, 255, 255, 0.6); }
+      .subtab-btn.active { background: #a3eccb; }
+    }
+
+    /* ヒーロー */
+    .page-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .hero-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 4px; }
+    .hero-title { font-size: clamp(26px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--text); }
+    .hero-title .accent-dot { color: var(--primary); }
+    .hero-subtitle { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-date-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #4b5563; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.7); border: 1px solid var(--border); }
+    .btn-hero-cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(244, 30, 78, 0.25); }
+    .btn-hero-cta:hover { background: var(--primary-hover); }
+
+    /* ウェルカム＆名言 */
+    .welcome-banner { width: 100%; background: var(--accent-bg); border: 1px solid #82d7b6; border-radius: 18px; padding: 24px 28px; margin-bottom: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; box-shadow: 0 8px 24px rgba(142, 222, 192, 0.22); }
+    .welcome-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .welcome-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .welcome-greeting { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1f4d3b; }
+    .welcome-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+    .btn-reroll { background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(31, 77, 59, 0.18); color: #1b4d3a; font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .btn-reroll:hover { background: #ffffff; }
+    .quote-display { font-size: clamp(19px, 2.8vw, 25px); line-height: 1.5; color: #13221c; font-weight: 800; letter-spacing: -0.015em; word-break: break-word; }
+    .quote-author { font-size: 13px; color: #274e3f; font-weight: 700; }
+    .welcome-illustration { flex-shrink: 0; width: 210px; height: 132px; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) { .welcome-banner { padding: 18px; } .welcome-illustration { display: none; } }
+
+    /* TODAY'S FOCUS */
+    .focus-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .focus-section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--muted); }
+    .focus-section-hint { font-size: 11px; color: var(--muted); }
+    .home-focus-grid { display: flex; flex-direction: column; gap: 22px; }
+    .focus-panel-card { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .focus-panel-card.pink-top { border-top: 3.5px solid var(--primary); }
+    .focus-panel-card.sage-top { border-top: 3.5px solid var(--sage); }
+    .panel-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .panel-title-group { display: flex; align-items: center; gap: 12px; }
+    .panel-icon-badge { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .panel-icon-badge.pink { background: #fff0f3; color: var(--primary); }
+    .panel-icon-badge.sage { background: #eef4eb; color: var(--sage); }
+    .panel-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
+    .panel-heading { font-size: 17px; font-weight: 800; color: var(--text); margin-top: 1px; }
+    .panel-count-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 11.5px; font-weight: 700; color: #4b5563; white-space: nowrap; }
+
+    /* タスク・お掃除カード */
+    .home-task-area { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .template-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #fff; }
+    .streak-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; }
+    .task-card { width: 100%; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; margin-bottom: 14px; animation: fadeSlideIn 0.3s ease; }
+    .task-card.cleaning-theme { background: #f2fbf7; border-color: #bcebd7; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .task-step-label { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .task-card.cleaning-theme .task-step-label { color: var(--teal); }
+    .task-title { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; line-height: 1.45; margin-bottom: 20px; color: var(--text); word-break: break-word; }
+    .btn-complete { width: 100%; max-width: 360px; padding: 13px 20px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(244, 30, 78, 0.2); }
+    .btn-complete:hover { background: var(--primary-hover); }
+    .btn-complete.cleaning-btn { background: var(--teal); box-shadow: 0 4px 12px rgba(42, 140, 114, 0.2); }
+    .btn-complete.cleaning-btn:hover { background: var(--teal-hover); }
+    .progress-box { width: 100%; margin-top: auto; }
+    .progress-bar-bg { width: 100%; height: 7px; background: #eae5d9; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-bar-fill { height: 100%; background: #4ab88d; transition: width 0.3s ease; }
+    .home-sub-actions { margin-top: 12px; display: flex; gap: 16px; justify-content: flex-start; }
+    .btn-text { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .all-done-box { width: 100%; background: #f0fdf6; border: 1px solid #bcebd3; border-radius: 16px; padding: 24px 16px; text-align: center; }
+
+    /* MILESTONE */
+    .milestone-section { display: flex; flex-direction: column; }
+    .milestone-focus-card { width: 100%; border-radius: 14px; padding: 16px 18px; border: 1.5px solid var(--sage); background: var(--surface-subtle); cursor: pointer; margin-bottom: 12px; text-align: left; }
+    .milestone-focus-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .focus-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+    .milestone-div-name { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .milestone-focus-text { font-size: clamp(16px, 2vw, 19px); font-weight: 800; line-height: 1.45; color: var(--text); word-break: break-word; }
+    .milestone-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .milestone-sub-grid { grid-template-columns: 1fr; } }
+    .milestone-sub-card { border-radius: 12px; padding: 12px 13px; border: 1px solid var(--border); background: var(--surface-subtle); cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+    .milestone-sub-card:hover { background: #f1ede2; }
+    .milestone-sub-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+    .div-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .milestone-sub-name { font-size: 11px; font-weight: 700; color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .milestone-sub-text { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--text); word-break: break-word; }
+    .edit-icon { font-size: 13px; color: var(--muted); opacity: 0.75; }
+
+    /* パネル・フォーム共通 */
+    .content-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); }
+    .division-view-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; background: var(--surface); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+    .division-view-card.is-focus { background: #fafcf9; }
+    .division-view-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .division-view-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .division-view-milestone { font-size: 17px; font-weight: 800; line-height: 1.5; color: var(--text); word-break: break-word; }
+    .btn-edit-open { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; white-space: nowrap; }
+    .btn-edit-open:hover { background: var(--surface-subtle); }
+    .color-dots { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .color-dot-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .color-dot-btn.selected { border-color: #1f242b; transform: scale(1.15); }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+    .section-header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .section-heading { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--text); }
+    .section-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.55; }
+    .section-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .template-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); }
+    .pill.active { color: #fff; border-color: transparent; }
+    .item-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .item-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; font-size: 14px; }
+    .item-card.done-mark { opacity: 0.6; background: #f1ede3; }
+    .item-card-col { flex-direction: column; align-items: stretch; }
+    .item-text { flex: 1; word-break: break-word; line-height: 1.5; }
+    .mini-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; white-space: nowrap; }
+    .mini-btn:hover:not(:disabled) { background: var(--surface-subtle); }
+    .mini-btn:disabled { opacity: 0.4; cursor: default; }
+    .mini-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .mini-btn.danger { color: #dc2626; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #97e3c4; box-shadow: 0 0 0 3px rgba(151, 227, 196, 0.35); }
+    .input-row input[type="text"] { flex: 1; min-width: 180px; width: auto; }
+    textarea { resize: vertical; min-height: 64px; }
+    .btn-small { padding: 10px 18px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-small:hover { background: var(--primary-hover); }
 
     /* 買い物リスト */
-    .shopping-group {
-      margin-bottom: 16px;
-    }
+    .shopping-group { margin-bottom: 16px; }
+    .shopping-group:last-child { margin-bottom: 0; }
+    .shopping-group-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .shopping-group-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+    .shopping-group-badge.daily { background: #fff0f3; color: #c8143e; }
+    .shopping-group-badge.someday { background: #e9f8f1; color: #1f6f54; }
+    .shopping-group-count { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .shopping-item { transition: opacity 0.18s ease, transform 0.18s ease; }
+    .shopping-item.removing { opacity: 0; transform: translateX(10px); text-decoration: line-through; }
+    .shopping-check-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
+    .shopping-checkbox { width: 19px; height: 19px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .shopping-empty { padding: 12px 14px; border: 1px dashed var(--border); border-radius: 12px; font-size: 13px; color: var(--muted); text-align: center; background: var(--surface-subtle); }
 
-    .shopping-group:last-child {
-      margin-bottom: 0;
-    }
+    /* 記録タブ */
+    .record-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px; }
+    .period-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .period-nav-center { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .period-label { font-size: 14px; font-weight: 700; color: var(--text); }
+    .period-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #e9f8f1; color: #166549; }
+    .score-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .score-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .score-input-wrap { display: flex; align-items: center; gap: 6px; }
+    .score-input-wrap input[type="number"] { width: 90px; text-align: center; font-size: 18px; font-weight: 800; padding: 6px 8px; }
+    .score-slider { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .record-field-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .record-summary-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; align-self: flex-start; }
+    .record-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .record-status { font-size: 12px; color: var(--muted); }
+    .record-history-list { margin-top: 14px; }
+    .record-history-item { cursor: pointer; background: var(--surface); }
+    .record-history-item:hover { background: var(--surface-subtle); }
+    .record-score-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; background: #fff0f3; color: #c8143e; flex-shrink: 0; }
 
-    .shopping-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
+    /* カレンダー＆🌟シール */
+    .cal-wrapper { max-width: 620px; margin: 0 auto; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+    .cal-weekday { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0; font-weight: 700; }
+    .cal-day { position: relative; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; background: var(--surface); color: var(--text); }
+    .cal-day.selected { border: 2px solid var(--primary); background: #fff5f7; }
+    .cal-day.today { font-weight: 800; }
+    .cal-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+    .cal-star { position: absolute; top: 3px; right: 4px; font-size: 12px; line-height: 1; pointer-events: none; }
+    @media (max-width: 480px) { .cal-star { top: 2px; right: 2px; font-size: 10px; } }
+    .day-editor { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 20px; }
+    .btn-star-toggle { padding: 7px 14px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .btn-star-toggle:hover { background: #fef3c7; }
+    .btn-star-toggle.active { background: #fde68a; border-color: #f59e0b; color: #78350f; }
+    .weekday-rules { display: flex; flex-direction: column; gap: 8px; }
+    .rule-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
 
-    .shopping-group-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .shopping-group-badge.daily {
-      background: #fff0f3;
-      color: #c8143e;
-    }
-
-    .shopping-group-badge.someday {
-      background: #e9f8f1;
-      color: #1f6f54;
-    }
-
-    .shopping-group-count {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .shopping-item {
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .shopping-item.removing {
-      opacity: 0;
-      transform: translateX(10px);
-      text-decoration: line-through;
-    }
-
-    .shopping-check-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      cursor: pointer;
-      min-width: 0;
-    }
-
-    .shopping-checkbox {
-      width: 19px;
-      height: 19px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .shopping-empty {
-      padding: 12px 14px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-      background: var(--surface-subtle);
-    }
-
-    /* 記録タブ（日次・週次・月次） */
-    .record-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .period-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .period-nav-center {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .period-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .period-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #e9f8f1;
-      color: #166549;
-    }
-
-    .score-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .score-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .score-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .score-input-wrap input[type="number"] {
-      width: 90px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 800;
-      padding: 6px 8px;
-    }
-
-    .score-slider {
-      width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .record-field-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .record-summary-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      align-self: flex-start;
-    }
-
-    .record-footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .record-status {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .record-history-list {
-      margin-top: 14px;
-    }
-
-    .record-history-item {
-      cursor: pointer;
-      transition: background 0.15s;
-      background: var(--surface);
-    }
-
-    .record-history-item:hover {
-      background: var(--surface-subtle);
-    }
-
-    .record-score-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 56px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      background: #fff0f3;
-      color: #c8143e;
-      flex-shrink: 0;
-    }
-
-    /* カレンダー */
-    .cal-wrapper {
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .cal-weekday {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 4px 0;
-      font-weight: 700;
-    }
-
-    .cal-day {
-      aspect-ratio: 1;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .cal-day.selected {
-      border: 2px solid var(--primary);
-      background: #fff5f7;
-    }
-
-    .cal-day.today {
-      font-weight: 800;
-    }
-
-    .cal-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-top: 4px;
-    }
-
-    .day-editor {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .weekday-rules {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rule-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    /* モーダル（編集画面） */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 24, 30, 0.45);
-      backdrop-filter: blur(2px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .sync-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* トースト通知 */
-    .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1f242b;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s, transform 0.25s;
-      z-index: 200;
-      white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    /* モーダル・トースト */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.45); backdrop-filter: blur(2px); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 520px; max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 14px; }
+    .modal-title { font-size: 17px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .sync-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1f242b; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 200; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
 <div class="app-shell">
-  <!-- 左サイドバー（スマホ時は下部ナビに変化） -->
   <aside class="sidebar">
     <div class="brand-box">
       <div class="brand-logo" aria-hidden="true">
-        <span class="logo-tile-1"></span>
-        <span class="logo-tile-2"></span>
-        <span class="logo-tile-3"></span>
-        <span class="logo-tile-4"></span>
+        <span class="logo-tile-1"></span><span class="logo-tile-2"></span><span class="logo-tile-3"></span><span class="logo-tile-4"></span>
       </div>
       <div class="brand-text-wrap">
-        <div class="brand-name">NextOne</div>
+        <div class="brand-name">東　彼方</div>
         <div class="brand-sub">GOAL SUPPORT</div>
       </div>
     </div>
-
     <div class="sidebar-section-label">YOUR CREATIVE LIFE</div>
-
     <nav class="sidebar-nav">
       <button class="nav-btn active" data-tab="home">
-        <span class="nav-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-        </span>
-        <span class="nav-text-group">
-          <span class="nav-title">HOME</span>
-          <span class="nav-sub">今日のタスクと目標</span>
-        </span>
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+        <span class="nav-text-group"><span class="nav-title">HOME</span><span class="nav-sub">今日のタスクと目標</span></span>
         <span class="nav-active-dot"></span>
       </button>
-
       <button class="nav-btn" data-tab="divisions">
-        <span class="nav-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-        </span>
-        <span class="nav-text-group">
-          <span class="nav-title">事業部</span>
-          <span class="nav-sub">3つのMILESTONE</span>
-        </span>
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+        <span class="nav-text-group"><span class="nav-title">事業部</span><span class="nav-sub">3つのMILESTONE</span></span>
         <span class="nav-active-dot"></span>
       </button>
-
       <button class="nav-btn" data-tab="schedule">
-        <span class="nav-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </span>
-        <span class="nav-text-group">
-          <span class="nav-title">予定・テンプレ</span>
-          <span class="nav-sub">カレンダーと曜日設定</span>
-        </span>
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span class="nav-text-group"><span class="nav-title">予定</span><span class="nav-sub">カレンダーとテンプレ</span></span>
         <span class="nav-active-dot"></span>
       </button>
-
       <button class="nav-btn" data-tab="company">
-        <span class="nav-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg>
-        </span>
-        <span class="nav-text-group">
-          <span class="nav-title">会社管理</span>
-          <span class="nav-sub">お掃除・買い物・名言</span>
-        </span>
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg></span>
+        <span class="nav-text-group"><span class="nav-title">会社管理</span><span class="nav-sub">お掃除・買い物・名言</span></span>
         <span class="nav-active-dot"></span>
       </button>
-
       <button class="nav-btn" data-tab="records">
-        <span class="nav-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>
-        </span>
-        <span class="nav-text-group">
-          <span class="nav-title">記録</span>
-          <span class="nav-sub">日次・週次・月次の振り返り</span>
-        </span>
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg></span>
+        <span class="nav-text-group"><span class="nav-title">記録</span><span class="nav-sub">日次・週次・月次の振り返り</span></span>
         <span class="nav-active-dot"></span>
       </button>
     </nav>
-
     <div class="sidebar-footer">
       <span class="sidebar-sparkle">✦</span>
       <div class="sidebar-catch">目標を、<br>いい感じに叶える。</div>
     </div>
   </aside>
 
-  <!-- 右側メインワークスペース -->
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-left">
         <div class="mobile-brand">
           <div class="brand-logo" style="width:24px; height:24px; gap:2.5px;" aria-hidden="true">
-            <span class="logo-tile-1"></span>
-            <span class="logo-tile-2"></span>
-            <span class="logo-tile-3"></span>
-            <span class="logo-tile-4"></span>
+            <span class="logo-tile-1"></span><span class="logo-tile-2"></span><span class="logo-tile-3"></span><span class="logo-tile-4"></span>
           </div>
-          <span>NextOne</span>
+          <span>東　彼方</span>
         </div>
-        <div class="breadcrumb">
-          <span>MY WORKSPACE</span>
-          <span>/</span>
-          <span class="breadcrumb-current" id="breadcrumbCurrent">HOME</span>
-        </div>
+        <div class="breadcrumb"><span>MY WORKSPACE</span><span>/</span><span class="breadcrumb-current" id="breadcrumbCurrent">HOME</span></div>
       </div>
-
       <div class="topbar-right">
         <div class="date-label" id="headerDate"></div>
-        <button class="sync-pill" id="openSyncBtn">
-          <span id="syncDot">☁️</span>
-          <span id="syncLabel">同期設定</span>
-        </button>
-        <div class="user-avatar-badge" title="NextOne">N</div>
+        <button class="sync-pill" id="openSyncBtn"><span id="syncDot">☁️</span><span id="syncLabel">同期設定</span></button>
+        <div class="user-avatar-badge" title="東　彼方">東</div>
       </div>
     </header>
 
     <main>
-      <!-- 1. HOME画面 -->
+      <!-- 1. HOME -->
       <section id="tab-home" class="tab-content active">
         <div class="page-hero">
           <div>
             <div class="hero-eyebrow">GOAL SUPPORT WORKSPACE</div>
-            <h1 class="hero-title">NextOne<span class="accent-dot">.</span></h1>
+            <h1 class="hero-title">東　彼方<span class="accent-dot">.</span></h1>
             <p class="hero-subtitle">今日も、あなたらしい一歩を。</p>
           </div>
           <div class="hero-actions">
             <div class="hero-date-chip">📅 <span id="heroDateText"></span></div>
-            <button type="button" class="btn-hero-cta" onclick="switchTab('records')">＋ 記録をつける ↗</button>
+            <button type="button" class="btn-hero-cta" onclick="openDailyRecordFromHome()">＋ 記録をつける ↗</button>
           </div>
         </div>
-
         <div id="welcomeBannerArea"></div>
-
         <div class="focus-section-header">
           <span class="focus-section-label">TODAY'S FOCUS</span>
-          <span class="focus-section-hint">1つずつ完了＆クリックで編集</span>
+          <span class="focus-section-hint">1つずつ完了＆タップで編集</span>
         </div>
-
         <div class="home-focus-grid">
           <div class="focus-panel-card pink-top">
             <div class="panel-card-head">
               <div class="panel-title-group">
-                <div class="panel-icon-badge pink">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                </div>
-                <div>
-                  <div class="panel-eyebrow">TODAY'S TASK</div>
-                  <div class="panel-heading">今日のTASK</div>
-                </div>
+                <div class="panel-icon-badge pink"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+                <div><div class="panel-eyebrow">TODAY'S TASK</div><div class="panel-heading">今日のタスク</div></div>
               </div>
               <span class="panel-count-pill" id="homeTaskCountPill">0 / 0</span>
             </div>
@@ -1859,13 +381,8 @@ html
           <div class="focus-panel-card sage-top">
             <div class="panel-card-head">
               <div class="panel-title-group">
-                <div class="panel-icon-badge sage">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-                </div>
-                <div>
-                  <div class="panel-eyebrow">CURRENT MILESTONE</div>
-                  <div class="panel-heading">MILESTONE</div>
-                </div>
+                <div class="panel-icon-badge sage"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+                <div><div class="panel-eyebrow">CURRENT MILESTONE</div><div class="panel-heading">MILESTONE</div></div>
               </div>
               <span class="panel-count-pill">タップで編集 ✎</span>
             </div>
@@ -1874,7 +391,7 @@ html
         </div>
       </section>
 
-      <!-- 2. 事業部タブ（閲覧画面・編集ボタンで編集モーダルを開く） -->
+      <!-- 2. 事業部 -->
       <section id="tab-divisions" class="tab-content">
         <div class="page-hero" style="margin-bottom:18px;">
           <div>
@@ -1886,156 +403,137 @@ html
         <div id="divisionsViewList"></div>
       </section>
 
-      <!-- 3. 予定・テンプレタブ（上：カレンダー → 下：テンプレート） -->
+      <!-- 3. 予定 -->
       <section id="tab-schedule" class="tab-content">
-        <div class="page-hero" style="margin-bottom:18px;">
+        <div class="page-hero" style="margin-bottom:14px;">
           <div>
             <div class="hero-eyebrow">SCHEDULE &amp; TEMPLATES</div>
-            <h2 class="hero-title" style="font-size:26px;">予定・テンプレ<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">カレンダーのモード割り当てと、各テンプレートのタスク順を管理できます。</p>
+            <h2 class="hero-title" style="font-size:26px;">予定<span class="accent-dot">.</span></h2>
+            <p class="hero-subtitle">カレンダーのモード割り当て・🌟シール管理と、テンプレートのタスク順を管理できます。</p>
           </div>
         </div>
-
-        <div class="content-panel" style="margin-bottom:24px;">
-          <div class="cal-wrapper">
-            <div class="section-heading" style="margin-bottom:14px;">📅 カレンダー連携</div>
-            <div class="cal-header">
-              <button class="mini-btn" id="prevMonthBtn">◀</button>
-              <strong id="calMonthLabel"></strong>
-              <button class="mini-btn" id="nextMonthBtn">▶</button>
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="schedule-calendar">カレンダー</button>
+          <button type="button" class="subtab-btn" data-subtab="schedule-templates">テンプレート</button>
+        </div>
+        <div id="subtab-schedule-calendar" class="subtab-panel active">
+          <div class="content-panel">
+            <div class="cal-wrapper">
+              <div class="section-heading" style="margin-bottom:14px;">📅 カレンダー連携</div>
+              <div class="cal-header">
+                <button class="mini-btn" id="prevMonthBtn">◀</button>
+                <strong id="calMonthLabel"></strong>
+                <button class="mini-btn" id="nextMonthBtn">▶</button>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="day-editor" id="dayEditor"></div>
+              <div class="section-title">基本の曜日ルール（自動適用）</div>
+              <div class="weekday-rules" id="weekdayRules"></div>
             </div>
-
-            <div class="cal-grid" id="calGrid"></div>
-            <div class="day-editor" id="dayEditor"></div>
-
-            <div class="section-title">基本の曜日ルール（自動適用）</div>
-            <div class="weekday-rules" id="weekdayRules"></div>
           </div>
         </div>
-
-        <div class="content-panel">
-          <div class="section-heading" style="margin-bottom:14px;">📋 テンプレート管理</div>
-          <div class="template-pills" id="templatePills"></div>
-
-          <div class="input-row">
-            <input type="text" id="newTemplateName" placeholder="新しいテンプレート名（例：試験前日）" />
-            <button class="btn-small" id="addTemplateBtn">追加</button>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-            <div class="section-title" style="margin:0;" id="editingTemplateTitle">タスク編集</div>
-            <button class="mini-btn danger" id="deleteTemplateBtn">このテンプレを削除</button>
-          </div>
-
-          <ul class="item-list" id="templateTaskList"></ul>
-
-          <div class="input-row" style="margin-bottom:0;">
-            <input type="text" id="newTaskText" placeholder="やるべきことを入力" />
-            <button class="btn-small" id="addTaskBtn">追加</button>
+        <div id="subtab-schedule-templates" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-heading" style="margin-bottom:14px;">📋 テンプレート管理</div>
+            <div class="template-pills" id="templatePills"></div>
+            <div class="input-row">
+              <input type="text" id="newTemplateName" placeholder="新しいテンプレート名（例：試験前日）" />
+              <button class="btn-small" id="addTemplateBtn">追加</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+              <div class="section-title" style="margin:0;" id="editingTemplateTitle">タスク編集</div>
+              <button class="mini-btn danger" id="deleteTemplateBtn">このテンプレを削除</button>
+            </div>
+            <ul class="item-list" id="templateTaskList"></ul>
+            <div class="input-row" style="margin-bottom:0;">
+              <input type="text" id="newTaskText" placeholder="やるべきことを入力" />
+              <button class="btn-small" id="addTaskBtn">追加</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. 会社管理タブ（上：お掃除マップ → 中：買い物リスト → 下：名言集） -->
+      <!-- 4. 会社管理 -->
       <section id="tab-company" class="tab-content">
-        <div class="page-hero" style="margin-bottom:18px;">
+        <div class="page-hero" style="margin-bottom:14px;">
           <div>
             <div class="hero-eyebrow">LIFE &amp; COMPANY MANAGEMENT</div>
             <h2 class="hero-title" style="font-size:26px;">会社管理<span class="accent-dot">.</span></h2>
             <p class="hero-subtitle">ループ式お掃除マップ、買い物リスト、モチベ名言集をまとめて管理します。</p>
           </div>
         </div>
-
-        <!-- お掃除マップ -->
-        <div class="content-panel" style="margin-bottom:20px;">
-          <div class="section-header-row">
-            <div class="section-heading">🧹 お掃除マップ</div>
-            <button class="btn-edit-open" onclick="openCleaningEditModal()">✎ 編集</button>
-          </div>
-          <p class="section-sub">
-            次にやる掃除が1つだけ表示されます。最後まで完了するとチェックが解除され、1番目から繰り返せます。
-          </p>
-
-          <div class="home-task-area" id="cleaningPlayArea" style="margin-bottom:18px;"></div>
-
-          <div class="section-title" style="font-size:13px; color:var(--muted);">登録中の項目リスト（全 <span id="cleaningCountLabel">0</span> 件）</div>
-          <ul class="item-list" id="cleaningReadOnlyList" style="margin-bottom:0;"></ul>
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="company-cleaning">お掃除マップ</button>
+          <button type="button" class="subtab-btn" data-subtab="company-shopping">買い物リスト</button>
+          <button type="button" class="subtab-btn" data-subtab="company-quotes">名言集</button>
         </div>
-
-        <!-- 買い物リスト -->
-        <div class="content-panel" style="margin-bottom:20px;">
-          <div class="section-header-row">
-            <div class="section-heading">🛒 買い物リスト</div>
+        <div id="subtab-company-cleaning" class="subtab-panel active">
+          <div class="content-panel">
+            <div class="section-header-row">
+              <div class="section-heading">🧹 お掃除マップ</div>
+              <button class="btn-edit-open" onclick="openCleaningEditModal()">✎ 編集</button>
+            </div>
+            <p class="section-sub">次にやる掃除が1つだけ表示されます。最後まで完了するとチェックが解除され、1番目から繰り返せます。</p>
+            <div class="home-task-area" id="cleaningPlayArea" style="margin-bottom:18px;"></div>
+            <div class="section-title" style="font-size:13px; color:var(--muted);">登録中の項目リスト（全 <span id="cleaningCountLabel">0</span> 件）</div>
+            <ul class="item-list" id="cleaningReadOnlyList" style="margin-bottom:0;"></ul>
           </div>
-          <p class="section-sub">
-            チェックするとリストから消去されます。「日常」と「いつか」のセクションに分けて管理できます。
-          </p>
-
-          <div class="input-row">
-            <select id="newShoppingCategory" style="width:auto; flex-shrink:0;">
-              <option value="daily">日常</option>
-              <option value="someday">いつか</option>
-            </select>
-            <input type="text" id="newShoppingText" placeholder="買うものを入力（例：トイレットペーパー）" />
-            <button class="btn-small" id="addShoppingBtn">追加</button>
-          </div>
-
-          <div id="shoppingListArea"></div>
         </div>
-
-        <!-- 名言集 -->
-        <div class="content-panel">
-          <div class="section-header-row">
-            <div class="section-heading">💬 モチベ名言集</div>
-            <button class="btn-edit-open" onclick="openQuotesEditModal()">✎ 編集</button>
+        <div id="subtab-company-shopping" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-header-row"><div class="section-heading">🛒 買い物リスト</div></div>
+            <p class="section-sub">チェックするとリストから消去されます。「日常」と「いつか」のセクションに分けて管理できます。</p>
+            <div class="input-row">
+              <select id="newShoppingCategory" style="width:auto; flex-shrink:0;">
+                <option value="daily">日常</option>
+                <option value="someday">いつか</option>
+              </select>
+              <input type="text" id="newShoppingText" placeholder="買うものを入力（例：トイレットペーパー）" />
+              <button class="btn-small" id="addShoppingBtn">追加</button>
+            </div>
+            <div id="shoppingListArea"></div>
           </div>
-          <p class="section-sub">
-            登録されている名言の中から毎日1つランダムでHOMEに表示されます。
-          </p>
-
-          <ul class="item-list" id="quotesReadOnlyList" style="margin-bottom:0;"></ul>
+        </div>
+        <div id="subtab-company-quotes" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-header-row">
+              <div class="section-heading">💬 モチベ名言集</div>
+              <button class="btn-edit-open" onclick="openQuotesEditModal()">✎ 編集</button>
+            </div>
+            <p class="section-sub">登録されている名言の中から毎日1つランダムでHOMEに表示されます。</p>
+            <ul class="item-list" id="quotesReadOnlyList" style="margin-bottom:0;"></ul>
+          </div>
         </div>
       </section>
 
-      <!-- 5. 記録タブ（日次・週次・月次） -->
+      <!-- 5. 記録 -->
       <section id="tab-records" class="tab-content">
-        <div class="page-hero" style="margin-bottom:18px;">
+        <div class="page-hero" style="margin-bottom:14px;">
           <div>
             <div class="hero-eyebrow">DAILY, WEEKLY &amp; MONTHLY</div>
             <h2 class="hero-title" style="font-size:26px;">記録と振り返り<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">日々の点数や、週次・月次のまとめを記録して成長を振り返ります。</p>
+            <p class="hero-subtitle">立ち止まってみると、成長が見えてくる。</p>
           </div>
         </div>
-
-        <!-- 日次 -->
-        <div style="margin-bottom:26px;">
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="records-daily">日次</button>
+          <button type="button" class="subtab-btn" data-subtab="records-weekly">週次</button>
+          <button type="button" class="subtab-btn" data-subtab="records-monthly">月次</button>
+        </div>
+        <div id="subtab-records-daily" class="subtab-panel active">
           <div class="section-heading" style="margin-bottom:6px;">📝 日次記録</div>
-          <p class="section-sub">
-            その日の点数（0〜100点）と、気づきや振り返りを残せます。
-          </p>
+          <p class="section-sub">その日の点数（0〜100点）と、気づきや振り返りを残せます。</p>
           <div id="dailyRecordArea"></div>
           <div id="dailyRecordHistory" class="record-history-list"></div>
         </div>
-
-        <hr class="section-divider" />
-
-        <!-- 週次 -->
-        <div style="margin-bottom:26px;">
+        <div id="subtab-records-weekly" class="subtab-panel">
           <div class="section-heading" style="margin-bottom:6px;">📆 週次記録</div>
-          <p class="section-sub">
-            週の目標とまとめを記録できます。まとめはコピーしてAIに振り返りフィードバックをもらえます。
-          </p>
+          <p class="section-sub">週の目標とまとめを記録できます。まとめはコピーしてAIに振り返りフィードバックをもらえます。</p>
           <div id="weeklyRecordArea"></div>
         </div>
-
-        <hr class="section-divider" />
-
-        <!-- 月次 -->
-        <div>
+        <div id="subtab-records-monthly" class="subtab-panel">
           <div class="section-heading" style="margin-bottom:6px;">🗓️ 月次記録</div>
-          <p class="section-sub">
-            月の目標とまとめを記録できます。週次と同様にコピーしてAIにフィードバックをもらえます。
-          </p>
+          <p class="section-sub">月の目標とまとめを記録できます。週次と同様にコピーしてAIにフィードバックをもらえます。</p>
           <div id="monthlyRecordArea"></div>
         </div>
       </section>
@@ -2046,22 +544,10 @@ html
 <!-- 事業部 / MILESTONE 編集モーダル -->
 <div class="modal-backdrop" id="divisionEditModal">
   <div class="modal-card">
-    <div class="modal-title">
-      <span>事業部・MILESTONEを編集</span>
-      <button class="mini-btn" onclick="closeDivisionModal()">✕</button>
-    </div>
-    <div>
-      <label class="field-label">事業部名</label>
-      <input type="text" id="modalDivName" />
-    </div>
-    <div>
-      <label class="field-label">中間目標（MILESTONE）</label>
-      <textarea id="modalDivMilestone"></textarea>
-    </div>
-    <div>
-      <label class="field-label">テーマカラー</label>
-      <div class="color-dots" id="modalDivColorDots"></div>
-    </div>
+    <div class="modal-title"><span>事業部・MILESTONEを編集</span><button class="mini-btn" onclick="closeDivisionModal()">✕</button></div>
+    <div><label class="field-label">事業部名</label><input type="text" id="modalDivName" /></div>
+    <div><label class="field-label">中間目標（MILESTONE）</label><textarea id="modalDivMilestone"></textarea></div>
+    <div><label class="field-label">テーマカラー</label><div class="color-dots" id="modalDivColorDots"></div></div>
     <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; cursor:pointer; margin-top:4px;">
       <input type="checkbox" id="modalDivFocus" style="width:18px; height:18px;" />
       この事業部を「重点」（HOMEで大きく表示）にする
@@ -2076,16 +562,11 @@ html
 <!-- お掃除マップ 編集モーダル -->
 <div class="modal-backdrop" id="cleaningEditModal">
   <div class="modal-card">
-    <div class="modal-title">
-      <span>🧹 お掃除マップを編集</span>
-      <button class="mini-btn" onclick="closeCleaningEditModal()">閉じる</button>
-    </div>
-
+    <div class="modal-title"><span>🧹 お掃除マップを編集</span><button class="mini-btn" onclick="closeCleaningEditModal()">閉じる</button></div>
     <div class="input-row" style="margin-bottom:4px;">
       <input type="text" id="newCleaningText" placeholder="掃除項目を追加（例：デスクの上を拭く）" />
       <button class="btn-small" id="addCleaningBtn" style="background:var(--teal);">追加</button>
     </div>
-
     <ul class="item-list" id="cleaningModalList" style="margin-bottom:0;"></ul>
   </div>
 </div>
@@ -2093,11 +574,7 @@ html
 <!-- モチベ名言集 編集モーダル -->
 <div class="modal-backdrop" id="quotesEditModal">
   <div class="modal-card">
-    <div class="modal-title">
-      <span>💬 モチベ名言集を編集</span>
-      <button class="mini-btn" onclick="closeQuotesEditModal()">閉じる</button>
-    </div>
-
+    <div class="modal-title"><span>💬 モチベ名言集を編集</span><button class="mini-btn" onclick="closeQuotesEditModal()">閉じる</button></div>
     <div style="display:flex; flex-direction:column; gap:8px; background:var(--surface-subtle); padding:12px; border-radius:12px; border:1px solid var(--border);">
       <textarea id="newQuoteText" placeholder="モチベーションが上がる言葉を入力"></textarea>
       <div class="input-row" style="margin-bottom:0;">
@@ -2105,7 +582,6 @@ html
         <button class="btn-small" id="addQuoteBtn">追加</button>
       </div>
     </div>
-
     <ul class="item-list" id="quotesModalList" style="margin-bottom:0;"></ul>
   </div>
 </div>
@@ -2113,20 +589,13 @@ html
 <!-- クラウド同期＆バックアップモーダル -->
 <div class="modal-backdrop" id="syncModal">
   <div class="modal-card">
-    <div class="modal-title">
-      <span>☁️ PC・スマホ データ共有</span>
-      <button class="mini-btn" onclick="closeSyncModal()">✕</button>
-    </div>
-
+    <div class="modal-title"><span>☁️ PC・スマホ データ共有</span><button class="mini-btn" onclick="closeSyncModal()">✕</button></div>
     <div class="sync-box">
       <div style="font-size:13px; font-weight:700;">1. Firebase設定（接続先）</div>
-      <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-        Firebaseコンソールでコピーした <code>firebaseConfig</code> をそのまま貼り付けてください。
-      </p>
+      <p style="font-size:12px; color:var(--muted); line-height:1.5;">Firebaseコンソールでコピーした <code>firebaseConfig</code> をそのまま貼り付けてください。</p>
       <textarea id="fbConfigInput" placeholder='const firebaseConfig = { apiKey: "...", ... };' style="font-size:12px; min-height:76px;"></textarea>
       <button class="btn-small" id="saveFbConfigBtn">設定を保存して接続</button>
     </div>
-
     <div class="sync-box" id="fbAuthBox" style="display:none;">
       <div style="font-size:13px; font-weight:700;">2. アカウントでログイン（PCとスマホで同じID）</div>
       <div id="fbAuthLoggedOut">
@@ -2140,9 +609,7 @@ html
         </div>
       </div>
       <div id="fbAuthLoggedIn" style="display:none;">
-        <p style="font-size:13px; color:#047857; font-weight:700; margin-bottom:8px;">
-          ✓ 同期中：<span id="fbUserEmail"></span>
-        </p>
+        <p style="font-size:13px; color:#047857; font-weight:700; margin-bottom:8px;">✓ 同期中：<span id="fbUserEmail"></span></p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="mini-btn" id="fbForcePushBtn">この端末のデータを送信</button>
           <button class="mini-btn" id="fbForcePullBtn">クラウドから最新を取得</button>
@@ -2151,15 +618,11 @@ html
       </div>
       <div id="fbErrorMsg" style="font-size:12px; color:#dc2626;"></div>
     </div>
-
     <div class="sync-box">
       <div style="font-size:13px; font-weight:700;">手動バックアップ（JSON）</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="mini-btn" id="exportJsonBtn">データを書き出す</button>
-        <label class="mini-btn" style="cursor:pointer;">
-          データを読み込む
-          <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
-        </label>
+        <label class="mini-btn" style="cursor:pointer;">データを読み込む<input type="file" id="importJsonInput" accept=".json" style="display:none;" /></label>
       </div>
     </div>
   </div>
@@ -2169,57 +632,32 @@ html
 
 <script>
   const DEFAULT_FIREBASE_CONFIG = null;
-
   const STORAGE_KEY = "nextone_goal_app_v5";
   const FB_CONFIG_KEY = "nextone_fb_config_v1";
   const COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
   const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
-  const TAB_LABELS = {
-    home: "HOME",
-    divisions: "事業部",
-    schedule: "予定・テンプレ",
-    company: "会社管理",
-    records: "記録"
-  };
+  const TAB_LABELS = { home: "HOME", divisions: "事業部", schedule: "予定", company: "会社管理", records: "記録" };
 
-  function uid() {
-    return Math.random().toString(36).slice(2, 10);
-  }
-
+  function uid() { return Math.random().toString(36).slice(2, 10); }
   function formatDateKey(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   }
-
   function parseDateKey(dateKey) {
     const [y, m, d] = dateKey.split("-").map(Number);
     return new Date(y, m - 1, d);
   }
-
   function getWeekStartKey(date) {
     const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     const day = d.getDay();
-    const diff = day === 0 ? -6 : 1 - day; // 月曜始まり
-    d.setDate(d.getDate() + diff);
+    d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
     return formatDateKey(d);
   }
-
   function formatMonthKey(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    return `${y}-${m}`;
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
   }
-
   function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
@@ -2227,12 +665,8 @@ html
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
   }
-
   async function copyToClipboard(text, successMsg) {
-    if (!text || !text.trim()) {
-      showToast("コピーする内容が入力されていません");
-      return;
-    }
+    if (!text || !text.trim()) { showToast("コピーする内容が入力されていません"); return; }
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -2240,7 +674,6 @@ html
         return;
       }
     } catch (e) {}
-
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
@@ -2248,53 +681,33 @@ html
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
-    try {
-      document.execCommand("copy");
-      showToast(successMsg);
-    } catch (e) {
-      alert("コピーに失敗しました。手動で選択してコピーしてください。");
-    }
+    try { document.execCommand("copy"); showToast(successMsg); }
+    catch (e) { alert("コピーに失敗しました。手動で選択してコピーしてください。"); }
     document.body.removeChild(ta);
   }
 
   const defaultData = {
     templates: [
-      {
-        id: "work",
-        name: "仕事の日",
-        color: "#3b82f6",
-        tasks: [
-          { id: "w1", text: "朝コップ1杯の水を飲む" },
-          { id: "w2", text: "今日の最優先タスクを1つ確認する" },
-          { id: "w3", text: "目標に向けた作業を15分だけやる" },
-          { id: "w4", text: "寝る前に明日の準備をする" }
-        ]
-      },
-      {
-        id: "off",
-        name: "休みの日",
-        color: "#10b981",
-        tasks: [
-          { id: "o1", text: "ゆっくりストレッチをする" },
-          { id: "o2", text: "目標に向けた読書や学習を30分する" },
-          { id: "o3", text: "部屋の片付けを10分する" }
-        ]
-      },
-      {
-        id: "event",
-        name: "予定がある日",
-        color: "#f59e0b",
-        tasks: [
-          { id: "e1", text: "持ち物と移動時間をチェックする" },
-          { id: "e2", text: "スキマ時間で5分だけインプットする" },
-          { id: "e3", text: "帰宅後に今日の振り返りを1行書く" }
-        ]
-      }
+      { id: "work", name: "仕事の日", color: "#3b82f6", tasks: [
+        { id: "w1", text: "朝コップ1杯の水を飲む" },
+        { id: "w2", text: "今日の最優先タスクを1つ確認する" },
+        { id: "w3", text: "目標に向けた作業を15分だけやる" },
+        { id: "w4", text: "寝る前に明日の準備をする" }
+      ]},
+      { id: "off", name: "休みの日", color: "#10b981", tasks: [
+        { id: "o1", text: "ゆっくりストレッチをする" },
+        { id: "o2", text: "目標に向けた読書や学習を30分する" },
+        { id: "o3", text: "部屋の片付けを10分する" }
+      ]},
+      { id: "event", name: "予定がある日", color: "#f59e0b", tasks: [
+        { id: "e1", text: "持ち物と移動時間をチェックする" },
+        { id: "e2", text: "スキマ時間で5分だけインプットする" },
+        { id: "e3", text: "帰宅後に今日の振り返りを1行書く" }
+      ]}
     ],
-    weekdayRules: {
-      0: "off", 1: "work", 2: "work", 3: "work", 4: "work", 5: "work", 6: "off"
-    },
+    weekdayRules: { 0: "off", 1: "work", 2: "work", 3: "work", 4: "work", 5: "work", 6: "off" },
     calendarOverrides: {},
+    calendarStars: {},
     progress: {},
     completedWorkDays: {},
     quotes: [
@@ -2319,63 +732,44 @@ html
     ],
     cleaningCompletedIds: [],
     shoppingList: [],
-    records: {
-      daily: {},
-      weekly: {},
-      monthly: {}
-    },
+    records: { daily: {}, weekly: {}, monthly: {} },
     updatedAt: 0
   };
 
   function isWorkTemplate(tpl) {
     return !!(tpl && (tpl.id === "work" || tpl.name === "仕事の日"));
   }
-
   function getTemplateFromData(dataObj, dateKey) {
     const overrideId = dataObj.calendarOverrides[dateKey];
     let tpl = dataObj.templates.find(t => t.id === overrideId);
     if (!tpl) {
-      const [y, m, d] = dateKey.split("-").map(Number);
-      const dayOfWeek = new Date(y, m - 1, d).getDay();
-      const ruleId = dataObj.weekdayRules[dayOfWeek];
-      tpl = dataObj.templates.find(t => t.id === ruleId) || dataObj.templates[0];
+      const dayOfWeek = parseDateKey(dateKey).getDay();
+      tpl = dataObj.templates.find(t => t.id === dataObj.weekdayRules[dayOfWeek]) || dataObj.templates[0];
     }
     return tpl;
   }
-
   function migrateState(parsed) {
     const base = JSON.parse(JSON.stringify(defaultData));
     const merged = Object.assign({}, base, parsed || {});
     if (!Array.isArray(merged.templates) || merged.templates.length === 0) merged.templates = base.templates;
     if (!Array.isArray(merged.quotes)) merged.quotes = base.quotes;
     if (!Array.isArray(merged.divisions) || merged.divisions.length !== 3) merged.divisions = base.divisions;
-    if (!merged.focusDivisionId || !merged.divisions.some(d => d.id === merged.focusDivisionId)) {
-      merged.focusDivisionId = merged.divisions[0].id;
-    }
+    if (!merged.focusDivisionId || !merged.divisions.some(d => d.id === merged.focusDivisionId)) merged.focusDivisionId = merged.divisions[0].id;
     if (!Array.isArray(merged.cleaningTasks)) merged.cleaningTasks = base.cleaningTasks;
     if (!Array.isArray(merged.cleaningCompletedIds)) merged.cleaningCompletedIds = [];
     if (!Array.isArray(merged.shoppingList)) merged.shoppingList = [];
-    merged.shoppingList = merged.shoppingList.map(item => ({
-      id: item.id || uid(),
-      text: item.text || "",
-      category: item.category === "someday" ? "someday" : "daily"
-    }));
-    if (!merged.records || typeof merged.records !== "object") {
-      merged.records = { daily: {}, weekly: {}, monthly: {} };
-    }
+    merged.shoppingList = merged.shoppingList.map(item => ({ id: item.id || uid(), text: item.text || "", category: item.category === "someday" ? "someday" : "daily" }));
+    if (!merged.calendarStars || typeof merged.calendarStars !== "object") merged.calendarStars = {};
+    if (!merged.records || typeof merged.records !== "object") merged.records = { daily: {}, weekly: {}, monthly: {} };
     if (!merged.records.daily || typeof merged.records.daily !== "object") merged.records.daily = {};
     if (!merged.records.weekly || typeof merged.records.weekly !== "object") merged.records.weekly = {};
     if (!merged.records.monthly || typeof merged.records.monthly !== "object") merged.records.monthly = {};
-    if (!merged.completedWorkDays || typeof merged.completedWorkDays !== "object") {
-      merged.completedWorkDays = {};
-    }
+    if (!merged.completedWorkDays || typeof merged.completedWorkDays !== "object") merged.completedWorkDays = {};
     for (const [dateKey, doneIds] of Object.entries(merged.progress || {})) {
       if (merged.completedWorkDays[dateKey]) continue;
       const tpl = getTemplateFromData(merged, dateKey);
-      if (isWorkTemplate(tpl) && tpl.tasks.length > 0 && Array.isArray(doneIds)) {
-        if (tpl.tasks.every(t => doneIds.includes(t.id))) {
-          merged.completedWorkDays[dateKey] = true;
-        }
+      if (isWorkTemplate(tpl) && tpl.tasks.length > 0 && Array.isArray(doneIds) && tpl.tasks.every(t => doneIds.includes(t.id))) {
+        merged.completedWorkDays[dateKey] = true;
       }
     }
     if (!merged.updatedAt) merged.updatedAt = 0;
@@ -2389,7 +783,6 @@ html
   let editingDivisionId = null;
   let modalSelectedColor = COLORS[0];
   const removingShoppingIds = new Set();
-
   let today = new Date();
   let todayKey = formatDateKey(today);
   let currentWeekKey = getWeekStartKey(today);
@@ -2400,69 +793,33 @@ html
   let recordWeekKey = currentWeekKey;
   let recordMonthKey = currentMonthKey;
 
-  function updateHeaderDates() {
-    document.getElementById("headerDate").textContent =
-      `${today.getMonth() + 1}/${today.getDate()} (${WEEKDAYS[today.getDay()]})`;
-    document.getElementById("heroDateText").textContent =
-      `${today.getMonth() + 1}月${today.getDate()}日${WEEKDAYS[today.getDay()]}曜日`;
-  }
-
-  function refreshTodayDates() {
-    const now = new Date();
-    const newKey = formatDateKey(now);
-    if (newKey !== todayKey) {
-      const oldTodayKey = todayKey;
-      const oldWeekKey = currentWeekKey;
-      const oldMonthKey = currentMonthKey;
-      today = now;
-      todayKey = newKey;
-      currentWeekKey = getWeekStartKey(now);
-      currentMonthKey = formatMonthKey(now);
-      if (selectedDateKey === oldTodayKey) selectedDateKey = todayKey;
-      if (recordDayKey === oldTodayKey) recordDayKey = todayKey;
-      if (recordWeekKey === oldWeekKey) recordWeekKey = currentWeekKey;
-      if (recordMonthKey === oldMonthKey) recordMonthKey = currentMonthKey;
-      updateHeaderDates();
-      renderCurrentTab();
-    }
-  }
-
   function loadState() {
     try {
-      const raw =
-        localStorage.getItem(STORAGE_KEY) ||
-        localStorage.getItem("nextone_goal_app_v4") ||
-        localStorage.getItem("nextone_goal_app_v3") ||
-        localStorage.getItem("nextone_goal_app_v2") ||
-        localStorage.getItem("nextone_goal_app_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("nextone_goal_app_v4") || localStorage.getItem("nextone_goal_app_v3") || localStorage.getItem("nextone_goal_app_v2") || localStorage.getItem("nextone_goal_app_v1");
       if (raw) return migrateState(JSON.parse(raw));
     } catch (e) {}
     return JSON.parse(JSON.stringify(defaultData));
   }
-
   function saveState(skipCloud = false) {
-    if (!skipCloud) {
-      state.updatedAt = Date.now();
-    }
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.error(e);
-    }
-    if (!skipCloud) {
-      pushToCloud();
-    }
+    if (!skipCloud) state.updatedAt = Date.now();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (!skipCloud) pushToCloud();
   }
-
   function getActiveTab() {
     return document.querySelector(".nav-btn.active")?.dataset.tab || "home";
   }
-
   window.switchTab = function(tab) {
     const targetBtn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
     if (targetBtn) targetBtn.click();
   };
-
+  function activateSubTab(subtabName) {
+    const targetBtn = document.querySelector(`.subtab-btn[data-subtab="${subtabName}"]`);
+    if (targetBtn) targetBtn.click();
+  }
+  window.openDailyRecordFromHome = function() {
+    window.switchTab("records");
+    activateSubTab("records-daily");
+  };
   function renderCurrentTab() {
     const tab = getActiveTab();
     if (tab === "home") renderHome();
@@ -2472,9 +829,19 @@ html
     if (tab === "records") renderRecords();
   }
 
-  // ==========================
-  // HOME: ウェルカム＆名言
-  // ==========================
+  document.querySelectorAll(".subtab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const bar = btn.closest(".subtab-bar");
+      const tabSection = btn.closest(".tab-content");
+      bar.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      tabSection.querySelectorAll(".subtab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = document.getElementById(`subtab-${btn.dataset.subtab}`);
+      if (panel) panel.classList.add("active");
+    });
+  });
+
+  // HOME: ウェルカム＆名言（自動選出時はupdatedAtを書き換えない）
   function getTodayQuote(forceReroll = false) {
     if (!state.quotes || state.quotes.length === 0) return null;
     if (!forceReroll && state.dailyQuote && state.dailyQuote.date === todayKey) {
@@ -2487,15 +854,10 @@ html
     }
     const picked = candidates[Math.floor(Math.random() * candidates.length)];
     state.dailyQuote = { date: todayKey, quoteId: picked.id };
-    // 初回自動表示ではクラウドの updatedAt を書き換えない（手動変更時のみ同期）
     saveState(!forceReroll);
     return picked;
   }
-
-  window.rerollTodayQuote = function() {
-    getTodayQuote(true);
-    renderWelcomeBanner();
-  };
+  window.rerollTodayQuote = function() { getTodayQuote(true); renderWelcomeBanner(); };
 
   const WELCOME_SVG = `
     <div class="welcome-illustration" aria-hidden="true">
@@ -2508,12 +870,7 @@ html
         <path d="M66 114V66" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
         <path d="M66 96c-12-2-18-10-16-18 8 0 15 6 16 18Z" fill="#6E8B57" fill-opacity="0.7" stroke="#1F2937" stroke-width="1.5"/>
         <path d="M66 102c12-2 18-10 16-18-8 0-15 6-16 18Z" fill="#6E8B57" fill-opacity="0.7" stroke="#1F2937" stroke-width="1.5"/>
-        <circle cx="66" cy="40" r="10" fill="#FFFFFF"/>
-        <circle cx="79" cy="49" r="10" fill="#F41E4E"/>
-        <circle cx="74" cy="64" r="10" fill="#FFFFFF"/>
-        <circle cx="58" cy="64" r="10" fill="#FFFFFF"/>
-        <circle cx="53" cy="49" r="10" fill="#FFFFFF"/>
-        <circle cx="66" cy="53" r="8" fill="#F41E4E"/>
+        <circle cx="66" cy="40" r="10" fill="#FFFFFF"/><circle cx="79" cy="49" r="10" fill="#F41E4E"/><circle cx="74" cy="64" r="10" fill="#FFFFFF"/><circle cx="58" cy="64" r="10" fill="#FFFFFF"/><circle cx="53" cy="49" r="10" fill="#FFFFFF"/><circle cx="66" cy="53" r="8" fill="#F41E4E"/>
         <path d="M128 38 158 54v34l-30 16-30-16V54l30-16Z" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M98 54l30 16 30-16M128 70v34" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M104 82l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2 7-14Z" fill="#F5C443"/>
@@ -2530,42 +887,29 @@ html
       bannerArea.innerHTML = `
         <div class="welcome-banner">
           <div class="welcome-main">
-            <div class="welcome-top">
-              <div class="welcome-eyebrow"><span class="welcome-eyebrow-dot"></span>WELCOME BACK</div>
-            </div>
-            <div class="welcome-greeting">☀️ おかえりなさい</div>
-            <div class="quote-display" style="font-size:13px; opacity:0.85;">
-              「会社管理」タブの名言集から言葉を登録すると、ここに今日の名言が表示されます。
-            </div>
+            <div class="welcome-top"><div class="welcome-greeting"><span class="welcome-eyebrow-dot"></span>おかえりなさい</div></div>
+            <div class="quote-display" style="font-size:16px; opacity:0.85;">「会社管理」タブの名言集から言葉を登録すると、ここに今日の名言が大きく表示されます。</div>
           </div>
           ${WELCOME_SVG}
-        </div>
-      `;
+        </div>`;
       return;
     }
     bannerArea.innerHTML = `
       <div class="welcome-banner">
         <div class="welcome-main">
           <div class="welcome-top">
-            <div class="welcome-eyebrow"><span class="welcome-eyebrow-dot"></span>WELCOME BACK</div>
+            <div class="welcome-greeting"><span class="welcome-eyebrow-dot"></span>おかえりなさい</div>
             <button class="btn-reroll" onclick="rerollTodayQuote()">↻ 別の名言</button>
           </div>
-          <div class="welcome-greeting">☀️ おかえりなさい</div>
           <div class="quote-display">「${escapeHtml(quote.text)}」</div>
           ${quote.author ? `<div class="quote-author">― ${escapeHtml(quote.author)}</div>` : ""}
         </div>
         ${WELCOME_SVG}
-      </div>
-    `;
+      </div>`;
   }
 
-  // ==========================
   // HOME: やること & 仕事の日連続記録
-  // ==========================
-  function getTemplateForDate(dateKey) {
-    return getTemplateFromData(state, dateKey);
-  }
-
+  function getTemplateForDate(dateKey) { return getTemplateFromData(state, dateKey); }
   function isWorkDayCompleted(dateKey) {
     if (state.completedWorkDays && state.completedWorkDays[dateKey]) return true;
     const tpl = getTemplateForDate(dateKey);
@@ -2573,72 +917,48 @@ html
     const doneIds = state.progress[dateKey] || [];
     return tpl.tasks.every(t => doneIds.includes(t.id));
   }
-
   function getWorkDayStreak() {
     let streak = 0;
-    const todayTpl = getTemplateForDate(todayKey);
-    if (isWorkTemplate(todayTpl) && isWorkDayCompleted(todayKey)) {
-      streak++;
-    }
-
+    if (isWorkTemplate(getTemplateForDate(todayKey)) && isWorkDayCompleted(todayKey)) streak++;
     for (let i = 1; i <= 365; i++) {
       const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
       const key = formatDateKey(d);
       const tpl = getTemplateForDate(key);
-      if (!isWorkTemplate(tpl)) {
-        continue;
-      }
-      if (isWorkDayCompleted(key)) {
-        streak++;
-      } else {
-        break;
-      }
+      if (!isWorkTemplate(tpl)) continue;
+      if (isWorkDayCompleted(key)) streak++;
+      else break;
     }
     return streak;
   }
-
   function syncTodayWorkDayStatus() {
     const tpl = getTemplateForDate(todayKey);
     if (!isWorkTemplate(tpl) || tpl.tasks.length === 0) return;
     const doneIds = state.progress[todayKey] || [];
-    if (tpl.tasks.every(t => doneIds.includes(t.id))) {
-      state.completedWorkDays[todayKey] = true;
-    } else {
-      delete state.completedWorkDays[todayKey];
-    }
+    if (tpl.tasks.every(t => doneIds.includes(t.id))) state.completedWorkDays[todayKey] = true;
+    else delete state.completedWorkDays[todayKey];
   }
 
   function renderHomeTasks() {
     const container = document.getElementById("homeTaskArea");
     const countPill = document.getElementById("homeTaskCountPill");
     const tpl = getTemplateForDate(todayKey);
-
     if (!tpl || tpl.tasks.length === 0) {
       if (countPill) countPill.textContent = "0 / 0";
-      container.innerHTML = `
-        <div class="all-done-box">
-          <p style="font-size:14px;">今日のテンプレートにタスクがありません。「予定・テンプレ」タブから追加してください。</p>
-        </div>
-      `;
+      container.innerHTML = `<div class="all-done-box"><p style="font-size:14px;">今日のテンプレートにタスクがありません。「予定」タブから追加してください。</p></div>`;
       return;
     }
-
     const completedIds = state.progress[todayKey] || [];
     const remainingTasks = tpl.tasks.filter(t => !completedIds.includes(t.id));
     const completedCount = tpl.tasks.length - remainingTasks.length;
     const progressPercent = Math.round((completedCount / tpl.tasks.length) * 100);
     if (countPill) countPill.textContent = `${completedCount} / ${tpl.tasks.length}`;
-
     const showWorkStreak = isWorkTemplate(tpl);
     const workStreak = showWorkStreak ? getWorkDayStreak() : 0;
     const badgeRowHtml = `
       <div class="badge-row">
-        <div class="template-badge" style="background:${tpl.color}">
-          本日のモード：${escapeHtml(tpl.name)}
-        </div>
+        <div class="template-badge" style="background:${tpl.color}">本日のモード：${escapeHtml(tpl.name)}</div>
         ${showWorkStreak ? `<div class="streak-badge">🔥 仕事の日 連続達成：${workStreak}日</div>` : ""}
-      </div>
-    `;
+      </div>`;
 
     if (remainingTasks.length === 0) {
       container.innerHTML = `
@@ -2647,43 +967,29 @@ html
           <div style="font-size:36px; margin-bottom:6px;">🎉</div>
           <h3 style="margin-bottom:4px;">今日のタスクはすべて完了！</h3>
           <p style="color:var(--muted); font-size:13px;">素晴らしい積み重ねです。</p>
-          <div class="home-sub-actions" style="margin-top:14px;">
+          <div class="home-sub-actions" style="margin-top:14px; justify-content:center;">
             <button class="btn-text" onclick="undoLastTask()">1つ前に戻す</button>
             <button class="btn-text" onclick="resetTodayProgress()">最初からやり直す</button>
           </div>
-        </div>
-      `;
+        </div>`;
       return;
     }
 
     const currentTask = remainingTasks[0];
     container.innerHTML = `
       ${badgeRowHtml}
-
       <div class="task-card" key="${currentTask.id}">
         <div class="task-step-label">今やること (${completedCount + 1} / ${tpl.tasks.length})</div>
         <div class="task-title">${escapeHtml(currentTask.text)}</div>
-        <button class="btn-complete" onclick="completeTask('${currentTask.id}')">
-          <span>✓</span> 完了して次へ
-        </button>
+        <button class="btn-complete" onclick="completeTask('${currentTask.id}')"><span>✓</span> 完了して次へ</button>
       </div>
-
       <div class="progress-box">
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
-          <span>今日の進捗</span>
-          <span>${completedCount} / ${tpl.tasks.length} 完了</span>
+          <span>今日の進捗</span><span>${completedCount} / ${tpl.tasks.length} 完了</span>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" style="width:${progressPercent}%"></div>
-        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${progressPercent}%"></div></div>
       </div>
-
-      ${completedCount > 0 ? `
-        <div class="home-sub-actions">
-          <button class="btn-text" onclick="undoLastTask()">1つ前のタスクに戻す</button>
-        </div>
-      ` : ""}
-    `;
+      ${completedCount > 0 ? `<div class="home-sub-actions"><button class="btn-text" onclick="undoLastTask()">1つ前のタスクに戻す</button></div>` : ""}`;
   }
 
   window.completeTask = function(taskId) {
@@ -2695,7 +1001,6 @@ html
     }
     renderHomeTasks();
   };
-
   window.undoLastTask = function() {
     if (state.progress[todayKey] && state.progress[todayKey].length > 0) {
       state.progress[todayKey].pop();
@@ -2704,7 +1009,6 @@ html
       renderHomeTasks();
     }
   };
-
   window.resetTodayProgress = function() {
     delete state.progress[todayKey];
     delete state.completedWorkDays[todayKey];
@@ -2712,18 +1016,13 @@ html
     renderHomeTasks();
   };
 
-  // ==========================
-  // HOME: MILESTONE（3事業部）
-  // ==========================
+  // HOME: MILESTONE
   function renderHomeMilestones() {
     const area = document.getElementById("homeMilestoneArea");
     const focusDiv = state.divisions.find(d => d.id === state.focusDivisionId) || state.divisions[0];
     const otherDivs = state.divisions.filter(d => d.id !== focusDiv.id);
-
     area.innerHTML = `
-      <div class="milestone-focus-card"
-        style="border-color:${focusDiv.color}; box-shadow:0 6px 18px ${focusDiv.color}1a;"
-        onclick="openDivisionModal('${focusDiv.id}')">
+      <div class="milestone-focus-card" style="border-color:${focusDiv.color}; box-shadow:0 6px 18px ${focusDiv.color}1a;" onclick="openDivisionModal('${focusDiv.id}')">
         <div class="milestone-focus-top">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="focus-badge" style="background:${focusDiv.color};">🔥 重点</span>
@@ -2731,11 +1030,8 @@ html
           </div>
           <span class="edit-icon">✎</span>
         </div>
-        <div class="milestone-focus-text">
-          ${escapeHtml(focusDiv.milestone || "中間目標を設定しましょう")}
-        </div>
+        <div class="milestone-focus-text">${escapeHtml(focusDiv.milestone || "中間目標を設定しましょう")}</div>
       </div>
-
       <div class="milestone-sub-grid">
         ${otherDivs.map(d => `
           <div class="milestone-sub-card" onclick="openDivisionModal('${d.id}')">
@@ -2744,24 +1040,14 @@ html
               <span class="milestone-sub-name">${escapeHtml(d.name)}</span>
               <span class="edit-icon">✎</span>
             </div>
-            <div class="milestone-sub-text">
-              ${escapeHtml(d.milestone || "未設定")}
-            </div>
+            <div class="milestone-sub-text">${escapeHtml(d.milestone || "未設定")}</div>
           </div>
         `).join("")}
-      </div>
-    `;
+      </div>`;
   }
+  function renderHome() { renderWelcomeBanner(); renderHomeTasks(); renderHomeMilestones(); }
 
-  function renderHome() {
-    renderWelcomeBanner();
-    renderHomeTasks();
-    renderHomeMilestones();
-  }
-
-  // ==========================
-  // 事業部タブ（閲覧画面 ＋ 編集モーダル）
-  // ==========================
+  // 事業部タブ
   function renderDivisions() {
     const list = document.getElementById("divisionsViewList");
     list.innerHTML = state.divisions.map(div => {
@@ -2770,35 +1056,21 @@ html
         <div class="division-view-card ${isFocus ? "is-focus" : ""}" style="${isFocus ? `border-color:${div.color};` : ""}">
           <div class="division-view-top">
             <div class="division-view-title">
-              ${isFocus
-                ? `<span class="focus-badge" style="background:${div.color};">🔥 重点</span>`
-                : `<span class="div-dot" style="background:${div.color};"></span>`}
+              ${isFocus ? `<span class="focus-badge" style="background:${div.color};">🔥 重点</span>` : `<span class="div-dot" style="background:${div.color};"></span>`}
               <span>${escapeHtml(div.name)}</span>
             </div>
             <button class="btn-edit-open" onclick="openDivisionModal('${div.id}')">✎ 編集</button>
           </div>
-          <div class="division-view-milestone">
-            ${escapeHtml(div.milestone || "中間目標が設定されていません")}
-          </div>
-        </div>
-      `;
+          <div class="division-view-milestone">${escapeHtml(div.milestone || "中間目標が設定されていません")}</div>
+        </div>`;
     }).join("");
   }
-
   function renderModalColorDots() {
-    const dotsEl = document.getElementById("modalDivColorDots");
-    dotsEl.innerHTML = COLORS.map(c => `
-      <button type="button" class="color-dot-btn ${modalSelectedColor === c ? "selected" : ""}"
-        style="background:${c};"
-        onclick="selectModalColor('${c}')"></button>
-    `).join("");
+    document.getElementById("modalDivColorDots").innerHTML = COLORS.map(c =>
+      `<button type="button" class="color-dot-btn ${modalSelectedColor === c ? "selected" : ""}" style="background:${c};" onclick="selectModalColor('${c}')"></button>`
+    ).join("");
   }
-
-  window.selectModalColor = function(color) {
-    modalSelectedColor = color;
-    renderModalColorDots();
-  };
-
+  window.selectModalColor = function(color) { modalSelectedColor = color; renderModalColorDots(); };
   window.openDivisionModal = function(divId) {
     const div = state.divisions.find(d => d.id === divId);
     if (!div) return;
@@ -2810,158 +1082,98 @@ html
     renderModalColorDots();
     document.getElementById("divisionEditModal").classList.add("open");
   };
-
-  window.closeDivisionModal = function() {
-    editingDivisionId = null;
-    document.getElementById("divisionEditModal").classList.remove("open");
-  };
-
+  window.closeDivisionModal = function() { editingDivisionId = null; document.getElementById("divisionEditModal").classList.remove("open"); };
   window.saveDivisionModal = function() {
     const div = state.divisions.find(d => d.id === editingDivisionId);
     if (!div) return;
     const newName = document.getElementById("modalDivName").value.trim();
     const newMilestone = document.getElementById("modalDivMilestone").value.trim();
     const isFocus = document.getElementById("modalDivFocus").checked;
-
-    if (!newName) {
-      alert("事業部名を入力してください。");
-      return;
-    }
+    if (!newName) { alert("事業部名を入力してください。"); return; }
     div.name = newName;
     div.milestone = newMilestone;
     div.color = modalSelectedColor;
     if (isFocus) state.focusDivisionId = div.id;
-
     saveState();
     closeDivisionModal();
     renderCurrentTab();
     showToast("事業部・MILESTONEを保存しました ✓");
   };
+  document.getElementById("divisionEditModal").addEventListener("click", e => { if (e.target.id === "divisionEditModal") closeDivisionModal(); });
 
-  document.getElementById("divisionEditModal").addEventListener("click", e => {
-    if (e.target.id === "divisionEditModal") closeDivisionModal();
-  });
-
-  // ==========================
-  // 予定・テンプレタブ（上：カレンダー → 下：テンプレート）
-  // ==========================
+  // 予定タブ（カレンダー＋🌟シール ＆ テンプレート）
   function renderCalendar() {
-    const year = calViewDate.getFullYear();
-    const month = calViewDate.getMonth();
+    const year = calViewDate.getFullYear(), month = calViewDate.getMonth();
     document.getElementById("calMonthLabel").textContent = `${year}年 ${month + 1}月`;
-
     const grid = document.getElementById("calGrid");
     let html = WEEKDAYS.map(w => `<div class="cal-weekday">${w}</div>`).join("");
-
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-
     for (let i = 0; i < firstDay; i++) html += `<div></div>`;
-
     for (let d = 1; d <= daysInMonth; d++) {
       const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const tpl = getTemplateForDate(key);
-      const isSelected = key === selectedDateKey;
-      const isToday = key === todayKey;
-      html += `
-        <button class="cal-day ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}"
-          onclick="selectCalendarDay('${key}')">
-          <span>${d}</span>
-          <span class="cal-dot" style="background:${tpl.color}"></span>
-        </button>
-      `;
+      const hasStar = !!(state.calendarStars && state.calendarStars[key]);
+      html += `<button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="selectCalendarDay('${key}')">${hasStar ? '<span class="cal-star">🌟</span>' : ''}<span>${d}</span><span class="cal-dot" style="background:${tpl.color}"></span></button>`;
     }
     grid.innerHTML = html;
 
     const overrideId = state.calendarOverrides[selectedDateKey];
     const currentTpl = getTemplateForDate(selectedDateKey);
-    const editor = document.getElementById("dayEditor");
-    editor.innerHTML = `
+    const hasSelectedStar = !!(state.calendarStars && state.calendarStars[selectedDateKey]);
+    document.getElementById("dayEditor").innerHTML = `
       <div style="font-size:13px; font-weight:700; margin-bottom:8px;">
         ${selectedDateKey} のテンプレート設定
         ${overrideId ? '<span style="color:var(--primary); font-size:11px;">(個別指定中)</span>' : '<span style="color:var(--muted); font-size:11px;">(曜日ルール適用)</span>'}
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${state.templates.map(t => `
-          <button class="pill ${currentTpl.id === t.id ? "active" : ""}"
-            style="${currentTpl.id === t.id ? `background:${t.color}` : ""}"
-            onclick="setDateOverride('${selectedDateKey}', '${t.id}')">
-            ${escapeHtml(t.name)}
-          </button>
-        `).join("")}
+        ${state.templates.map(t => `<button class="pill ${currentTpl.id === t.id ? "active" : ""}" style="${currentTpl.id === t.id ? `background:${t.color}` : ""}" onclick="setDateOverride('${selectedDateKey}', '${t.id}')">${escapeHtml(t.name)}</button>`).join("")}
         ${overrideId ? `<button class="mini-btn" onclick="clearDateOverride('${selectedDateKey}')">基本ルールに戻す</button>` : ""}
       </div>
-    `;
+      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:12.5px; font-weight:700; color:var(--muted);">カレンダーシール</span>
+        <button type="button" class="btn-star-toggle ${hasSelectedStar ? "active" : ""}" onclick="toggleCalendarStar('${selectedDateKey}')">
+          ${hasSelectedStar ? "🌟 シールを貼っています（外す）" : "🌟 シールを貼る"}
+        </button>
+      </div>`;
 
-    const rulesEl = document.getElementById("weekdayRules");
-    rulesEl.innerHTML = WEEKDAYS.map((w, idx) => `
+    document.getElementById("weekdayRules").innerHTML = WEEKDAYS.map((w, idx) => `
       <div class="rule-row">
         <strong>${w}曜日</strong>
         <select onchange="setWeekdayRule(${idx}, this.value)" style="max-width:220px;">
-          ${state.templates.map(t => `
-            <option value="${t.id}" ${state.weekdayRules[idx] === t.id ? "selected" : ""}>
-              ${escapeHtml(t.name)}
-            </option>
-          `).join("")}
+          ${state.templates.map(t => `<option value="${t.id}" ${state.weekdayRules[idx] === t.id ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("")}
         </select>
-      </div>
-    `).join("");
+      </div>`).join("");
   }
-
-  window.selectCalendarDay = function(key) {
-    selectedDateKey = key;
-    renderCalendar();
-  };
-
-  window.setDateOverride = function(dateKey, tplId) {
-    state.calendarOverrides[dateKey] = tplId;
+  window.selectCalendarDay = function(key) { selectedDateKey = key; renderCalendar(); };
+  window.setDateOverride = function(dateKey, tplId) { state.calendarOverrides[dateKey] = tplId; saveState(); renderCalendar(); };
+  window.clearDateOverride = function(dateKey) { delete state.calendarOverrides[dateKey]; saveState(); renderCalendar(); };
+  window.toggleCalendarStar = function(dateKey) {
+    if (!state.calendarStars || typeof state.calendarStars !== "object") state.calendarStars = {};
+    if (state.calendarStars[dateKey]) {
+      delete state.calendarStars[dateKey];
+      showToast("🌟 シールを外しました");
+    } else {
+      state.calendarStars[dateKey] = true;
+      showToast("🌟 シールを貼りました！");
+    }
     saveState();
     renderCalendar();
   };
-
-  window.clearDateOverride = function(dateKey) {
-    delete state.calendarOverrides[dateKey];
-    saveState();
-    renderCalendar();
-  };
-
-  window.setWeekdayRule = function(dayIdx, tplId) {
-    state.weekdayRules[dayIdx] = tplId;
-    saveState();
-    renderCalendar();
-  };
-
-  document.getElementById("prevMonthBtn").addEventListener("click", () => {
-    calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1);
-    renderCalendar();
-  });
-
-  document.getElementById("nextMonthBtn").addEventListener("click", () => {
-    calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1);
-    renderCalendar();
-  });
+  window.setWeekdayRule = function(dayIdx, tplId) { state.weekdayRules[dayIdx] = tplId; saveState(); renderCalendar(); };
+  document.getElementById("prevMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderCalendar(); });
+  document.getElementById("nextMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderCalendar(); });
 
   function renderTemplates() {
     const pillsEl = document.getElementById("templatePills");
-    if (!state.templates.find(t => t.id === selectedTemplateId)) {
-      selectedTemplateId = state.templates[0]?.id;
-    }
-
+    if (!state.templates.find(t => t.id === selectedTemplateId)) selectedTemplateId = state.templates[0]?.id;
     pillsEl.innerHTML = state.templates.map(t => {
       const active = t.id === selectedTemplateId;
-      return `
-        <button class="pill ${active ? "active" : ""}"
-          style="${active ? `background:${t.color}` : ""}"
-          onclick="selectTemplate('${t.id}')">
-          ${escapeHtml(t.name)}
-        </button>
-      `;
+      return `<button class="pill ${active ? "active" : ""}" style="${active ? `background:${t.color}` : ""}" onclick="selectTemplate('${t.id}')">${escapeHtml(t.name)}</button>`;
     }).join("");
-
     const tpl = state.templates.find(t => t.id === selectedTemplateId);
     const listEl = document.getElementById("templateTaskList");
     document.getElementById("editingTemplateTitle").textContent = `「${tpl.name}」のタスク順`;
-
     if (tpl.tasks.length === 0) {
       listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだタスクがありません</li>`;
     } else {
@@ -2974,21 +1186,11 @@ html
             <button class="mini-btn" onclick="moveTask(${idx}, 1)" ${idx === tpl.tasks.length - 1 ? "disabled" : ""}>↓</button>
             <button class="mini-btn danger" onclick="deleteTask(${idx})">✕</button>
           </div>
-        </li>
-      `).join("");
+        </li>`).join("");
     }
   }
-
-  function renderSchedule() {
-    renderCalendar();
-    renderTemplates();
-  }
-
-  window.selectTemplate = function(id) {
-    selectedTemplateId = id;
-    renderTemplates();
-  };
-
+  function renderSchedule() { renderCalendar(); renderTemplates(); }
+  window.selectTemplate = function(id) { selectedTemplateId = id; renderTemplates(); };
   window.moveTask = function(index, dir) {
     const tpl = state.templates.find(t => t.id === selectedTemplateId);
     const target = index + dir;
@@ -2997,7 +1199,6 @@ html
     saveState();
     renderTemplates();
   };
-
   window.deleteTask = function(index) {
     const tpl = state.templates.find(t => t.id === selectedTemplateId);
     tpl.tasks.splice(index, 1);
@@ -3005,362 +1206,193 @@ html
     saveState();
     renderTemplates();
   };
-
   function addNewTask() {
     const input = document.getElementById("newTaskText");
     const text = input.value.trim();
     if (!text) return;
-    const tpl = state.templates.find(t => t.id === selectedTemplateId);
-    tpl.tasks.push({ id: uid(), text });
+    state.templates.find(t => t.id === selectedTemplateId).tasks.push({ id: uid(), text });
     input.value = "";
     syncTodayWorkDayStatus();
     saveState();
     renderTemplates();
   }
-
   document.getElementById("addTaskBtn").addEventListener("click", addNewTask);
-  document.getElementById("newTaskText").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.isComposing) addNewTask();
-  });
-
+  document.getElementById("newTaskText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewTask(); });
   function addNewTemplate() {
     const input = document.getElementById("newTemplateName");
     const name = input.value.trim();
     if (!name) return;
-    const newTpl = {
-      id: uid(),
-      name,
-      color: COLORS[state.templates.length % COLORS.length],
-      tasks: []
-    };
+    const newTpl = { id: uid(), name, color: COLORS[state.templates.length % COLORS.length], tasks: [] };
     state.templates.push(newTpl);
     selectedTemplateId = newTpl.id;
     input.value = "";
     saveState();
     renderSchedule();
   }
-
   document.getElementById("addTemplateBtn").addEventListener("click", addNewTemplate);
-  document.getElementById("newTemplateName").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.isComposing) addNewTemplate();
-  });
-
+  document.getElementById("newTemplateName").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewTemplate(); });
   document.getElementById("deleteTemplateBtn").addEventListener("click", () => {
-    if (state.templates.length <= 1) {
-      alert("テンプレートは最低1つ必要です。");
-      return;
-    }
+    if (state.templates.length <= 1) { alert("テンプレートは最低1つ必要です。"); return; }
     state.templates = state.templates.filter(t => t.id !== selectedTemplateId);
     selectedTemplateId = state.templates[0].id;
     saveState();
     renderSchedule();
   });
 
-  // ==========================
-  // 会社管理タブ（お掃除マップ ／ 買い物リスト ／ 名言集）
-  // ==========================
+  // 会社管理：お掃除マップ
   function renderCleaningView() {
     const playArea = document.getElementById("cleaningPlayArea");
     const listEl = document.getElementById("cleaningReadOnlyList");
     document.getElementById("cleaningCountLabel").textContent = state.cleaningTasks.length;
-
     if (state.cleaningTasks.length === 0) {
-      playArea.innerHTML = `
-        <div class="all-done-box" style="background:#f2fbf7; border-color:#bcebd7;">
-          <p style="font-size:14px;">まだ掃除項目がありません。右上の「✎ 編集」から追加してください。</p>
-        </div>
-      `;
+      playArea.innerHTML = `<div class="all-done-box" style="background:#f2fbf7; border-color:#bcebd7;"><p style="font-size:14px;">まだ掃除項目がありません。右上の「✎ 編集」から追加してください。</p></div>`;
       listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">項目が登録されていません</li>`;
       return;
     }
-
     const completedSet = new Set(state.cleaningCompletedIds || []);
     let remaining = state.cleaningTasks.filter(t => !completedSet.has(t.id));
-
-    if (remaining.length === 0) {
-      state.cleaningCompletedIds = [];
-      remaining = state.cleaningTasks;
-      saveState(true);
-    }
-
+    if (remaining.length === 0) { state.cleaningCompletedIds = []; remaining = state.cleaningTasks; saveState(true); }
     const currentTask = remaining[0];
     const completedCount = state.cleaningTasks.length - remaining.length;
     const progressPercent = Math.round((completedCount / state.cleaningTasks.length) * 100);
-
     playArea.innerHTML = `
       <div class="task-card cleaning-theme" key="${currentTask.id}">
         <div class="task-step-label">お掃除マップ (${completedCount + 1} / ${state.cleaningTasks.length})</div>
         <div class="task-title">${escapeHtml(currentTask.text)}</div>
-        <button class="btn-complete cleaning-btn" onclick="completeCleaningTask('${currentTask.id}')">
-          <span>✓</span> 完了して次へ
-        </button>
+        <button class="btn-complete cleaning-btn" onclick="completeCleaningTask('${currentTask.id}')"><span>✓</span> 完了して次へ</button>
       </div>
-
       <div class="progress-box">
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
-          <span>1周の進捗（最後まで行くとリセット）</span>
-          <span>${completedCount} / ${state.cleaningTasks.length} 完了</span>
+          <span>1周の進捗（最後まで行くとリセット）</span><span>${completedCount} / ${state.cleaningTasks.length} 完了</span>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" style="width:${progressPercent}%; background:var(--teal);"></div>
-        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${progressPercent}%; background:var(--teal);"></div></div>
       </div>
-
-      ${completedCount > 0 ? `
-        <div class="home-sub-actions">
-          <button class="btn-text" onclick="undoCleaningTask()">1つ前のお掃除に戻す</button>
-        </div>
-      ` : ""}
-    `;
-
+      ${completedCount > 0 ? `<div class="home-sub-actions"><button class="btn-text" onclick="undoCleaningTask()">1つ前のお掃除に戻す</button></div>` : ""}`;
     listEl.innerHTML = state.cleaningTasks.map((task, idx) => {
       const isDone = completedSet.has(task.id);
-      return `
-        <li class="item-card ${isDone ? "done-mark" : ""}">
-          <span style="color:var(--muted); font-size:12px; width:20px;">${isDone ? "✓" : `${idx + 1}.`}</span>
-          <span class="item-text" style="${isDone ? "text-decoration:line-through;" : ""}">${escapeHtml(task.text)}</span>
-        </li>
-      `;
+      return `<li class="item-card ${isDone ? "done-mark" : ""}"><span style="color:var(--muted); font-size:12px; width:20px;">${isDone ? "✓" : `${idx + 1}.`}</span><span class="item-text" style="${isDone ? "text-decoration:line-through;" : ""}">${escapeHtml(task.text)}</span></li>`;
     }).join("");
   }
-
   window.completeCleaningTask = function(taskId) {
     if (!Array.isArray(state.cleaningCompletedIds)) state.cleaningCompletedIds = [];
-    if (!state.cleaningCompletedIds.includes(taskId)) {
-      state.cleaningCompletedIds.push(taskId);
-    }
-    const remaining = state.cleaningTasks.filter(t => !state.cleaningCompletedIds.includes(t.id));
-    if (remaining.length === 0 && state.cleaningTasks.length > 0) {
+    if (!state.cleaningCompletedIds.includes(taskId)) state.cleaningCompletedIds.push(taskId);
+    if (state.cleaningTasks.filter(t => !state.cleaningCompletedIds.includes(t.id)).length === 0 && state.cleaningTasks.length > 0) {
       state.cleaningCompletedIds = [];
       showToast("お掃除マップ1周完了！最初からリセットしました 🎉");
     }
     saveState();
     renderCleaningView();
   };
-
   window.undoCleaningTask = function() {
-    if (state.cleaningCompletedIds && state.cleaningCompletedIds.length > 0) {
-      state.cleaningCompletedIds.pop();
-      saveState();
-      renderCleaningView();
-    }
+    if (state.cleaningCompletedIds && state.cleaningCompletedIds.length > 0) { state.cleaningCompletedIds.pop(); saveState(); renderCleaningView(); }
   };
-
-  window.openCleaningEditModal = function() {
-    editingCleaningId = null;
-    renderCleaningModalList();
-    document.getElementById("cleaningEditModal").classList.add("open");
-  };
-
-  window.closeCleaningEditModal = function() {
-    editingCleaningId = null;
-    document.getElementById("cleaningEditModal").classList.remove("open");
-    renderCleaningView();
-  };
-
-  document.getElementById("cleaningEditModal").addEventListener("click", e => {
-    if (e.target.id === "cleaningEditModal") closeCleaningEditModal();
-  });
-
+  window.openCleaningEditModal = function() { editingCleaningId = null; renderCleaningModalList(); document.getElementById("cleaningEditModal").classList.add("open"); };
+  window.closeCleaningEditModal = function() { editingCleaningId = null; document.getElementById("cleaningEditModal").classList.remove("open"); renderCleaningView(); };
+  document.getElementById("cleaningEditModal").addEventListener("click", e => { if (e.target.id === "cleaningEditModal") closeCleaningEditModal(); });
   function renderCleaningModalList() {
     const listEl = document.getElementById("cleaningModalList");
-    if (state.cleaningTasks.length === 0) {
-      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ項目がありません</li>`;
-      return;
-    }
-
+    if (state.cleaningTasks.length === 0) { listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ項目がありません</li>`; return; }
     listEl.innerHTML = state.cleaningTasks.map((task, idx) => {
       if (editingCleaningId === task.id) {
-        return `
-          <li class="item-card item-card-col">
-            <input type="text" id="editCleaningInput_${task.id}" value="${escapeHtml(task.text)}" />
-            <div class="mini-btns" style="justify-content:flex-end;">
-              <button class="mini-btn" onclick="cancelEditCleaning()">キャンセル</button>
-              <button class="mini-btn primary" onclick="saveEditCleaning('${task.id}')">保存</button>
-            </div>
-          </li>
-        `;
+        return `<li class="item-card item-card-col"><input type="text" id="editCleaningInput_${task.id}" value="${escapeHtml(task.text)}" /><div class="mini-btns" style="justify-content:flex-end;"><button class="mini-btn" onclick="cancelEditCleaning()">キャンセル</button><button class="mini-btn primary" onclick="saveEditCleaning('${task.id}')">保存</button></div></li>`;
       }
-      return `
-        <li class="item-card">
-          <span style="color:var(--muted); font-size:12px; width:20px;">${idx + 1}.</span>
-          <span class="item-text">${escapeHtml(task.text)}</span>
-          <div class="mini-btns">
-            <button class="mini-btn" onclick="moveCleaningTask(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
-            <button class="mini-btn" onclick="moveCleaningTask(${idx}, 1)" ${idx === state.cleaningTasks.length - 1 ? "disabled" : ""}>↓</button>
-            <button class="mini-btn" onclick="startEditCleaning('${task.id}')">編集</button>
-            <button class="mini-btn danger" onclick="deleteCleaningTask(${idx})">✕</button>
-          </div>
-        </li>
-      `;
+      return `<li class="item-card"><span style="color:var(--muted); font-size:12px; width:20px;">${idx + 1}.</span><span class="item-text">${escapeHtml(task.text)}</span><div class="mini-btns"><button class="mini-btn" onclick="moveCleaningTask(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button><button class="mini-btn" onclick="moveCleaningTask(${idx}, 1)" ${idx === state.cleaningTasks.length - 1 ? "disabled" : ""}>↓</button><button class="mini-btn" onclick="startEditCleaning('${task.id}')">編集</button><button class="mini-btn danger" onclick="deleteCleaningTask(${idx})">✕</button></div></li>`;
     }).join("");
   }
-
   window.moveCleaningTask = function(index, dir) {
     const target = index + dir;
     if (target < 0 || target >= state.cleaningTasks.length) return;
     [state.cleaningTasks[index], state.cleaningTasks[target]] = [state.cleaningTasks[target], state.cleaningTasks[index]];
-    saveState();
-    renderCleaningModalList();
-    renderCleaningView();
+    saveState(); renderCleaningModalList(); renderCleaningView();
   };
-
-  window.startEditCleaning = function(id) {
-    editingCleaningId = id;
-    renderCleaningModalList();
-  };
-
-  window.cancelEditCleaning = function() {
-    editingCleaningId = null;
-    renderCleaningModalList();
-  };
-
+  window.startEditCleaning = function(id) { editingCleaningId = id; renderCleaningModalList(); };
+  window.cancelEditCleaning = function() { editingCleaningId = null; renderCleaningModalList(); };
   window.saveEditCleaning = function(id) {
-    const input = document.getElementById(`editCleaningInput_${id}`);
-    const val = input.value.trim();
-    if (!val) {
-      alert("掃除項目を入力してください。");
-      return;
-    }
+    const val = document.getElementById(`editCleaningInput_${id}`).value.trim();
+    if (!val) { alert("掃除項目を入力してください。"); return; }
     const target = state.cleaningTasks.find(t => t.id === id);
     if (target) target.text = val;
-    editingCleaningId = null;
-    saveState();
-    renderCleaningModalList();
-    renderCleaningView();
-    showToast("掃除項目を更新しました ✓");
+    editingCleaningId = null; saveState(); renderCleaningModalList(); renderCleaningView(); showToast("掃除項目を更新しました ✓");
   };
-
   window.deleteCleaningTask = function(index) {
     const removed = state.cleaningTasks.splice(index, 1)[0];
-    if (removed) {
-      state.cleaningCompletedIds = state.cleaningCompletedIds.filter(id => id !== removed.id);
-    }
-    saveState();
-    renderCleaningModalList();
-    renderCleaningView();
+    if (removed) state.cleaningCompletedIds = state.cleaningCompletedIds.filter(id => id !== removed.id);
+    saveState(); renderCleaningModalList(); renderCleaningView();
   };
-
   function addNewCleaningTask() {
     const input = document.getElementById("newCleaningText");
     const text = input.value.trim();
     if (!text) return;
     state.cleaningTasks.push({ id: uid(), text });
-    input.value = "";
-    saveState();
-    renderCleaningModalList();
-    renderCleaningView();
-    showToast("お掃除項目を追加しました ✓");
+    input.value = ""; saveState(); renderCleaningModalList(); renderCleaningView(); showToast("お掃除項目を追加しました ✓");
   }
-
   document.getElementById("addCleaningBtn").addEventListener("click", addNewCleaningTask);
-  document.getElementById("newCleaningText").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.isComposing) addNewCleaningTask();
-  });
+  document.getElementById("newCleaningText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewCleaningTask(); });
 
-  // ==========================
-  // 会社管理タブ：買い物リスト
-  // ==========================
+  // 会社管理：買い物リスト
   function renderShoppingSection(title, badgeClass, icon, targetCategory) {
     const items = (state.shoppingList || []).filter(item => item.category === targetCategory);
     const moveLabel = targetCategory === "daily" ? "→ いつか" : "→ 日常";
     const nextCategory = targetCategory === "daily" ? "someday" : "daily";
-
     return `
       <div class="shopping-group">
         <div class="shopping-group-header">
           <span class="shopping-group-badge ${badgeClass}">${icon} ${title}</span>
           <span class="shopping-group-count">${items.length} 件</span>
         </div>
-        ${items.length === 0 ? `
-          <div class="shopping-empty">「${title}」の買うものはありません</div>
-        ` : `
+        ${items.length === 0 ? `<div class="shopping-empty">「${title}」の買うものはありません</div>` : `
           <ul class="item-list" style="margin-bottom:0;">
             ${items.map(item => {
               const isRemoving = removingShoppingIds.has(item.id);
               return `
                 <li class="item-card shopping-item ${isRemoving ? "removing" : ""}" id="shoppingItem_${item.id}">
                   <label class="shopping-check-label">
-                    <input
-                      type="checkbox"
-                      class="shopping-checkbox"
-                      ${isRemoving ? "checked disabled" : ""}
-                      onchange="completeShoppingItem('${item.id}')"
-                    />
+                    <input type="checkbox" class="shopping-checkbox" ${isRemoving ? "checked disabled" : ""} onchange="completeShoppingItem('${item.id}')" />
                     <span class="item-text">${escapeHtml(item.text)}</span>
                   </label>
-                  <div class="mini-btns">
-                    <button class="mini-btn" onclick="moveShoppingCategory('${item.id}', '${nextCategory}')">${moveLabel}</button>
-                  </div>
-                </li>
-              `;
+                  <div class="mini-btns"><button class="mini-btn" onclick="moveShoppingCategory('${item.id}', '${nextCategory}')">${moveLabel}</button></div>
+                </li>`;
             }).join("")}
-          </ul>
-        `}
-      </div>
-    `;
+          </ul>`}
+      </div>`;
   }
-
   function renderShoppingList() {
     const area = document.getElementById("shoppingListArea");
-    if (!area) return;
-    area.innerHTML =
-      renderShoppingSection("日常", "daily", "📌", "daily") +
-      renderShoppingSection("いつか", "someday", "🌱", "someday");
+    if (area) area.innerHTML = renderShoppingSection("日常", "daily", "📌", "daily") + renderShoppingSection("いつか", "someday", "🌱", "someday");
   }
-
   function addNewShoppingItem() {
     const input = document.getElementById("newShoppingText");
     const categoryEl = document.getElementById("newShoppingCategory");
     const text = input.value.trim();
     if (!text) return;
     if (!Array.isArray(state.shoppingList)) state.shoppingList = [];
-
-    state.shoppingList.push({
-      id: uid(),
-      text,
-      category: categoryEl.value === "someday" ? "someday" : "daily"
-    });
-    input.value = "";
-    saveState();
-    renderShoppingList();
-    showToast("買い物リストに追加しました ✓");
+    state.shoppingList.push({ id: uid(), text, category: categoryEl.value === "someday" ? "someday" : "daily" });
+    input.value = ""; saveState(); renderShoppingList(); showToast("買い物リストに追加しました ✓");
   }
-
   window.completeShoppingItem = function(id) {
     if (removingShoppingIds.has(id)) return;
     removingShoppingIds.add(id);
-
     const row = document.getElementById(`shoppingItem_${id}`);
     if (row) row.classList.add("removing");
-
     const target = (state.shoppingList || []).find(item => item.id === id);
-
     setTimeout(() => {
       removingShoppingIds.delete(id);
       state.shoppingList = (state.shoppingList || []).filter(item => item.id !== id);
-      saveState();
-      renderShoppingList();
-      if (target) {
-        showToast(`「${target.text}」を削除しました ✓`);
-      }
+      saveState(); renderShoppingList();
+      if (target) showToast(`「${target.text}」を削除しました ✓`);
     }, 180);
   };
-
   window.moveShoppingCategory = function(id, nextCategory) {
     const target = (state.shoppingList || []).find(item => item.id === id);
     if (!target) return;
     target.category = nextCategory === "someday" ? "someday" : "daily";
-    saveState();
-    renderShoppingList();
+    saveState(); renderShoppingList();
     showToast(target.category === "daily" ? "「日常」へ移動しました" : "「いつか」へ移動しました");
   };
-
   document.getElementById("addShoppingBtn").addEventListener("click", addNewShoppingItem);
-  document.getElementById("newShoppingText").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.isComposing) addNewShoppingItem();
-  });
+  document.getElementById("newShoppingText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewShoppingItem(); });
 
+  // 会社管理：名言集
   function renderQuotesView() {
     const listEl = document.getElementById("quotesReadOnlyList");
     if (state.quotes.length === 0) {
@@ -3368,156 +1400,56 @@ html
       return;
     }
     listEl.innerHTML = state.quotes.map(q => `
-      <li class="item-card">
-        <div class="item-text">
-          <div>「${escapeHtml(q.text)}」</div>
-          ${q.author ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">― ${escapeHtml(q.author)}</div>` : ""}
-        </div>
-      </li>
+      <li class="item-card"><div class="item-text"><div>「${escapeHtml(q.text)}」</div>${q.author ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">― ${escapeHtml(q.author)}</div>` : ""}</div></li>
     `).join("");
   }
-
-  window.openQuotesEditModal = function() {
-    editingQuoteId = null;
-    renderQuotesModalList();
-    document.getElementById("quotesEditModal").classList.add("open");
-  };
-
-  window.closeQuotesEditModal = function() {
-    editingQuoteId = null;
-    document.getElementById("quotesEditModal").classList.remove("open");
-    renderQuotesView();
-  };
-
-  document.getElementById("quotesEditModal").addEventListener("click", e => {
-    if (e.target.id === "quotesEditModal") closeQuotesEditModal();
-  });
-
+  window.openQuotesEditModal = function() { editingQuoteId = null; renderQuotesModalList(); document.getElementById("quotesEditModal").classList.add("open"); };
+  window.closeQuotesEditModal = function() { editingQuoteId = null; document.getElementById("quotesEditModal").classList.remove("open"); renderQuotesView(); };
+  document.getElementById("quotesEditModal").addEventListener("click", e => { if (e.target.id === "quotesEditModal") closeQuotesEditModal(); });
   function renderQuotesModalList() {
     const listEl = document.getElementById("quotesModalList");
-    if (state.quotes.length === 0) {
-      listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ名言が登録されていません</li>`;
-      return;
-    }
-
+    if (state.quotes.length === 0) { listEl.innerHTML = `<li style="color:var(--muted); font-size:13px;">まだ名言が登録されていません</li>`; return; }
     listEl.innerHTML = state.quotes.map(q => {
       if (editingQuoteId === q.id) {
-        return `
-          <li class="item-card item-card-col">
-            <textarea id="editQuoteText_${q.id}">${escapeHtml(q.text)}</textarea>
-            <input type="text" id="editQuoteAuthor_${q.id}" value="${escapeHtml(q.author || "")}" placeholder="誰の言葉か（任意）" />
-            <div class="mini-btns" style="justify-content:flex-end;">
-              <button class="mini-btn" onclick="cancelEditQuote()">キャンセル</button>
-              <button class="mini-btn primary" onclick="saveEditQuote('${q.id}')">保存</button>
-            </div>
-          </li>
-        `;
+        return `<li class="item-card item-card-col"><textarea id="editQuoteText_${q.id}">${escapeHtml(q.text)}</textarea><input type="text" id="editQuoteAuthor_${q.id}" value="${escapeHtml(q.author || "")}" placeholder="誰の言葉か（任意）" /><div class="mini-btns" style="justify-content:flex-end;"><button class="mini-btn" onclick="cancelEditQuote()">キャンセル</button><button class="mini-btn primary" onclick="saveEditQuote('${q.id}')">保存</button></div></li>`;
       }
-
-      return `
-        <li class="item-card">
-          <div class="item-text">
-            <div>「${escapeHtml(q.text)}」</div>
-            ${q.author ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">― ${escapeHtml(q.author)}</div>` : ""}
-          </div>
-          <div class="mini-btns">
-            <button class="mini-btn" onclick="startEditQuote('${q.id}')">編集</button>
-            <button class="mini-btn danger" onclick="deleteQuote('${q.id}')">削除</button>
-          </div>
-        </li>
-      `;
+      return `<li class="item-card"><div class="item-text"><div>「${escapeHtml(q.text)}」</div>${q.author ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">― ${escapeHtml(q.author)}</div>` : ""}</div><div class="mini-btns"><button class="mini-btn" onclick="startEditQuote('${q.id}')">編集</button><button class="mini-btn danger" onclick="deleteQuote('${q.id}')">削除</button></div></li>`;
     }).join("");
   }
-
-  window.startEditQuote = function(id) {
-    editingQuoteId = id;
-    renderQuotesModalList();
-  };
-
-  window.cancelEditQuote = function() {
-    editingQuoteId = null;
-    renderQuotesModalList();
-  };
-
+  window.startEditQuote = function(id) { editingQuoteId = id; renderQuotesModalList(); };
+  window.cancelEditQuote = function() { editingQuoteId = null; renderQuotesModalList(); };
   window.saveEditQuote = function(id) {
-    const textEl = document.getElementById(`editQuoteText_${id}`);
-    const authorEl = document.getElementById(`editQuoteAuthor_${id}`);
-    const newText = textEl.value.trim();
-    if (!newText) {
-      alert("名言のテキストを入力してください。");
-      return;
-    }
+    const newText = document.getElementById(`editQuoteText_${id}`).value.trim();
+    if (!newText) { alert("名言のテキストを入力してください。"); return; }
     const target = state.quotes.find(q => q.id === id);
-    if (target) {
-      target.text = newText;
-      target.author = authorEl.value.trim();
-      saveState();
-    }
-    editingQuoteId = null;
-    renderQuotesModalList();
-    renderQuotesView();
-    showToast("名言を更新しました ✓");
+    if (target) { target.text = newText; target.author = document.getElementById(`editQuoteAuthor_${id}`).value.trim(); saveState(); }
+    editingQuoteId = null; renderQuotesModalList(); renderQuotesView(); showToast("名言を更新しました ✓");
   };
-
-  window.deleteQuote = function(id) {
-    state.quotes = state.quotes.filter(q => q.id !== id);
-    saveState();
-    renderQuotesModalList();
-    renderQuotesView();
-  };
-
+  window.deleteQuote = function(id) { state.quotes = state.quotes.filter(q => q.id !== id); saveState(); renderQuotesModalList(); renderQuotesView(); };
   function addNewQuote() {
-    const textInput = document.getElementById("newQuoteText");
-    const authorInput = document.getElementById("newQuoteAuthor");
+    const textInput = document.getElementById("newQuoteText"), authorInput = document.getElementById("newQuoteAuthor");
     const text = textInput.value.trim();
     if (!text) return;
-
-    state.quotes.unshift({
-      id: uid(),
-      text,
-      author: authorInput.value.trim()
-    });
-    textInput.value = "";
-    authorInput.value = "";
-    saveState();
-    renderQuotesModalList();
-    renderQuotesView();
-    showToast("名言を登録しました ✓");
+    state.quotes.unshift({ id: uid(), text, author: authorInput.value.trim() });
+    textInput.value = ""; authorInput.value = ""; saveState(); renderQuotesModalList(); renderQuotesView(); showToast("名言を登録しました ✓");
   }
-
   document.getElementById("addQuoteBtn").addEventListener("click", addNewQuote);
-  document.getElementById("newQuoteAuthor").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.isComposing) addNewQuote();
-  });
+  document.getElementById("newQuoteAuthor").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewQuote(); });
+  function renderCompany() { renderCleaningView(); renderShoppingList(); renderQuotesView(); }
 
-  function renderCompany() {
-    renderCleaningView();
-    renderShoppingList();
-    renderQuotesView();
-  }
-
-  // ==========================
-  // 記録タブ（日次・週次・月次）
-  // ==========================
+  // 記録タブ
   function getDailyStatsInRange(startDateKey, endDateKey) {
-    const entries = Object.entries(state.records.daily || {}).filter(([k, v]) => {
-      return k >= startDateKey && k <= endDateKey && v && (v.score !== null && v.score !== undefined && v.score !== "");
-    });
+    const entries = Object.entries(state.records.daily || {}).filter(([k, v]) => k >= startDateKey && k <= endDateKey && v && v.score !== null && v.score !== undefined && v.score !== "");
     if (entries.length === 0) return { count: 0, avg: null };
     const total = entries.reduce((sum, [, v]) => sum + Number(v.score), 0);
     return { count: entries.length, avg: Math.round((total / entries.length) * 10) / 10 };
   }
-
   function renderDailyRecordSection() {
-    const area = document.getElementById("dailyRecordArea");
-    const historyEl = document.getElementById("dailyRecordHistory");
+    const area = document.getElementById("dailyRecordArea"), historyEl = document.getElementById("dailyRecordHistory");
     const rec = state.records.daily[recordDayKey];
     const hasScore = rec && rec.score !== null && rec.score !== undefined && rec.score !== "";
-    const scoreVal = hasScore ? Number(rec.score) : "";
-    const sliderVal = hasScore ? Number(rec.score) : 50;
-    const noteVal = rec?.note || "";
+    const scoreVal = hasScore ? Number(rec.score) : "", sliderVal = hasScore ? Number(rec.score) : 50;
     const isToday = recordDayKey === todayKey;
-
     area.innerHTML = `
       <div class="record-card">
         <div class="period-nav">
@@ -3528,7 +1460,6 @@ html
           </div>
           <button class="mini-btn" onclick="shiftRecordDay(1)">翌日 ▶</button>
         </div>
-
         <div class="score-box">
           <div class="score-top-row">
             <label class="field-label" style="margin:0;">今日の点数（0〜100点）</label>
@@ -3539,329 +1470,118 @@ html
           </div>
           <input type="range" class="score-slider" id="dailyRecordScoreRange" min="0" max="100" value="${sliderVal}" oninput="syncDailyScoreFromRange(this.value)" />
         </div>
-
-        <div>
-          <label class="field-label">メモ・振り返り（任意）</label>
-          <textarea id="dailyRecordNote" placeholder="今日できたこと、気づき、感想などを自由に書けます">${escapeHtml(noteVal)}</textarea>
-        </div>
-
+        <div><label class="field-label">メモ・振り返り（任意）</label><textarea id="dailyRecordNote" placeholder="今日できたこと、気づき、感想などを自由に書けます">${escapeHtml(rec?.note || "")}</textarea></div>
         <div class="record-footer-row">
           <span class="record-status">${rec ? "✓ 記録済み" : "未記録"}</span>
-          <div class="mini-btns">
-            ${rec ? `<button class="mini-btn danger" onclick="deleteDailyRecord('${recordDayKey}')">削除</button>` : ""}
-            <button class="btn-small" onclick="saveDailyRecord()">保存する</button>
-          </div>
+          <div class="mini-btns">${rec ? `<button class="mini-btn danger" onclick="deleteDailyRecord('${recordDayKey}')">削除</button>` : ""}<button class="btn-small" onclick="saveDailyRecord()">保存する</button></div>
         </div>
-      </div>
-    `;
-
-    const sortedDays = Object.entries(state.records.daily || {})
-      .sort((a, b) => b[0].localeCompare(a[0]))
-      .slice(0, 7);
-
-    if (sortedDays.length === 0) {
-      historyEl.innerHTML = "";
-    } else {
-      historyEl.innerHTML = `
-        <div class="section-title" style="font-size:13px; color:var(--muted); margin-bottom:8px;">最近の日次記録（タップで開く）</div>
-        <ul class="item-list" style="margin-bottom:0;">
-          ${sortedDays.map(([dateKey, item]) => {
-            const d = parseDateKey(dateKey);
-            const w = WEEKDAYS[d.getDay()];
-            const s = (item.score !== null && item.score !== undefined && item.score !== "") ? `${item.score}点` : "点数なし";
-            return `
-              <li class="item-card record-history-item" onclick="selectRecordDay('${dateKey}')">
-                <span class="record-score-chip">${s}</span>
-                <div class="item-text">
-                  <div style="font-size:12px; font-weight:700; color:var(--muted);">${dateKey} (${w})</div>
-                  ${item.note ? `<div style="font-size:13px; margin-top:2px;">${escapeHtml(item.note)}</div>` : `<div style="font-size:12px; color:var(--muted);">メモなし</div>`}
-                </div>
-              </li>
-            `;
-          }).join("")}
-        </ul>
-      `;
-    }
+      </div>`;
+    const sortedDays = Object.entries(state.records.daily || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 7);
+    historyEl.innerHTML = sortedDays.length === 0 ? "" : `
+      <div class="section-title" style="font-size:13px; color:var(--muted); margin-bottom:8px;">最近の日次記録（タップで開く）</div>
+      <ul class="item-list" style="margin-bottom:0;">
+        ${sortedDays.map(([dateKey, item]) => {
+          const w = WEEKDAYS[parseDateKey(dateKey).getDay()];
+          const s = (item.score !== null && item.score !== undefined && item.score !== "") ? `${item.score}点` : "点数なし";
+          return `<li class="item-card record-history-item" onclick="selectRecordDay('${dateKey}')"><span class="record-score-chip">${s}</span><div class="item-text"><div style="font-size:12px; font-weight:700; color:var(--muted);">${dateKey} (${w})</div>${item.note ? `<div style="font-size:13px; margin-top:2px;">${escapeHtml(item.note)}</div>` : `<div style="font-size:12px; color:var(--muted);">メモなし</div>`}</div></li>`;
+        }).join("")}
+      </ul>`;
   }
-
-  window.syncDailyScoreFromInput = function(val) {
-    const range = document.getElementById("dailyRecordScoreRange");
-    if (!range) return;
-    if (val === "") return;
-    const num = Math.max(0, Math.min(100, Number(val)));
-    if (!Number.isNaN(num)) range.value = num;
-  };
-
-  window.syncDailyScoreFromRange = function(val) {
-    const input = document.getElementById("dailyRecordScore");
-    if (input) input.value = val;
-  };
-
-  window.selectRecordDay = function(dateKey) {
-    if (!dateKey) return;
-    recordDayKey = dateKey;
-    renderDailyRecordSection();
-  };
-
-  window.shiftRecordDay = function(delta) {
-    const d = parseDateKey(recordDayKey);
-    d.setDate(d.getDate() + delta);
-    recordDayKey = formatDateKey(d);
-    renderDailyRecordSection();
-  };
-
+  window.syncDailyScoreFromInput = function(val) { const r = document.getElementById("dailyRecordScoreRange"); if (r && val !== "") { const n = Math.max(0, Math.min(100, Number(val))); if (!Number.isNaN(n)) r.value = n; } };
+  window.syncDailyScoreFromRange = function(val) { const i = document.getElementById("dailyRecordScore"); if (i) i.value = val; };
+  window.selectRecordDay = function(dateKey) { if (!dateKey) return; recordDayKey = dateKey; renderDailyRecordSection(); };
+  window.shiftRecordDay = function(delta) { const d = parseDateKey(recordDayKey); d.setDate(d.getDate() + delta); recordDayKey = formatDateKey(d); renderDailyRecordSection(); };
   window.saveDailyRecord = function() {
     const scoreRaw = document.getElementById("dailyRecordScore").value.trim();
     const note = document.getElementById("dailyRecordNote").value.trim();
-
-    if (scoreRaw === "" && note === "") {
-      alert("点数またはメモを入力してください。");
-      return;
-    }
-
+    if (scoreRaw === "" && note === "") { alert("点数またはメモを入力してください。"); return; }
     let score = "";
     if (scoreRaw !== "") {
       const parsed = Number(scoreRaw);
-      if (Number.isNaN(parsed) || parsed < 0 || parsed > 100) {
-        alert("点数は 0〜100 の間で入力してください。");
-        return;
-      }
+      if (Number.isNaN(parsed) || parsed < 0 || parsed > 100) { alert("点数は 0〜100 の間で入力してください。"); return; }
       score = Math.round(parsed);
     }
-
-    state.records.daily[recordDayKey] = {
-      score,
-      note,
-      updatedAt: Date.now()
-    };
-    saveState();
-    renderRecords();
-    showToast(`${recordDayKey} の日次記録を保存しました ✓`);
+    state.records.daily[recordDayKey] = { score, note, updatedAt: Date.now() };
+    saveState(); renderRecords(); showToast(`${recordDayKey} の日次記録を保存しました ✓`);
   };
-
-  window.deleteDailyRecord = function(dateKey) {
-    delete state.records.daily[dateKey];
-    saveState();
-    renderRecords();
-    showToast("日次記録を削除しました");
-  };
+  window.deleteDailyRecord = function(dateKey) { delete state.records.daily[dateKey]; saveState(); renderRecords(); showToast("日次記録を削除しました"); };
 
   function getWeekRangeLabel(weekStartKey) {
     const start = parseDateKey(weekStartKey);
     const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
-    const endKey = formatDateKey(end);
-    const label = `${start.getFullYear()}/${start.getMonth() + 1}/${start.getDate()}(月) 〜 ${end.getMonth() + 1}/${end.getDate()}(日)`;
-    return { label, endKey };
+    return { label: `${start.getFullYear()}/${start.getMonth() + 1}/${start.getDate()}(月) 〜 ${end.getMonth() + 1}/${end.getDate()}(日)`, endKey: formatDateKey(end) };
   }
-
   function renderWeeklyRecordSection() {
-    const area = document.getElementById("weeklyRecordArea");
-    const rec = state.records.weekly[recordWeekKey] || {};
-    const { label, endKey } = getWeekRangeLabel(recordWeekKey);
-    const isCurrentWeek = recordWeekKey === currentWeekKey;
-    const stats = getDailyStatsInRange(recordWeekKey, endKey);
-
+    const area = document.getElementById("weeklyRecordArea"), rec = state.records.weekly[recordWeekKey] || {};
+    const { label, endKey } = getWeekRangeLabel(recordWeekKey), stats = getDailyStatsInRange(recordWeekKey, endKey);
     area.innerHTML = `
       <div class="record-card">
         <div class="period-nav">
           <button class="mini-btn" onclick="shiftRecordWeek(-1)">◀ 前週</button>
-          <div class="period-nav-center">
-            <span class="period-label">${label}</span>
-            ${isCurrentWeek ? `<span class="period-badge">今週</span>` : `<button class="mini-btn" onclick="selectRecordWeek('${currentWeekKey}')">今週へ</button>`}
-          </div>
+          <div class="period-nav-center"><span class="period-label">${label}</span>${recordWeekKey === currentWeekKey ? `<span class="period-badge">今週</span>` : `<button class="mini-btn" onclick="selectRecordWeek('${currentWeekKey}')">今週へ</button>`}</div>
           <button class="mini-btn" onclick="shiftRecordWeek(1)">翌週 ▶</button>
         </div>
-
-        ${stats.count > 0 ? `
-          <div class="record-summary-pill">
-            📊 この週の日次記録：${stats.count}日分（平均 ${stats.avg}点）
-          </div>
-        ` : ""}
-
+        ${stats.count > 0 ? `<div class="record-summary-pill">📊 この週の日次記録：${stats.count}日分（平均 ${stats.avg}点）</div>` : ""}
+        <div><label class="field-label">🎯 週の目標</label><textarea id="weeklyRecordGoal" placeholder="今週達成したい目標やテーマを入力">${escapeHtml(rec.goal || "")}</textarea></div>
         <div>
-          <label class="field-label">🎯 週の目標</label>
-          <textarea id="weeklyRecordGoal" placeholder="今週達成したい目標やテーマを入力">${escapeHtml(rec.goal || "")}</textarea>
-        </div>
-
-        <div>
-          <div class="record-field-header">
-            <label class="field-label" style="margin:0;">📝 週のまとめ（振り返り）</label>
-            <div class="mini-btns">
-              <button type="button" class="mini-btn primary" onclick="copyWeeklySummary()">📋 まとめをコピー</button>
-              <button type="button" class="mini-btn" onclick="copyWeeklyForAI()">🤖 目標も一緒にコピー</button>
-            </div>
-          </div>
+          <div class="record-field-header"><label class="field-label" style="margin:0;">📝 週のまとめ（振り返り）</label><div class="mini-btns"><button type="button" class="mini-btn primary" onclick="copyWeeklySummary()">📋 まとめをコピー</button><button type="button" class="mini-btn" onclick="copyWeeklyForAI()">🤖 目標も一緒にコピー</button></div></div>
           <textarea id="weeklyRecordSummary" style="min-height:110px;" placeholder="今週できたこと・改善したいこと・気づきなどを書いて、コピーしてAIにフィードバックをもらいましょう">${escapeHtml(rec.summary || "")}</textarea>
         </div>
-
-        <div class="record-footer-row">
-          <span class="record-status">${state.records.weekly[recordWeekKey] ? "✓ 保存済み" : "未保存"}</span>
-          <button class="btn-small" onclick="saveWeeklyRecord()">保存する</button>
-        </div>
-      </div>
-    `;
+        <div class="record-footer-row"><span class="record-status">${state.records.weekly[recordWeekKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveWeeklyRecord()">保存する</button></div>
+      </div>`;
   }
-
-  window.selectRecordWeek = function(weekKey) {
-    recordWeekKey = weekKey;
-    renderWeeklyRecordSection();
-  };
-
-  window.shiftRecordWeek = function(delta) {
-    const d = parseDateKey(recordWeekKey);
-    d.setDate(d.getDate() + delta * 7);
-    recordWeekKey = formatDateKey(d);
-    renderWeeklyRecordSection();
-  };
-
+  window.selectRecordWeek = function(weekKey) { recordWeekKey = weekKey; renderWeeklyRecordSection(); };
+  window.shiftRecordWeek = function(delta) { const d = parseDateKey(recordWeekKey); d.setDate(d.getDate() + delta * 7); recordWeekKey = formatDateKey(d); renderWeeklyRecordSection(); };
   window.saveWeeklyRecord = function() {
-    const goal = document.getElementById("weeklyRecordGoal").value.trim();
-    const summary = document.getElementById("weeklyRecordSummary").value.trim();
-    if (!goal && !summary) {
-      delete state.records.weekly[recordWeekKey];
-    } else {
-      state.records.weekly[recordWeekKey] = {
-        goal,
-        summary,
-        updatedAt: Date.now()
-      };
-    }
-    saveState();
-    renderWeeklyRecordSection();
-    showToast("週次記録を保存しました ✓");
+    const goal = document.getElementById("weeklyRecordGoal").value.trim(), summary = document.getElementById("weeklyRecordSummary").value.trim();
+    if (!goal && !summary) delete state.records.weekly[recordWeekKey];
+    else state.records.weekly[recordWeekKey] = { goal, summary, updatedAt: Date.now() };
+    saveState(); renderWeeklyRecordSection(); showToast("週次記録を保存しました ✓");
   };
-
-  window.copyWeeklySummary = function() {
-    const summary = document.getElementById("weeklyRecordSummary").value.trim();
-    copyToClipboard(summary, "週のまとめをコピーしました 📋");
-  };
-
+  window.copyWeeklySummary = function() { copyToClipboard(document.getElementById("weeklyRecordSummary").value.trim(), "週のまとめをコピーしました 📋"); };
   window.copyWeeklyForAI = function() {
-    const { label } = getWeekRangeLabel(recordWeekKey);
-    const goal = document.getElementById("weeklyRecordGoal").value.trim();
-    const summary = document.getElementById("weeklyRecordSummary").value.trim();
-    if (!goal && !summary) {
-      showToast("コピーする内容が入力されていません");
-      return;
-    }
-    const formatted = [
-      `【週次振り返り：${label}】`,
-      `■ 週の目標\n${goal || "（未入力）"}`,
-      `■ 週のまとめ\n${summary || "（未入力）"}`
-    ].join("\n\n");
-    copyToClipboard(formatted, "目標と週のまとめをコピーしました 🤖");
+    const { label } = getWeekRangeLabel(recordWeekKey), goal = document.getElementById("weeklyRecordGoal").value.trim(), summary = document.getElementById("weeklyRecordSummary").value.trim();
+    if (!goal && !summary) { showToast("コピーする内容が入力されていません"); return; }
+    copyToClipboard(`【週次振り返り：${label}】\n\n■ 週の目標\n${goal || "（未入力）"}\n\n■ 週のまとめ\n${summary || "（未入力）"}`, "目標と週のまとめをコピーしました 🤖");
   };
 
   function renderMonthlyRecordSection() {
-    const area = document.getElementById("monthlyRecordArea");
-    const rec = state.records.monthly[recordMonthKey] || {};
-    const [y, m] = recordMonthKey.split("-").map(Number);
-    const lastDay = new Date(y, m, 0).getDate();
-    const startKey = `${recordMonthKey}-01`;
-    const endKey = `${recordMonthKey}-${String(lastDay).padStart(2, "0")}`;
-    const stats = getDailyStatsInRange(startKey, endKey);
-    const isCurrentMonth = recordMonthKey === currentMonthKey;
-
+    const area = document.getElementById("monthlyRecordArea"), rec = state.records.monthly[recordMonthKey] || {};
+    const [y, m] = recordMonthKey.split("-").map(Number), lastDay = new Date(y, m, 0).getDate();
+    const stats = getDailyStatsInRange(`${recordMonthKey}-01`, `${recordMonthKey}-${String(lastDay).padStart(2, "0")}`);
     area.innerHTML = `
       <div class="record-card">
         <div class="period-nav">
           <button class="mini-btn" onclick="shiftRecordMonth(-1)">◀ 前月</button>
-          <div class="period-nav-center">
-            <span class="period-label">${y}年 ${m}月</span>
-            ${isCurrentMonth ? `<span class="period-badge">今月</span>` : `<button class="mini-btn" onclick="selectRecordMonth('${currentMonthKey}')">今月へ</button>`}
-          </div>
+          <div class="period-nav-center"><span class="period-label">${y}年 ${m}月</span>${recordMonthKey === currentMonthKey ? `<span class="period-badge">今月</span>` : `<button class="mini-btn" onclick="selectRecordMonth('${currentMonthKey}')">今月へ</button>`}</div>
           <button class="mini-btn" onclick="shiftRecordMonth(1)">翌月 ▶</button>
         </div>
-
-        ${stats.count > 0 ? `
-          <div class="record-summary-pill">
-            📊 この月の日次記録：${stats.count}日分（平均 ${stats.avg}点）
-          </div>
-        ` : ""}
-
+        ${stats.count > 0 ? `<div class="record-summary-pill">📊 この月の日次記録：${stats.count}日分（平均 ${stats.avg}点）</div>` : ""}
+        <div><label class="field-label">🎯 月の目標</label><textarea id="monthlyRecordGoal" placeholder="今月達成したい目標やマイルストーンとの連動を入力">${escapeHtml(rec.goal || "")}</textarea></div>
         <div>
-          <label class="field-label">🎯 月の目標</label>
-          <textarea id="monthlyRecordGoal" placeholder="今月達成したい目標やマイルストーンとの連動を入力">${escapeHtml(rec.goal || "")}</textarea>
+          <div class="record-field-header"><label class="field-label" style="margin:0;">📝 月のまとめ（振り返り）</label><div class="mini-btns"><button type="button" class="mini-btn primary" onclick="copyMonthlySummary()">📋 まとめをコピー</button><button type="button" class="mini-btn" onclick="copyMonthlyForAI()">🤖 目標も一緒にコピー</button></div></div>
+          <textarea id="monthlyRecordSummary" style="min-height:110px;" placeholder="今月の成果・反省・来月へ活かしたいことを書いて、コピーしてAIにフィードバックをもらえます">${escapeHtml(rec.summary || "")}</textarea>
         </div>
-
-        <div>
-          <div class="record-field-header">
-            <label class="field-label" style="margin:0;">📝 月のまとめ（振り返り）</label>
-            <div class="mini-btns">
-              <button type="button" class="mini-btn primary" onclick="copyMonthlySummary()">📋 まとめをコピー</button>
-              <button type="button" class="mini-btn" onclick="copyMonthlyForAI()">🤖 目標も一緒にコピー</button>
-            </div>
-          </div>
-          <textarea id="monthlyRecordSummary" style="min-height:110px;" placeholder="今月の成果・反省・来月へ活かしたいことを書いて、コピーしてAIにフィードバックをもらいましょう">${escapeHtml(rec.summary || "")}</textarea>
-        </div>
-
-        <div class="record-footer-row">
-          <span class="record-status">${state.records.monthly[recordMonthKey] ? "✓ 保存済み" : "未保存"}</span>
-          <button class="btn-small" onclick="saveMonthlyRecord()">保存する</button>
-        </div>
-      </div>
-    `;
+        <div class="record-footer-row"><span class="record-status">${state.records.monthly[recordMonthKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveMonthlyRecord()">保存する</button></div>
+      </div>`;
   }
-
-  window.selectRecordMonth = function(monthKey) {
-    recordMonthKey = monthKey;
-    renderMonthlyRecordSection();
-  };
-
-  window.shiftRecordMonth = function(delta) {
-    const [y, m] = recordMonthKey.split("-").map(Number);
-    const d = new Date(y, m - 1 + delta, 1);
-    recordMonthKey = formatMonthKey(d);
-    renderMonthlyRecordSection();
-  };
-
+  window.selectRecordMonth = function(monthKey) { recordMonthKey = monthKey; renderMonthlyRecordSection(); };
+  window.shiftRecordMonth = function(delta) { const [y, m] = recordMonthKey.split("-").map(Number); recordMonthKey = formatMonthKey(new Date(y, m - 1 + delta, 1)); renderMonthlyRecordSection(); };
   window.saveMonthlyRecord = function() {
-    const goal = document.getElementById("monthlyRecordGoal").value.trim();
-    const summary = document.getElementById("monthlyRecordSummary").value.trim();
-    if (!goal && !summary) {
-      delete state.records.monthly[recordMonthKey];
-    } else {
-      state.records.monthly[recordMonthKey] = {
-        goal,
-        summary,
-        updatedAt: Date.now()
-      };
-    }
-    saveState();
-    renderMonthlyRecordSection();
-    showToast("月次記録を保存しました ✓");
+    const goal = document.getElementById("monthlyRecordGoal").value.trim(), summary = document.getElementById("monthlyRecordSummary").value.trim();
+    if (!goal && !summary) delete state.records.monthly[recordMonthKey];
+    else state.records.monthly[recordMonthKey] = { goal, summary, updatedAt: Date.now() };
+    saveState(); renderMonthlyRecordSection(); showToast("月次記録を保存しました ✓");
   };
-
-  window.copyMonthlySummary = function() {
-    const summary = document.getElementById("monthlyRecordSummary").value.trim();
-    copyToClipboard(summary, "月のまとめをコピーしました 📋");
-  };
-
+  window.copyMonthlySummary = function() { copyToClipboard(document.getElementById("monthlyRecordSummary").value.trim(), "月のまとめをコピーしました 📋"); };
   window.copyMonthlyForAI = function() {
-    const [y, m] = recordMonthKey.split("-").map(Number);
-    const goal = document.getElementById("monthlyRecordGoal").value.trim();
-    const summary = document.getElementById("monthlyRecordSummary").value.trim();
-    if (!goal && !summary) {
-      showToast("コピーする内容が入力されていません");
-      return;
-    }
-    const formatted = [
-      `【月次振り返り：${y}年${m}月】`,
-      `■ 月の目標\n${goal || "（未入力）"}`,
-      `■ 月のまとめ\n${summary || "（未入力）"}`
-    ].join("\n\n");
-    copyToClipboard(formatted, "目標と月のまとめをコピーしました 🤖");
+    const [y, m] = recordMonthKey.split("-").map(Number), goal = document.getElementById("monthlyRecordGoal").value.trim(), summary = document.getElementById("monthlyRecordSummary").value.trim();
+    if (!goal && !summary) { showToast("コピーする内容が入力されていません"); return; }
+    copyToClipboard(`【月次振り返り：${y}年${m}月】\n\n■ 月の目標\n${goal || "（未入力）"}\n\n■ 月のまとめ\n${summary || "（未入力）"}`, "目標と月のまとめをコピーしました 🤖");
   };
+  function renderRecords() { renderDailyRecordSection(); renderWeeklyRecordSection(); renderMonthlyRecordSection(); }
 
-  function renderRecords() {
-    renderDailyRecordSection();
-    renderWeeklyRecordSection();
-    renderMonthlyRecordSection();
-  }
-
-  // ==========================
-  // タブ切り替え
-  // ==========================
+  // メインタブ切り替え
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -3876,57 +1596,62 @@ html
     });
   });
 
-  // ==========================
   // クラウド同期（Firebase Firestore）
-  // ==========================
   const FIREBASE_SDK_VER = "13.5.1";
   let fb = { ready: false, auth: null, db: null, fsMod: null, authMod: null, user: null, unsub: null };
-  let lastAutoPullCheck = 0;
-
   function updateSyncPill(status, label) {
     const pill = document.getElementById("openSyncBtn");
-    const lbl = document.getElementById("syncLabel");
     pill.classList.remove("connected", "error");
     if (status === "connected") pill.classList.add("connected");
     if (status === "error") pill.classList.add("error");
-    lbl.textContent = label;
+    document.getElementById("syncLabel").textContent = label;
   }
-
   function parseFirebaseConfig(raw) {
     if (!raw) return null;
     if (typeof raw === "object") return raw;
-    try {
-      const obj = JSON.parse(raw);
-      if (obj.apiKey && obj.projectId) return obj;
-    } catch (e) {}
+    try { const obj = JSON.parse(raw); if (obj.apiKey && obj.projectId) return obj; } catch (e) {}
     const extracted = {};
-    const keys = ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId"];
-    for (const k of keys) {
+    for (const k of ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId"]) {
       const m = raw.match(new RegExp(`["']?${k}["']?\\s*[:=]\\s*["']([^"']+)["']`));
       if (m) extracted[k] = m[1];
     }
     return extracted.apiKey && extracted.projectId ? extracted : null;
   }
-
   function getSavedFbConfig() {
     if (DEFAULT_FIREBASE_CONFIG) return DEFAULT_FIREBASE_CONFIG;
-    try {
-      const saved = localStorage.getItem(FB_CONFIG_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch (e) {
-      return null;
+    try { const saved = localStorage.getItem(FB_CONFIG_KEY); return saved ? JSON.parse(saved) : null; } catch (e) { return null; }
+  }
+  function applyRemoteStateIfNewer(data, showFeedback = false) {
+    if (!data || !data.stateJson) return false;
+    const remoteUpdated = data.updatedAt || 0;
+    const localUpdated = state.updatedAt || 0;
+    if (remoteUpdated > localUpdated) {
+      try {
+        state = migrateState(JSON.parse(data.stateJson));
+        saveState(true);
+        renderCurrentTab();
+        if (document.getElementById("cleaningEditModal").classList.contains("open")) renderCleaningModalList();
+        if (document.getElementById("quotesEditModal").classList.contains("open")) renderQuotesModalList();
+        if (showFeedback) showToast("他端末の最新データを反映しました ☁️");
+        return true;
+      } catch (e) {}
     }
+    return false;
   }
-
-  function applyRemoteState(stateJsonStr, notifyMsg) {
-    state = migrateState(JSON.parse(stateJsonStr));
-    saveState(true);
-    renderCurrentTab();
-    if (document.getElementById("cleaningEditModal").classList.contains("open")) renderCleaningModalList();
-    if (document.getElementById("quotesEditModal").classList.contains("open")) renderQuotesModalList();
-    if (notifyMsg) showToast(notifyMsg);
+  async function pullFromCloudIfNewer(showFeedback = false) {
+    if (!fb.ready || !fb.user) return;
+    try {
+      const snap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main"));
+      if (snap.exists()) {
+        const updated = applyRemoteStateIfNewer(snap.data(), showFeedback);
+        updateSyncPill("connected", "同期済み");
+        return updated;
+      }
+    } catch (err) {
+      console.error(err);
+    }
+    return false;
   }
-
   async function initFirebase(config) {
     if (!config) return;
     try {
@@ -3936,23 +1661,12 @@ html
         import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VER}/firebase-auth.js`),
         import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VER}/firebase-firestore.js`)
       ]);
-
       const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(config);
-      fb.auth = authMod.getAuth(app);
-      fb.db = fsMod.getFirestore(app);
-      fb.authMod = authMod;
-      fb.fsMod = fsMod;
-      fb.ready = true;
-
+      fb.auth = authMod.getAuth(app); fb.db = fsMod.getFirestore(app); fb.authMod = authMod; fb.fsMod = fsMod; fb.ready = true;
       document.getElementById("fbAuthBox").style.display = "flex";
-
       authMod.onAuthStateChanged(fb.auth, user => {
         fb.user = user;
-        if (fb.unsub) {
-          fb.unsub();
-          fb.unsub = null;
-        }
-
+        if (fb.unsub) { fb.unsub(); fb.unsub = null; }
         if (user) {
           document.getElementById("fbAuthLoggedOut").style.display = "none";
           document.getElementById("fbAuthLoggedIn").style.display = "block";
@@ -3967,220 +1681,114 @@ html
         }
       });
     } catch (err) {
-      console.error(err);
       updateSyncPill("error", "接続エラー");
       document.getElementById("fbErrorMsg").textContent = "Firebaseの初期化に失敗しました: " + err.message;
     }
   }
-
   function startRealtimeListener(uidStr) {
     const docRef = fb.fsMod.doc(fb.db, "users", uidStr, "appData", "main");
     let initialDone = false;
-
     fb.unsub = fb.fsMod.onSnapshot(docRef, async snap => {
       if (snap.metadata.hasPendingWrites) return;
-
-      if (!snap.exists()) {
-        if (!initialDone) {
-          initialDone = true;
-          await pushToCloud();
-        }
-        return;
-      }
-
-      const data = snap.data();
-      const remoteUpdated = data.updatedAt || 0;
-      const localUpdated = state.updatedAt || 0;
-
+      if (!snap.exists()) { if (!initialDone) { initialDone = true; await pushToCloud(); } return; }
+      const data = snap.data(), remoteUpdated = data.updatedAt || 0, localUpdated = state.updatedAt || 0;
       if (remoteUpdated > localUpdated && data.stateJson) {
-        try {
-          applyRemoteState(
-            data.stateJson,
-            initialDone ? "他端末の変更を反映しました ☁️" : "最新のクラウドデータを読み込みました ☁️"
-          );
-        } catch (e) {
-          console.error(e);
-        }
+        applyRemoteStateIfNewer(data, initialDone);
       } else if (!initialDone && localUpdated > remoteUpdated) {
         await pushToCloud();
       }
       initialDone = true;
     }, err => {
-      console.error(err);
       updateSyncPill("error", "同期エラー");
       document.getElementById("fbErrorMsg").textContent = "同期エラー: " + err.message;
     });
   }
-
-  async function pullLatestIfNewer() {
-    if (!fb.ready || !fb.user) return;
-    const now = Date.now();
-    if (now - lastAutoPullCheck < 3000) return;
-    lastAutoPullCheck = now;
-    try {
-      const docRef = fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main");
-      const snap = await fb.fsMod.getDoc(docRef);
-      if (snap.exists()) {
-        const data = snap.data();
-        const remoteUpdated = data.updatedAt || 0;
-        const localUpdated = state.updatedAt || 0;
-        if (remoteUpdated > localUpdated && data.stateJson) {
-          applyRemoteState(data.stateJson, "最新データを反映しました ☁️");
-        }
-      }
-      updateSyncPill("connected", "同期済み");
-    } catch (err) {
-      console.error(err);
-    }
-  }
-
   async function pushToCloud() {
     if (!fb.ready || !fb.user) return;
     try {
-      updateSyncPill("", "送信中...");
-      const docRef = fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main");
-      await fb.fsMod.setDoc(docRef, {
-        stateJson: JSON.stringify(state),
-        updatedAt: state.updatedAt || Date.now()
-      });
+      updateSyncPill("connected", "送信中...");
+      await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main"), { stateJson: JSON.stringify(state), updatedAt: state.updatedAt || Date.now() });
       updateSyncPill("connected", "同期済み");
-    } catch (err) {
-      console.error(err);
-      updateSyncPill("error", "送信エラー");
-      const errEl = document.getElementById("fbErrorMsg");
-      if (errEl) errEl.textContent = "送信エラー: " + err.message;
-    }
+    } catch (err) { updateSyncPill("error", "送信エラー"); }
   }
 
-  // バックグラウンドから戻った際に日付更新＆自動取得
+  function updateHeaderDates() {
+    document.getElementById("headerDate").textContent = `${today.getMonth() + 1}/${today.getDate()} (${WEEKDAYS[today.getDay()]})`;
+    document.getElementById("heroDateText").textContent = `${today.getMonth() + 1}月${today.getDate()}日${WEEKDAYS[today.getDay()]}曜日`;
+  }
+  function refreshDateIfChanged() {
+    const now = new Date();
+    const nowKey = formatDateKey(now);
+    if (nowKey !== todayKey) {
+      today = now;
+      todayKey = nowKey;
+      currentWeekKey = getWeekStartKey(now);
+      currentMonthKey = formatMonthKey(now);
+      updateHeaderDates();
+      renderCurrentTab();
+    }
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
-      refreshTodayDates();
-      pullLatestIfNewer();
+      refreshDateIfChanged();
+      pullFromCloudIfNewer(true);
     }
   });
-
-  window.addEventListener("focus", () => {
-    refreshTodayDates();
-    pullLatestIfNewer();
+  window.addEventListener("online", () => {
+    pullFromCloudIfNewer(true);
   });
 
-  // 同期モーダル操作
   document.getElementById("openSyncBtn").addEventListener("click", () => {
     const cfg = getSavedFbConfig();
-    if (cfg) {
-      document.getElementById("fbConfigInput").value = JSON.stringify(cfg, null, 2);
-    }
+    if (cfg) document.getElementById("fbConfigInput").value = JSON.stringify(cfg, null, 2);
     document.getElementById("syncModal").classList.add("open");
   });
-
-  window.closeSyncModal = function() {
-    document.getElementById("syncModal").classList.remove("open");
-  };
-
-  document.getElementById("syncModal").addEventListener("click", e => {
-    if (e.target.id === "syncModal") closeSyncModal();
-  });
-
+  window.closeSyncModal = function() { document.getElementById("syncModal").classList.remove("open"); };
+  document.getElementById("syncModal").addEventListener("click", e => { if (e.target.id === "syncModal") closeSyncModal(); });
   document.getElementById("saveFbConfigBtn").addEventListener("click", () => {
     const parsed = parseFirebaseConfig(document.getElementById("fbConfigInput").value);
-    if (!parsed) {
-      alert("Firebase設定が正しく読み取れませんでした。apiKey や projectId を含む設定を貼り付けてください。");
-      return;
-    }
+    if (!parsed) { alert("Firebase設定が正しく読み取れませんでした。apiKey や projectId を含む設定を貼り付けてください。"); return; }
     localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
-    initFirebase(parsed);
-    showToast("Firebase設定を保存しました");
+    initFirebase(parsed); showToast("Firebase設定を保存しました");
   });
-
   document.getElementById("fbLoginBtn").addEventListener("click", async () => {
-    const email = document.getElementById("fbEmail").value.trim();
-    const pass = document.getElementById("fbPassword").value;
     document.getElementById("fbErrorMsg").textContent = "";
-    try {
-      await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
-      showToast("ログインしました ✓");
-    } catch (e) {
-      document.getElementById("fbErrorMsg").textContent = "ログイン失敗: " + e.message;
-    }
+    try { await fb.authMod.signInWithEmailAndPassword(fb.auth, document.getElementById("fbEmail").value.trim(), document.getElementById("fbPassword").value); showToast("ログインしました ✓"); }
+    catch (e) { document.getElementById("fbErrorMsg").textContent = "ログイン失敗: " + e.message; }
   });
-
   document.getElementById("fbSignupBtn").addEventListener("click", async () => {
-    const email = document.getElementById("fbEmail").value.trim();
-    const pass = document.getElementById("fbPassword").value;
     document.getElementById("fbErrorMsg").textContent = "";
-    try {
-      await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass);
-      showToast("アカウントを作成しました ✓");
-    } catch (e) {
-      document.getElementById("fbErrorMsg").textContent = "登録失敗: " + e.message;
-    }
+    try { await fb.authMod.createUserWithEmailAndPassword(fb.auth, document.getElementById("fbEmail").value.trim(), document.getElementById("fbPassword").value); showToast("アカウントを作成しました ✓"); }
+    catch (e) { document.getElementById("fbErrorMsg").textContent = "登録失敗: " + e.message; }
   });
-
-  document.getElementById("fbLogoutBtn").addEventListener("click", async () => {
-    await fb.authMod.signOut(fb.auth);
-    showToast("ログアウトしました");
-  });
-
-  document.getElementById("fbForcePushBtn").addEventListener("click", async () => {
-    state.updatedAt = Date.now();
-    saveState(true);
-    await pushToCloud();
-    showToast("この端末のデータをクラウドへ送信しました ✓");
-  });
-
+  document.getElementById("fbLogoutBtn").addEventListener("click", async () => { await fb.authMod.signOut(fb.auth); showToast("ログアウトしました"); });
+  document.getElementById("fbForcePushBtn").addEventListener("click", async () => { state.updatedAt = Date.now(); saveState(true); await pushToCloud(); showToast("この端末のデータをクラウドへ送信しました ✓"); });
   document.getElementById("fbForcePullBtn").addEventListener("click", async () => {
     if (!fb.user) return;
-    const docRef = fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main");
-    const snap = await fb.fsMod.getDoc(docRef);
-    if (snap.exists() && snap.data().stateJson) {
-      applyRemoteState(snap.data().stateJson, "クラウドから最新データを読み込みました ✓");
-    } else {
-      alert("クラウドにまだデータがありません。");
-    }
+    const snap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "users", fb.user.uid, "appData", "main"));
+    if (snap.exists() && snap.data().stateJson) { state = migrateState(JSON.parse(snap.data().stateJson)); saveState(true); renderCurrentTab(); showToast("クラウドから最新データを読み込みました ✓"); }
+    else { alert("クラウドにまだデータがありません。"); }
   });
-
-  // 手動JSONバックアップ
   document.getElementById("exportJsonBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `nextone_backup_${todayKey}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const a = document.createElement("a"); a.href = url; a.download = `azuma_kanata_backup_${todayKey}.json`; a.click(); URL.revokeObjectURL(url);
   });
-
   document.getElementById("importJsonInput").addEventListener("change", e => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
-      try {
-        state = migrateState(JSON.parse(ev.target.result));
-        saveState();
-        renderCurrentTab();
-        closeSyncModal();
-        showToast("バックアップを読み込みました ✓");
-      } catch (err) {
-        alert("ファイルの読み込みに失敗しました。");
-      }
+      try { state = migrateState(JSON.parse(ev.target.result)); saveState(); renderCurrentTab(); closeSyncModal(); showToast("バックアップを読み込みました ✓"); }
+      catch (err) { alert("ファイルの読み込みに失敗しました。"); }
     };
     reader.readAsText(file);
   });
 
-  // ==========================
   // 初期起動
-  // ==========================
   updateHeaderDates();
   renderHome();
-
   const initialFbConfig = getSavedFbConfig();
-  if (initialFbConfig) {
-    initFirebase(initialFbConfig);
-  }
+  if (initialFbConfig) initFirebase(initialFbConfig);
 </script>
-
 </body>
 </html>
-
