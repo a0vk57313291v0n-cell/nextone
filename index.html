@@ -174,16 +174,20 @@ html
     .week-day-w { font-size: 10px; font-weight: 700; color: var(--muted); }
     .week-day-cell.is-today .week-day-w { color: var(--primary); }
     .week-day-num { font-size: 13px; font-weight: 800; color: var(--text); position: relative; padding: 0 3px; display: inline-block; }
-    .week-day-cell.is-past .week-day-num::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; background: #374151; transform: translateY(-50%); border-radius: 2px; }
+    .week-day-cell.is-past .week-day-num::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 2px; background: #374151; transform: translate(-50%, -50%) rotate(-35deg); border-radius: 2px; }
 
-    /* MILESTONE & 最終目標 */
+    /* MILESTONE & 最終目標（段階式） */
     .milestone-section { display: flex; flex-direction: column; }
     .milestone-focus-card { width: 100%; border-radius: 14px; padding: 16px 18px; border: 1.5px solid var(--sage); background: var(--surface-subtle); cursor: pointer; margin-bottom: 12px; text-align: left; }
     .milestone-focus-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
     .focus-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
     .milestone-div-name { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .milestone-step-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eef4eb; color: #3f5c2d; }
     .milestone-focus-text { font-size: clamp(16px, 2vw, 19px); font-weight: 800; line-height: 1.45; color: var(--text); word-break: break-word; }
-    .milestone-final-line { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; font-weight: 700; color: #4b5563; line-height: 1.4; }
+    .milestone-focus-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-milestone-achieve { padding: 7px 14px; border: none; border-radius: 10px; color: #fff; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-milestone-achieve:hover { filter: brightness(0.92); }
+    .milestone-final-line { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; font-weight: 700; color: #4b5563; line-height: 1.4; }
     .milestone-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 500px) { .milestone-sub-grid { grid-template-columns: 1fr; } }
     .milestone-sub-card { border-radius: 12px; padding: 12px 13px; border: 1px solid var(--border); background: var(--surface-subtle); cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
@@ -196,21 +200,30 @@ html
 
     /* パネル・事業部・フォーム共通 */
     .content-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); }
+    .content-panel.is-todo-back { border-top: 3.5px solid var(--teal); }
+    .content-panel.flipping { animation: cardFlipIn 0.28s ease; }
+    @keyframes cardFlipIn {
+      0% { opacity: 0.45; transform: perspective(900px) rotateY(14deg) scale(0.985); }
+      100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+    }
     .division-view-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; background: var(--surface); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
     .division-view-card.is-focus { background: #fafcf9; }
     .division-view-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .division-view-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
     .division-goal-block { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; }
-    .division-goal-label { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.04em; }
+    .division-goal-label { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .division-view-final { font-size: 15px; font-weight: 800; line-height: 1.45; color: var(--text); word-break: break-word; }
-    .division-view-milestone { font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--text); word-break: break-word; }
+    .milestone-stage-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .milestone-stage-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; }
+    .milestone-stage-row.is-current { border-width: 1.5px; background: #fafcf9; font-weight: 700; }
+    .milestone-stage-row.is-done { opacity: 0.65; background: #f1ede3; }
     .btn-edit-open { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; white-space: nowrap; }
     .btn-edit-open:hover { background: var(--surface-subtle); }
     .color-dots { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .color-dot-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .color-dot-btn.selected { border-color: #1f242b; transform: scale(1.15); }
     .field-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
-    .section-header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .section-header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
     .section-heading { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--text); }
     .section-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.55; }
     .section-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
@@ -246,7 +259,13 @@ html
     .situation-add-row { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
     .situation-add-row input { min-width: 0; flex: 1; padding: 8px 10px; font-size: 13px; }
 
-    /* 買い物リスト */
+    /* 買い物リスト & 裏面やることリスト */
+    .btn-flip-side { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #82d7b6; background: #e9f8f1; font-size: 12.5px; font-weight: 700; font-family: inherit; color: #165941; cursor: pointer; transition: background 0.16s, border-color 0.16s; white-space: nowrap; }
+    .btn-flip-side:hover { background: #d4f3e5; }
+    .btn-flip-side.is-back { background: #fff0f3; border-color: #fecdd3; color: #be123c; }
+    .btn-flip-side.is-back:hover { background: #ffe4e9; }
+    .side-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
+    .side-pill.back { background: #e6f7f0; color: #1f6f54; }
     .shopping-group { margin-bottom: 16px; }
     .shopping-group:last-child { margin-bottom: 0; }
     .shopping-group-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -260,7 +279,23 @@ html
     .shopping-checkbox { width: 19px; height: 19px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
     .shopping-empty { padding: 12px 14px; border: 1px dashed var(--border); border-radius: 12px; font-size: 13px; color: var(--muted); text-align: center; background: var(--surface-subtle); }
 
-    /* 記録タブ */
+    /* 試着室 */
+    .vibe-table-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; }
+    .vibe-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    @media (max-width: 720px) { .vibe-week-grid { grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); } }
+    .vibe-day-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .vibe-day-cell.is-today { border-color: var(--primary); background: #fff5f7; }
+    .vibe-day-label { font-size: 11px; font-weight: 800; color: var(--muted); text-align: center; }
+    .vibe-day-cell.is-today .vibe-day-label { color: var(--primary); }
+    .vibe-day-input { width: 100%; padding: 5px 6px !important; font-size: 11.5px !important; border-radius: 7px !important; text-align: center; }
+    .clothes-group { margin-bottom: 16px; }
+    .clothes-group:last-child { margin-bottom: 0; }
+    .clothes-group-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px dashed var(--border); }
+    .clothes-group-title { font-size: 13.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .clothes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .clothes-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
+
+    /* 記録タブ & チェックボックス目標 */
     .record-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px; }
     .period-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .period-nav-center { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -279,6 +314,11 @@ html
     .record-history-item { cursor: pointer; background: var(--surface); }
     .record-history-item:hover { background: var(--surface-subtle); }
     .record-score-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; background: #fff0f3; color: #c8143e; flex-shrink: 0; }
+    .goal-check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+    .goal-check-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--surface-subtle); border: 1px solid var(--border); font-size: 13.5px; }
+    .goal-check-item.is-done .goal-check-text { text-decoration: line-through; color: var(--muted); }
+    .goal-check-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
+    .goal-checkbox { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
     /* カレンダー＆🌟シール */
     .cal-wrapper { max-width: 620px; margin: 0 auto; }
@@ -301,7 +341,7 @@ html
     /* モーダル・トースト */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.45); backdrop-filter: blur(2px); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 520px; max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 14px; }
+    .modal-card { width: 100%; max-width: 540px; max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 14px; }
     .modal-title { font-size: 17px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
     .sync-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1f242b; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 200; white-space: nowrap; }
@@ -340,7 +380,7 @@ html
       </button>
       <button class="nav-btn" data-tab="company">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg></span>
-        <span class="nav-text-group"><span class="nav-title">会社管理</span><span class="nav-sub">お掃除・買い物・名言</span></span>
+        <span class="nav-text-group"><span class="nav-title">会社管理</span><span class="nav-sub">お掃除・買い物・試着室・名言</span></span>
         <span class="nav-active-dot"></span>
       </button>
       <button class="nav-btn" data-tab="records">
@@ -423,7 +463,7 @@ html
           <div>
             <div class="hero-eyebrow">DIVISIONS &amp; MILESTONES</div>
             <h2 class="hero-title" style="font-size:26px;">3つの事業部<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">「✎ 編集」をタップすると、事業部名・最終目標・中間目標・カラー・重点設定を編集できます。</p>
+            <p class="hero-subtitle">「✎ 編集」をタップすると、事業部名・最終目標・段階的な中間目標・カラー・重点設定を編集できます。</p>
           </div>
         </div>
         <div id="divisionsViewList"></div>
@@ -497,14 +537,16 @@ html
           <div>
             <div class="hero-eyebrow">LIFE &amp; COMPANY MANAGEMENT</div>
             <h2 class="hero-title" style="font-size:26px;">会社管理<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">ループ式お掃除マップ、買い物リスト、モチベ名言集をまとめて管理します。</p>
+            <p class="hero-subtitle">ループ式お掃除マップ、買い物/やることリスト、試着室、モチベ名言集をまとめて管理します。</p>
           </div>
         </div>
         <div class="subtab-bar">
           <button type="button" class="subtab-btn active" data-subtab="company-cleaning">お掃除マップ</button>
           <button type="button" class="subtab-btn" data-subtab="company-shopping">買い物リスト</button>
+          <button type="button" class="subtab-btn" data-subtab="company-fitting">試着室</button>
           <button type="button" class="subtab-btn" data-subtab="company-quotes">名言集</button>
         </div>
+
         <div id="subtab-company-cleaning" class="subtab-panel active">
           <div class="content-panel">
             <div class="section-header-row">
@@ -517,21 +559,84 @@ html
             <ul class="item-list" id="cleaningReadOnlyList" style="margin-bottom:0;"></ul>
           </div>
         </div>
+
         <div id="subtab-company-shopping" class="subtab-panel">
-          <div class="content-panel">
-            <div class="section-header-row"><div class="section-heading">🛒 買い物リスト</div></div>
-            <p class="section-sub">チェックするとリストから消去されます。「日常」と「いつか」のセクションに分けて管理できます。</p>
-            <div class="input-row">
-              <select id="newShoppingCategory" style="width:auto; flex-shrink:0;">
-                <option value="daily">日常</option>
-                <option value="someday">いつか</option>
-              </select>
-              <input type="text" id="newShoppingText" placeholder="買うものを入力（例：トイレットペーパー）" />
-              <button class="btn-small" id="addShoppingBtn">追加</button>
+          <div class="content-panel" id="shoppingFlipPanel">
+            <!-- 表面：買い物リスト -->
+            <div id="shoppingFrontView">
+              <div class="section-header-row">
+                <div class="section-heading">🛒 買い物リスト <span class="side-pill">表面</span></div>
+                <button type="button" class="btn-flip-side" onclick="flipShoppingSide()">↻ 裏面：やることリストへ</button>
+              </div>
+              <p class="section-sub">チェックするとリストから消去されます。「日常」と「いつか」のセクションに分けて管理できます。</p>
+              <div class="input-row">
+                <select id="newShoppingCategory" style="width:auto; flex-shrink:0;">
+                  <option value="daily">日常</option>
+                  <option value="someday">いつか</option>
+                </select>
+                <input type="text" id="newShoppingText" placeholder="買うものを入力（例：トイレットペーパー）" />
+                <button class="btn-small" id="addShoppingBtn">追加</button>
+              </div>
+              <div id="shoppingListArea"></div>
             </div>
-            <div id="shoppingListArea"></div>
+
+            <!-- 裏面：やることリスト -->
+            <div id="todoBackView" style="display:none;">
+              <div class="section-header-row">
+                <div class="section-heading">✅ やることリスト <span class="side-pill back">裏面</span></div>
+                <button type="button" class="btn-flip-side is-back" onclick="flipShoppingSide()">↻ 表面：買い物リストへ</button>
+              </div>
+              <p class="section-sub">チェックするとリストから消去されます。「今」と「いつか」のセクションに分けて管理できます。</p>
+              <div class="input-row">
+                <select id="newTodoCategory" style="width:auto; flex-shrink:0;">
+                  <option value="now">今</option>
+                  <option value="someday">いつか</option>
+                </select>
+                <input type="text" id="newTodoText" placeholder="やることを入力（例：領収書を整理する）" />
+                <button class="btn-small" id="addTodoBtn" style="background:var(--teal);">追加</button>
+              </div>
+              <div id="todoListArea"></div>
+            </div>
           </div>
         </div>
+
+        <div id="subtab-company-fitting" class="subtab-panel">
+          <div class="content-panel">
+            <div class="section-header-row">
+              <div class="section-heading">👗 試着室</div>
+            </div>
+            <p class="section-sub">曜日ごとの服の雰囲気と、手持ちの服を種類別に一覧管理できます。</p>
+
+            <!-- 小さめ表示：曜日ごとの服の雰囲気表 -->
+            <div class="vibe-table-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:12.5px; font-weight:800; color:var(--text);">📅 曜日ごとの服の雰囲気</span>
+                <span style="font-size:11px; color:var(--muted);">入力すると自動保存されます</span>
+              </div>
+              <div class="vibe-week-grid" id="fittingVibeGrid"></div>
+            </div>
+
+            <!-- 種類管理・絞り込み＆服追加 -->
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <span style="font-size:14px; font-weight:800;">👚 手持ちの服リスト</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input type="text" id="newClothesCategoryName" placeholder="新しい種類名" style="width:140px; padding:6px 10px; font-size:12px;" />
+                <button type="button" class="mini-btn" id="addClothesCategoryBtn">＋ 種類を追加</button>
+              </div>
+            </div>
+
+            <div class="template-pills" id="clothesCategoryPills" style="margin-bottom:12px;"></div>
+
+            <div class="input-row">
+              <select id="newClothesCategorySelect" style="width:auto; min-width:130px; flex-shrink:0;"></select>
+              <input type="text" id="newClothesName" placeholder="手持ちの服を入力（例：白のリブニット）" />
+              <button class="btn-small" id="addClothesBtn">追加</button>
+            </div>
+
+            <div id="clothesListArea"></div>
+          </div>
+        </div>
+
         <div id="subtab-company-quotes" class="subtab-panel">
           <div class="content-panel">
             <div class="section-header-row">
@@ -566,12 +671,12 @@ html
         </div>
         <div id="subtab-records-weekly" class="subtab-panel">
           <div class="section-heading" style="margin-bottom:6px;">📆 週次記録</div>
-          <p class="section-sub">週の目標とまとめを記録できます。まとめはコピーしてAIに振り返りフィードバックをもらえます。</p>
+          <p class="section-sub">週の目標（チェックボックス形式）とまとめを記録できます。まとめはコピーしてAIに振り返りフィードバックをもらえます。</p>
           <div id="weeklyRecordArea"></div>
         </div>
         <div id="subtab-records-monthly" class="subtab-panel">
           <div class="section-heading" style="margin-bottom:6px;">🗓️ 月次記録</div>
-          <p class="section-sub">月の目標とまとめを記録できます。週次と同様にコピーしてAIにフィードバックをもらえます。</p>
+          <p class="section-sub">月の目標（チェックボックス形式）とまとめを記録できます。週次と同様にコピーしてAIにフィードバックをもらえます。</p>
           <div id="monthlyRecordArea"></div>
         </div>
       </section>
@@ -585,7 +690,15 @@ html
     <div class="modal-title"><span>事業部・目標を編集</span><button class="mini-btn" onclick="closeDivisionModal()">✕</button></div>
     <div><label class="field-label">事業部名</label><input type="text" id="modalDivName" /></div>
     <div><label class="field-label">🏁 最終目標</label><textarea id="modalDivFinalGoal" placeholder="この事業部で最終的に達成したいゴール"></textarea></div>
-    <div><label class="field-label">🎯 中間目標（MILESTONE）</label><textarea id="modalDivMilestone" placeholder="直近で達成したい中間目標"></textarea></div>
+    <div>
+      <label class="field-label">🎯 中間目標（MILESTONE：段階設定）</label>
+      <p style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">上から順番に達成していきます。達成すると次の段階が表示されます。</p>
+      <ul class="item-list" id="modalMilestoneStageList" style="margin-bottom:8px;"></ul>
+      <div class="input-row" style="margin-bottom:0;">
+        <input type="text" id="modalNewMilestoneText" placeholder="新しい段階の目標を追加..." onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault(); addModalMilestoneStage();}" />
+        <button type="button" class="btn-small" onclick="addModalMilestoneStage()">追加</button>
+      </div>
+    </div>
     <div><label class="field-label">テーマカラー</label><div class="color-dots" id="modalDivColorDots"></div></div>
     <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; cursor:pointer; margin-top:4px;">
       <input type="checkbox" id="modalDivFocus" style="width:18px; height:18px;" />
@@ -675,6 +788,7 @@ html
   const FB_CONFIG_KEY = "nextone_fb_config_v1";
   const COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
   const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+  const MONDAY_FIRST_INDICES = [1, 2, 3, 4, 5, 6, 0];
   const TAB_LABELS = { home: "HOME", divisions: "事業部", schedule: "予定", company: "会社管理", records: "記録" };
 
   function uid() { return Math.random().toString(36).slice(2, 10); }
@@ -768,9 +882,37 @@ html
     ],
     dailyQuote: null,
     divisions: [
-      { id: "div1", name: "第1事業部（本業・キャリア）", finalGoal: "自分の力で価値を生み出し、経済的自立を達成する", milestone: "今月中にプロジェクトの試作品を完成させる", color: "#3b82f6" },
-      { id: "div2", name: "第2事業部（副業・発信）", finalGoal: "好きと得意で喜ばれる仕組みを作る", milestone: "毎週2本アウトプットを継続する", color: "#8b5cf6" },
-      { id: "div3", name: "第3事業部（健康・基盤）", finalGoal: "毎日エネルギッシュに動ける心と体を維持する", milestone: "週3回の運動と7時間睡眠をキープする", color: "#10b981" }
+      {
+        id: "div1",
+        name: "第1事業部（本業・キャリア）",
+        finalGoal: "自分の力で価値を生み出し、経済的自立を達成する",
+        milestone: "今月中にプロジェクトの試作品を完成させる",
+        milestones: [
+          { id: "m1_1", text: "今月中にプロジェクトの試作品を完成させる", done: false },
+          { id: "m1_2", text: "モニターに使ってもらいフィードバックを集める", done: false }
+        ],
+        color: "#3b82f6"
+      },
+      {
+        id: "div2",
+        name: "第2事業部（副業・発信）",
+        finalGoal: "好きと得意で喜ばれる仕組みを作る",
+        milestone: "毎週2本アウトプットを継続する",
+        milestones: [
+          { id: "m2_1", text: "毎週2本アウトプットを継続する", done: false }
+        ],
+        color: "#8b5cf6"
+      },
+      {
+        id: "div3",
+        name: "第3事業部（健康・基盤）",
+        finalGoal: "毎日エネルギッシュに動ける心と体を維持する",
+        milestone: "週3回の運動と7時間睡眠をキープする",
+        milestones: [
+          { id: "m3_1", text: "週3回の運動と7時間睡眠をキープする", done: false }
+        ],
+        color: "#10b981"
+      }
     ],
     focusDivisionId: "div1",
     cleaningTasks: [
@@ -781,6 +923,12 @@ html
     ],
     cleaningCompletedIds: [],
     shoppingList: [],
+    todoList: [],
+    fittingRoom: {
+      categories: ["トップス", "ボトムス", "ワンピース", "アウター", "靴・バッグ", "その他"],
+      items: [],
+      weekdayVibes: { 0: "", 1: "", 2: "", 3: "", 4: "", 5: "", 6: "" }
+    },
     records: { daily: {}, weekly: {}, monthly: {} },
     updatedAt: 0
   };
@@ -797,6 +945,16 @@ html
     }
     return tpl;
   }
+  function normalizeGoalListRecord(rec) {
+    if (!rec || typeof rec !== "object") return { goals: [], summary: "", updatedAt: 0 };
+    let goals = [];
+    if (Array.isArray(rec.goals)) {
+      goals = rec.goals.map(g => ({ id: g.id || uid(), text: String(g.text || ""), done: !!g.done })).filter(g => g.text.trim() !== "");
+    } else if (typeof rec.goal === "string" && rec.goal.trim()) {
+      goals = rec.goal.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(text => ({ id: uid(), text, done: false }));
+    }
+    return { goals, summary: rec.summary || "", updatedAt: rec.updatedAt || 0 };
+  }
   function migrateState(parsed) {
     const base = JSON.parse(JSON.stringify(defaultData));
     const merged = Object.assign({}, base, parsed || {});
@@ -805,13 +963,43 @@ html
     if (!Array.isArray(merged.divisions) || merged.divisions.length !== 3) {
       merged.divisions = base.divisions;
     } else {
-      merged.divisions = merged.divisions.map(d => Object.assign({ finalGoal: "" }, d));
+      merged.divisions = merged.divisions.map(d => {
+        const div = Object.assign({ finalGoal: "", milestone: "" }, d);
+        if (!Array.isArray(div.milestones)) {
+          div.milestones = (div.milestone && String(div.milestone).trim())
+            ? [{ id: uid(), text: String(div.milestone).trim(), done: false }]
+            : [];
+        } else {
+          div.milestones = div.milestones.map(m => ({ id: m.id || uid(), text: String(m.text || ""), done: !!m.done }));
+        }
+        return div;
+      });
     }
     if (!merged.focusDivisionId || !merged.divisions.some(d => d.id === merged.focusDivisionId)) merged.focusDivisionId = merged.divisions[0].id;
     if (!Array.isArray(merged.cleaningTasks)) merged.cleaningTasks = base.cleaningTasks;
     if (!Array.isArray(merged.cleaningCompletedIds)) merged.cleaningCompletedIds = [];
     if (!Array.isArray(merged.shoppingList)) merged.shoppingList = [];
     merged.shoppingList = merged.shoppingList.map(item => ({ id: item.id || uid(), text: item.text || "", category: item.category === "someday" ? "someday" : "daily" }));
+    if (!Array.isArray(merged.todoList)) merged.todoList = [];
+    merged.todoList = merged.todoList.map(item => ({ id: item.id || uid(), text: item.text || "", category: item.category === "someday" ? "someday" : "now" }));
+
+    if (!merged.fittingRoom || typeof merged.fittingRoom !== "object") {
+      merged.fittingRoom = JSON.parse(JSON.stringify(base.fittingRoom));
+    } else {
+      if (!Array.isArray(merged.fittingRoom.categories) || merged.fittingRoom.categories.length === 0) {
+        merged.fittingRoom.categories = [...base.fittingRoom.categories];
+      }
+      if (!Array.isArray(merged.fittingRoom.items)) merged.fittingRoom.items = [];
+      merged.fittingRoom.items = merged.fittingRoom.items.map(it => ({
+        id: it.id || uid(),
+        name: String(it.name || ""),
+        category: it.category || merged.fittingRoom.categories[0]
+      })).filter(it => it.name.trim() !== "");
+      if (!merged.fittingRoom.weekdayVibes || typeof merged.fittingRoom.weekdayVibes !== "object") {
+        merged.fittingRoom.weekdayVibes = Object.assign({}, base.fittingRoom.weekdayVibes);
+      }
+    }
+
     if (!merged.calendarStars || typeof merged.calendarStars !== "object") merged.calendarStars = {};
     if (!Array.isArray(merged.situationCards)) merged.situationCards = base.situationCards;
     merged.situationCards = merged.situationCards.map(c => ({
@@ -823,6 +1011,14 @@ html
     if (!merged.records.daily || typeof merged.records.daily !== "object") merged.records.daily = {};
     if (!merged.records.weekly || typeof merged.records.weekly !== "object") merged.records.weekly = {};
     if (!merged.records.monthly || typeof merged.records.monthly !== "object") merged.records.monthly = {};
+
+    Object.keys(merged.records.weekly).forEach(k => {
+      merged.records.weekly[k] = normalizeGoalListRecord(merged.records.weekly[k]);
+    });
+    Object.keys(merged.records.monthly).forEach(k => {
+      merged.records.monthly[k] = normalizeGoalListRecord(merged.records.monthly[k]);
+    });
+
     if (!merged.completedWorkDays || typeof merged.completedWorkDays !== "object") merged.completedWorkDays = {};
     for (const [dateKey, doneIds] of Object.entries(merged.progress || {})) {
       if (merged.completedWorkDays[dateKey]) continue;
@@ -840,9 +1036,13 @@ html
   let editingQuoteId = null;
   let editingCleaningId = null;
   let editingDivisionId = null;
+  let modalMilestonesDraft = [];
   let editingSituationId = null;
   let modalSelectedColor = COLORS[0];
+  let shoppingSide = "shopping"; // "shopping" | "todo"
+  let selectedClothesFilter = "ALL";
   const removingShoppingIds = new Set();
+  const removingTodoIds = new Set();
   let today = new Date();
   let todayKey = formatDateKey(today);
   let currentWeekKey = getWeekStartKey(today);
@@ -1016,7 +1216,6 @@ html
       <div class="week-strip-wrap">
         <div class="week-strip-title">
           <span>今週のカレンダー（月〜日）</span>
-          <span>※過ぎた日に横線が入ります</span>
         </div>
         <div class="week-strip-grid">${cells}</div>
       </div>`;
@@ -1104,43 +1303,127 @@ html
     renderHomeTasks();
   };
 
+  // MILESTONE 段階ヘルパー
+  function getCurrentMilestoneInfo(div) {
+    const list = Array.isArray(div.milestones) ? div.milestones : [];
+    if (list.length === 0) {
+      return { total: 0, doneCount: 0, current: null, stepNumber: 0, allDone: false };
+    }
+    const activeIdx = list.findIndex(m => !m.done);
+    if (activeIdx === -1) {
+      return { total: list.length, doneCount: list.length, current: null, stepNumber: list.length, allDone: true };
+    }
+    return { total: list.length, doneCount: activeIdx, current: list[activeIdx], stepNumber: activeIdx + 1, allDone: false };
+  }
+
+  window.achieveDivisionMilestone = function(divId) {
+    const div = state.divisions.find(d => d.id === divId);
+    if (!div || !Array.isArray(div.milestones)) return;
+    const idx = div.milestones.findIndex(m => !m.done);
+    if (idx === -1) return;
+    div.milestones[idx].done = true;
+    const next = div.milestones.find(m => !m.done);
+    div.milestone = next ? next.text : "";
+    saveState();
+    renderCurrentTab();
+    if (next) showToast("MILESTONE達成！次の目標を表示します 🎉");
+    else showToast("すべての段階のMILESTONEを達成しました！🏆");
+  };
+
+  window.undoDivisionMilestone = function(divId) {
+    const div = state.divisions.find(d => d.id === divId);
+    if (!div || !Array.isArray(div.milestones)) return;
+    for (let i = div.milestones.length - 1; i >= 0; i--) {
+      if (div.milestones[i].done) {
+        div.milestones[i].done = false;
+        const next = div.milestones.find(m => !m.done);
+        div.milestone = next ? next.text : "";
+        saveState();
+        renderCurrentTab();
+        showToast("1つ前の段階に戻しました");
+        return;
+      }
+    }
+  };
+
+  window.toggleDivisionMilestoneStage = function(divId, stageId) {
+    const div = state.divisions.find(d => d.id === divId);
+    if (!div || !Array.isArray(div.milestones)) return;
+    const target = div.milestones.find(m => m.id === stageId);
+    if (!target) return;
+    target.done = !target.done;
+    const next = div.milestones.find(m => !m.done);
+    div.milestone = next ? next.text : "";
+    saveState();
+    renderCurrentTab();
+  };
+
   // HOME: MILESTONE
   function renderHomeMilestones() {
     const area = document.getElementById("homeMilestoneArea");
     const focusDiv = state.divisions.find(d => d.id === state.focusDivisionId) || state.divisions[0];
     const otherDivs = state.divisions.filter(d => d.id !== focusDiv.id);
+    const focusInfo = getCurrentMilestoneInfo(focusDiv);
+
+    let focusBodyHtml = "";
+    if (focusInfo.current) {
+      focusBodyHtml = `
+        <div class="milestone-focus-text">${escapeHtml(focusInfo.current.text)}</div>
+        <div class="milestone-focus-actions">
+          <button type="button" class="btn-milestone-achieve" style="background:${focusDiv.color};" onclick="event.stopPropagation(); achieveDivisionMilestone('${focusDiv.id}')">✓ 達成して次へ</button>
+          ${focusInfo.doneCount > 0 ? `<button type="button" class="btn-text" onclick="event.stopPropagation(); undoDivisionMilestone('${focusDiv.id}')">1つ前に戻す</button>` : ""}
+        </div>`;
+    } else if (focusInfo.allDone) {
+      focusBodyHtml = `
+        <div class="milestone-focus-text">🎉 全 ${focusInfo.total} 段階を達成しました！</div>
+        <div class="milestone-focus-actions">
+          <button type="button" class="mini-btn" onclick="event.stopPropagation(); undoDivisionMilestone('${focusDiv.id}')">1つ前に戻す</button>
+          <button type="button" class="mini-btn primary" onclick="event.stopPropagation(); openDivisionModal('${focusDiv.id}')">＋ 次の目標を追加</button>
+        </div>`;
+    } else {
+      focusBodyHtml = `<div class="milestone-focus-text" style="color:var(--muted);">中間目標を設定しましょう</div>`;
+    }
+
     area.innerHTML = `
       <div class="milestone-focus-card" style="border-color:${focusDiv.color}; box-shadow:0 6px 18px ${focusDiv.color}1a;" onclick="openDivisionModal('${focusDiv.id}')">
         <div class="milestone-focus-top">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="focus-badge" style="background:${focusDiv.color};">🔥 重点</span>
             <span class="milestone-div-name">${escapeHtml(focusDiv.name)}</span>
+            ${focusInfo.total > 0 ? `<span class="milestone-step-pill">${focusInfo.allDone ? `全${focusInfo.total}段階 完了` : `段階 ${focusInfo.stepNumber} / ${focusInfo.total}`}</span>` : ""}
           </div>
           <span class="edit-icon">✎</span>
         </div>
-        <div class="milestone-focus-text">${escapeHtml(focusDiv.milestone || "中間目標を設定しましょう")}</div>
+        ${focusBodyHtml}
         ${focusDiv.finalGoal ? `<div class="milestone-final-line">🏁 最終目標：${escapeHtml(focusDiv.finalGoal)}</div>` : ""}
       </div>
       <div class="milestone-sub-grid">
-        ${otherDivs.map(d => `
-          <div class="milestone-sub-card" onclick="openDivisionModal('${d.id}')">
-            <div class="milestone-sub-top">
-              <span class="div-dot" style="background:${d.color};"></span>
-              <span class="milestone-sub-name">${escapeHtml(d.name)}</span>
-              <span class="edit-icon">✎</span>
-            </div>
-            <div class="milestone-sub-text">${escapeHtml(d.milestone || "未設定")}</div>
-          </div>
-        `).join("")}
+        ${otherDivs.map(d => {
+          const info = getCurrentMilestoneInfo(d);
+          const subText = info.current ? escapeHtml(info.current.text) : (info.allDone ? `🎉 全${info.total}段階達成！` : "未設定");
+          return `
+            <div class="milestone-sub-card" onclick="openDivisionModal('${d.id}')">
+              <div class="milestone-sub-top">
+                <span class="div-dot" style="background:${d.color};"></span>
+                <span class="milestone-sub-name">${escapeHtml(d.name)}</span>
+                ${info.total > 0 ? `<span class="milestone-step-pill" style="font-size:10px; padding:1px 6px;">${info.allDone ? `${info.total}/${info.total}` : `${info.stepNumber}/${info.total}`}</span>` : ""}
+                <span class="edit-icon">✎</span>
+              </div>
+              <div class="milestone-sub-text">${subText}</div>
+              ${info.current ? `<div style="margin-top:4px;"><button type="button" class="mini-btn" style="font-size:11px; padding:3px 9px;" onclick="event.stopPropagation(); achieveDivisionMilestone('${d.id}')">✓ 達成して次へ</button></div>` : ""}
+            </div>`;
+        }).join("")}
       </div>`;
   }
   function renderHome() { renderWelcomeBanner(); renderHomeTasks(); renderHomeMilestones(); }
 
-  // 事業部タブ（最終目標 ＋ 中間目標）
+  // 事業部タブ（最終目標 ＋ 段階式中間目標）
   function renderDivisions() {
     const list = document.getElementById("divisionsViewList");
     list.innerHTML = state.divisions.map(div => {
       const isFocus = div.id === state.focusDivisionId;
+      const stages = div.milestones || [];
+      const info = getCurrentMilestoneInfo(div);
       return `
         <div class="division-view-card ${isFocus ? "is-focus" : ""}" style="${isFocus ? `border-color:${div.color};` : ""}">
           <div class="division-view-top">
@@ -1151,31 +1434,90 @@ html
             <button class="btn-edit-open" onclick="openDivisionModal('${div.id}')">✎ 編集</button>
           </div>
           <div class="division-goal-block">
-            <div class="division-goal-label">🏁 最終目標</div>
+            <div class="division-goal-label"><span>🏁 最終目標</span></div>
             <div class="division-view-final">${escapeHtml(div.finalGoal || "最終目標が設定されていません")}</div>
           </div>
           <div class="division-goal-block">
-            <div class="division-goal-label">🎯 中間目標（MILESTONE）</div>
-            <div class="division-view-milestone">${escapeHtml(div.milestone || "中間目標が設定されていません")}</div>
+            <div class="division-goal-label">
+              <span>🎯 中間目標（MILESTONE）</span>
+              ${info.total > 0 ? `<span class="milestone-step-pill">${info.allDone ? `全 ${info.total} 段階達成！` : `現在：段階 ${info.stepNumber} / ${info.total}`}</span>` : ""}
+            </div>
+            ${stages.length === 0
+              ? `<div style="font-size:13px; color:var(--muted);">中間目標が設定されていません。「✎ 編集」から段階を追加できます。</div>`
+              : `<ul class="milestone-stage-list">
+                  ${stages.map((st, idx) => {
+                    const isCurrent = info.current && info.current.id === st.id;
+                    return `
+                      <li class="milestone-stage-row ${st.done ? "is-done" : ""} ${isCurrent ? "is-current" : ""}" style="${isCurrent ? `border-color:${div.color};` : ""}">
+                        <label class="goal-check-label">
+                          <input type="checkbox" class="goal-checkbox" ${st.done ? "checked" : ""} onchange="toggleDivisionMilestoneStage('${div.id}', '${st.id}')" />
+                          <span style="font-size:11px; font-weight:800; color:${isCurrent ? div.color : "var(--muted)"}; flex-shrink:0;">段階${idx + 1}</span>
+                          <span class="item-text" style="${st.done ? "text-decoration:line-through;" : ""}">${escapeHtml(st.text)}</span>
+                        </label>
+                        ${isCurrent ? `<button type="button" class="mini-btn primary" style="background:${div.color}; border-color:${div.color};" onclick="achieveDivisionMilestone('${div.id}')">✓ 達成して次へ</button>` : ""}
+                      </li>`;
+                  }).join("")}
+                </ul>`}
           </div>
         </div>`;
     }).join("");
   }
+
   function renderModalColorDots() {
     document.getElementById("modalDivColorDots").innerHTML = COLORS.map(c =>
       `<button type="button" class="color-dot-btn ${modalSelectedColor === c ? "selected" : ""}" style="background:${c};" onclick="selectModalColor('${c}')"></button>`
     ).join("");
   }
+  function renderModalMilestoneStages() {
+    const ul = document.getElementById("modalMilestoneStageList");
+    if (modalMilestonesDraft.length === 0) {
+      ul.innerHTML = `<li style="font-size:12.5px; color:var(--muted);">まだ段階が設定されていません</li>`;
+      return;
+    }
+    ul.innerHTML = modalMilestonesDraft.map((m, idx) => `
+      <li class="item-card" style="padding:8px 10px;">
+        <input type="checkbox" class="goal-checkbox" ${m.done ? "checked" : ""} onchange="toggleModalMilestoneDone(${idx}, this.checked)" title="達成済み" />
+        <span style="font-size:11px; color:var(--muted); font-weight:700; width:36px; flex-shrink:0;">段階${idx + 1}</span>
+        <input type="text" value="${escapeHtml(m.text)}" oninput="updateModalMilestoneText(${idx}, this.value)" style="flex:1; padding:6px 8px; font-size:13px;" />
+        <div class="mini-btns">
+          <button type="button" class="mini-btn" onclick="moveModalMilestone(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="mini-btn" onclick="moveModalMilestone(${idx}, 1)" ${idx === modalMilestonesDraft.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="mini-btn danger" onclick="deleteModalMilestone(${idx})">✕</button>
+        </div>
+      </li>`).join("");
+  }
+  window.toggleModalMilestoneDone = function(idx, checked) { if (modalMilestonesDraft[idx]) modalMilestonesDraft[idx].done = checked; };
+  window.updateModalMilestoneText = function(idx, val) { if (modalMilestonesDraft[idx]) modalMilestonesDraft[idx].text = val; };
+  window.moveModalMilestone = function(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= modalMilestonesDraft.length) return;
+    [modalMilestonesDraft[idx], modalMilestonesDraft[target]] = [modalMilestonesDraft[target], modalMilestonesDraft[idx]];
+    renderModalMilestoneStages();
+  };
+  window.deleteModalMilestone = function(idx) {
+    modalMilestonesDraft.splice(idx, 1);
+    renderModalMilestoneStages();
+  };
+  window.addModalMilestoneStage = function() {
+    const input = document.getElementById("modalNewMilestoneText");
+    const text = input.value.trim();
+    if (!text) return;
+    modalMilestonesDraft.push({ id: uid(), text, done: false });
+    input.value = "";
+    renderModalMilestoneStages();
+  };
   window.selectModalColor = function(color) { modalSelectedColor = color; renderModalColorDots(); };
   window.openDivisionModal = function(divId) {
     const div = state.divisions.find(d => d.id === divId);
     if (!div) return;
     editingDivisionId = divId;
     modalSelectedColor = div.color || COLORS[0];
+    modalMilestonesDraft = (div.milestones || []).map(m => ({ id: m.id || uid(), text: m.text || "", done: !!m.done }));
     document.getElementById("modalDivName").value = div.name;
     document.getElementById("modalDivFinalGoal").value = div.finalGoal || "";
-    document.getElementById("modalDivMilestone").value = div.milestone || "";
+    document.getElementById("modalNewMilestoneText").value = "";
     document.getElementById("modalDivFocus").checked = (state.focusDivisionId === divId);
+    renderModalMilestoneStages();
     renderModalColorDots();
     document.getElementById("divisionEditModal").classList.add("open");
   };
@@ -1185,12 +1527,15 @@ html
     if (!div) return;
     const newName = document.getElementById("modalDivName").value.trim();
     const newFinalGoal = document.getElementById("modalDivFinalGoal").value.trim();
-    const newMilestone = document.getElementById("modalDivMilestone").value.trim();
+    const pendingStage = document.getElementById("modalNewMilestoneText").value.trim();
+    if (pendingStage) modalMilestonesDraft.push({ id: uid(), text: pendingStage, done: false });
     const isFocus = document.getElementById("modalDivFocus").checked;
     if (!newName) { alert("事業部名を入力してください。"); return; }
     div.name = newName;
     div.finalGoal = newFinalGoal;
-    div.milestone = newMilestone;
+    div.milestones = modalMilestonesDraft.map(m => ({ id: m.id || uid(), text: String(m.text || "").trim(), done: !!m.done })).filter(m => m.text !== "");
+    const nextActive = div.milestones.find(m => !m.done);
+    div.milestone = nextActive ? nextActive.text : "";
     div.color = modalSelectedColor;
     if (isFocus) state.focusDivisionId = div.id;
     saveState();
@@ -1500,7 +1845,33 @@ html
   document.getElementById("addCleaningBtn").addEventListener("click", addNewCleaningTask);
   document.getElementById("newCleaningText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewCleaningTask(); });
 
-  // 会社管理：買い物リスト
+  // 会社管理：買い物リスト ⇄ 裏面：やることリスト
+  window.flipShoppingSide = function() {
+    const panel = document.getElementById("shoppingFlipPanel");
+    shoppingSide = shoppingSide === "shopping" ? "todo" : "shopping";
+    panel.classList.remove("flipping");
+    void panel.offsetWidth;
+    panel.classList.add("flipping");
+    renderShoppingAndTodo();
+  };
+
+  function renderShoppingAndTodo() {
+    const panel = document.getElementById("shoppingFlipPanel");
+    const front = document.getElementById("shoppingFrontView");
+    const back = document.getElementById("todoBackView");
+    if (shoppingSide === "todo") {
+      panel.classList.add("is-todo-back");
+      front.style.display = "none";
+      back.style.display = "block";
+    } else {
+      panel.classList.remove("is-todo-back");
+      front.style.display = "block";
+      back.style.display = "none";
+    }
+    renderShoppingList();
+    renderTodoList();
+  }
+
   function renderShoppingSection(title, badgeClass, icon, targetCategory) {
     const items = (state.shoppingList || []).filter(item => item.category === targetCategory);
     const moveLabel = targetCategory === "daily" ? "→ いつか" : "→ 日常", nextCategory = targetCategory === "daily" ? "someday" : "daily";
@@ -1556,6 +1927,199 @@ html
   document.getElementById("addShoppingBtn").addEventListener("click", addNewShoppingItem);
   document.getElementById("newShoppingText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewShoppingItem(); });
 
+  // 裏面：やることリスト（今 / いつか）
+  function renderTodoSection(title, badgeClass, icon, targetCategory) {
+    const items = (state.todoList || []).filter(item => item.category === targetCategory);
+    const moveLabel = targetCategory === "now" ? "→ いつか" : "→ 今", nextCategory = targetCategory === "now" ? "someday" : "now";
+    return `
+      <div class="shopping-group">
+        <div class="shopping-group-header"><span class="shopping-group-badge ${badgeClass}">${icon} ${title}</span><span class="shopping-group-count">${items.length} 件</span></div>
+        ${items.length === 0 ? `<div class="shopping-empty">「${title}」のやることはありません</div>` : `
+          <ul class="item-list" style="margin-bottom:0;">
+            ${items.map(item => {
+              const isRemoving = removingTodoIds.has(item.id);
+              return `
+                <li class="item-card shopping-item ${isRemoving ? "removing" : ""}" id="todoItem_${item.id}">
+                  <label class="shopping-check-label">
+                    <input type="checkbox" class="shopping-checkbox" ${isRemoving ? "checked disabled" : ""} onchange="completeTodoItem('${item.id}')" />
+                    <span class="item-text">${escapeHtml(item.text)}</span>
+                  </label>
+                  <div class="mini-btns"><button class="mini-btn" onclick="moveTodoCategory('${item.id}', '${nextCategory}')">${moveLabel}</button></div>
+                </li>`;
+            }).join("")}
+          </ul>`}
+      </div>`;
+  }
+  function renderTodoList() {
+    const area = document.getElementById("todoListArea");
+    if (area) area.innerHTML = renderTodoSection("今", "daily", "🔥", "now") + renderTodoSection("いつか", "someday", "🌱", "someday");
+  }
+  function addNewTodoItem() {
+    const input = document.getElementById("newTodoText"), categoryEl = document.getElementById("newTodoCategory"), text = input.value.trim();
+    if (!text) return;
+    if (!Array.isArray(state.todoList)) state.todoList = [];
+    state.todoList.push({ id: uid(), text, category: categoryEl.value === "someday" ? "someday" : "now" });
+    input.value = ""; saveState(); renderTodoList(); showToast("やることリストに追加しました ✓");
+  }
+  window.completeTodoItem = function(id) {
+    if (removingTodoIds.has(id)) return;
+    removingTodoIds.add(id);
+    const row = document.getElementById(`todoItem_${id}`);
+    if (row) row.classList.add("removing");
+    const target = (state.todoList || []).find(item => item.id === id);
+    setTimeout(() => {
+      removingTodoIds.delete(id);
+      state.todoList = (state.todoList || []).filter(item => item.id !== id);
+      saveState(); renderTodoList();
+      if (target) showToast(`「${target.text}」を完了・削除しました ✓`);
+    }, 180);
+  };
+  window.moveTodoCategory = function(id, nextCategory) {
+    const target = (state.todoList || []).find(item => item.id === id);
+    if (!target) return;
+    target.category = nextCategory === "someday" ? "someday" : "now";
+    saveState(); renderTodoList(); showToast(target.category === "now" ? "「今」へ移動しました" : "「いつか」へ移動しました");
+  };
+  document.getElementById("addTodoBtn").addEventListener("click", addNewTodoItem);
+  document.getElementById("newTodoText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewTodoItem(); });
+
+  // 会社管理：試着室
+  function renderFittingRoom() {
+    const fr = state.fittingRoom;
+    const todayDow = today.getDay();
+
+    // 1. 曜日ごとの服の雰囲気表
+    const vibeGrid = document.getElementById("fittingVibeGrid");
+    vibeGrid.innerHTML = MONDAY_FIRST_INDICES.map(dow => {
+      const val = (fr.weekdayVibes && fr.weekdayVibes[dow]) || "";
+      return `
+        <div class="vibe-day-cell ${dow === todayDow ? "is-today" : ""}">
+          <span class="vibe-day-label">${WEEKDAYS[dow]}曜日</span>
+          <input type="text" class="vibe-day-input" value="${escapeHtml(val)}" placeholder="雰囲気..." onchange="saveWeekdayVibe(${dow}, this.value)" onkeydown="if(event.key==='Enter')this.blur()" />
+        </div>`;
+    }).join("");
+
+    // 2. 種類フィルターピル & 追加セレクト
+    const categories = fr.categories || [];
+    if (selectedClothesFilter !== "ALL" && !categories.includes(selectedClothesFilter)) selectedClothesFilter = "ALL";
+
+    const pillsEl = document.getElementById("clothesCategoryPills");
+    const totalCount = (fr.items || []).length;
+    pillsEl.innerHTML = `
+      <button type="button" class="pill ${selectedClothesFilter === "ALL" ? "active" : ""}" style="${selectedClothesFilter === "ALL" ? "background:var(--teal);" : ""}" onclick="selectClothesFilter('ALL')">すべて (${totalCount})</button>
+      ${categories.map(cat => {
+        const cnt = (fr.items || []).filter(it => it.category === cat).length;
+        const active = selectedClothesFilter === cat;
+        return `<button type="button" class="pill ${active ? "active" : ""}" style="${active ? "background:var(--teal);" : ""}" onclick="selectClothesFilter('${escapeHtml(cat)}')">${escapeHtml(cat)} (${cnt})</button>`;
+      }).join("")}`;
+
+    const selectEl = document.getElementById("newClothesCategorySelect");
+    const prevVal = selectEl.value;
+    selectEl.innerHTML = categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join("");
+    if (selectedClothesFilter !== "ALL" && categories.includes(selectedClothesFilter)) {
+      selectEl.value = selectedClothesFilter;
+    } else if (prevVal && categories.includes(prevVal)) {
+      selectEl.value = prevVal;
+    }
+
+    // 3. 手持ちの服リスト（種類ごとにずらっと表示）
+    const area = document.getElementById("clothesListArea");
+    const targetCategories = selectedClothesFilter === "ALL" ? categories : [selectedClothesFilter];
+    if (fr.items.length === 0 && selectedClothesFilter === "ALL") {
+      area.innerHTML = `<div class="shopping-empty">まだ手持ちの服が登録されていません。上の入力欄から追加してください。</div>`;
+      return;
+    }
+
+    area.innerHTML = targetCategories.map(cat => {
+      const catItems = (fr.items || []).filter(it => it.category === cat);
+      if (selectedClothesFilter === "ALL" && catItems.length === 0) return "";
+      return `
+        <div class="clothes-group">
+          <div class="clothes-group-header">
+            <span class="clothes-group-title">🏷️ ${escapeHtml(cat)} <span style="font-size:12px; color:var(--muted); font-weight:600;">(${catItems.length})</span></span>
+            ${categories.length > 1 ? `<button type="button" class="mini-btn danger" style="padding:3px 8px; font-size:11px;" onclick="deleteClothesCategory('${escapeHtml(cat)}')">種類を削除</button>` : ""}
+          </div>
+          ${catItems.length === 0
+            ? `<div class="shopping-empty">「${escapeHtml(cat)}」に登録されている服はありません</div>`
+            : `<ul class="clothes-list">
+                ${catItems.map(item => `
+                  <li class="clothes-item-row">
+                    <span class="item-text">${escapeHtml(item.name)}</span>
+                    <div class="mini-btns" style="align-items:center;">
+                      <select style="width:auto; padding:4px 6px; font-size:11.5px;" onchange="changeClothesCategory('${item.id}', this.value)">
+                        ${categories.map(c => `<option value="${escapeHtml(c)}" ${item.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+                      </select>
+                      <button type="button" class="mini-btn danger" onclick="deleteClothesItem('${item.id}')">✕</button>
+                    </div>
+                  </li>
+                `).join("")}
+              </ul>`}
+        </div>`;
+    }).join("") || `<div class="shopping-empty">まだ服が登録されていません</div>`;
+  }
+
+  window.saveWeekdayVibe = function(dow, val) {
+    if (!state.fittingRoom.weekdayVibes) state.fittingRoom.weekdayVibes = {};
+    state.fittingRoom.weekdayVibes[dow] = val.trim();
+    saveState();
+    showToast(`${WEEKDAYS[dow]}曜日の雰囲気を保存しました ✓`);
+  };
+  window.selectClothesFilter = function(cat) {
+    selectedClothesFilter = cat;
+    renderFittingRoom();
+  };
+  window.changeClothesCategory = function(itemId, nextCat) {
+    const item = state.fittingRoom.items.find(it => it.id === itemId);
+    if (!item) return;
+    item.category = nextCat;
+    saveState();
+    renderFittingRoom();
+  };
+  window.deleteClothesItem = function(itemId) {
+    state.fittingRoom.items = state.fittingRoom.items.filter(it => it.id !== itemId);
+    saveState();
+    renderFittingRoom();
+  };
+  window.deleteClothesCategory = function(cat) {
+    if (state.fittingRoom.categories.length <= 1) { alert("種類は最低1つ必要です。"); return; }
+    const count = state.fittingRoom.items.filter(it => it.category === cat).length;
+    if (count > 0 && !confirm(`「${cat}」には ${count} 着の服が登録されています。削除して別の種類へ移動しますか？`)) return;
+    state.fittingRoom.categories = state.fittingRoom.categories.filter(c => c !== cat);
+    const fallback = state.fittingRoom.categories[0];
+    state.fittingRoom.items.forEach(it => { if (it.category === cat) it.category = fallback; });
+    if (selectedClothesFilter === cat) selectedClothesFilter = "ALL";
+    saveState();
+    renderFittingRoom();
+    showToast(`「${cat}」を削除しました`);
+  };
+  function addNewClothesCategory() {
+    const input = document.getElementById("newClothesCategoryName");
+    const name = input.value.trim();
+    if (!name) return;
+    if (state.fittingRoom.categories.includes(name)) { showToast("すでに同じ種類があります"); return; }
+    state.fittingRoom.categories.push(name);
+    input.value = "";
+    selectedClothesFilter = name;
+    saveState();
+    renderFittingRoom();
+    showToast(`種類「${name}」を追加しました ✓`);
+  }
+  function addNewClothesItem() {
+    const nameInput = document.getElementById("newClothesName");
+    const catSelect = document.getElementById("newClothesCategorySelect");
+    const name = nameInput.value.trim();
+    if (!name) return;
+    state.fittingRoom.items.push({ id: uid(), name, category: catSelect.value || state.fittingRoom.categories[0] });
+    nameInput.value = "";
+    saveState();
+    renderFittingRoom();
+    showToast("手持ちの服を追加しました ✓");
+  }
+  document.getElementById("addClothesCategoryBtn").addEventListener("click", addNewClothesCategory);
+  document.getElementById("newClothesCategoryName").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewClothesCategory(); });
+  document.getElementById("addClothesBtn").addEventListener("click", addNewClothesItem);
+  document.getElementById("newClothesName").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewClothesItem(); });
+
   // 会社管理：名言集
   function renderQuotesView() {
     const listEl = document.getElementById("quotesReadOnlyList");
@@ -1593,7 +2157,7 @@ html
   }
   document.getElementById("addQuoteBtn").addEventListener("click", addNewQuote);
   document.getElementById("newQuoteAuthor").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewQuote(); });
-  function renderCompany() { renderCleaningView(); renderShoppingList(); renderQuotesView(); }
+  function renderCompany() { renderCleaningView(); renderShoppingAndTodo(); renderFittingRoom(); renderQuotesView(); }
 
   // 記録タブ
   function getDailyStatsInRange(startDateKey, endDateKey) {
@@ -1660,12 +2224,84 @@ html
   };
   window.deleteDailyRecord = function(dateKey) { delete state.records.daily[dateKey]; saveState(); renderRecords(); showToast("日次記録を削除しました"); };
 
+  // 週次・月次：チェックボックス目標の共通レンダラー
+  function buildGoalCheckListHtml(goals, kind) {
+    if (!goals || goals.length === 0) {
+      return `<div class="shopping-empty" style="margin-bottom:8px;">まだ目標がありません。下の入力欄から追加してください。</div>`;
+    }
+    return `
+      <ul class="goal-check-list">
+        ${goals.map(g => `
+          <li class="goal-check-item ${g.done ? "is-done" : ""}">
+            <label class="goal-check-label">
+              <input type="checkbox" class="goal-checkbox" ${g.done ? "checked" : ""} onchange="togglePeriodGoal('${kind}', '${g.id}')" />
+              <span class="item-text goal-check-text">${escapeHtml(g.text)}</span>
+            </label>
+            <button type="button" class="mini-btn danger" style="padding:4px 8px;" onclick="deletePeriodGoal('${kind}', '${g.id}')">✕</button>
+          </li>`).join("")}
+      </ul>`;
+  }
+  function getPeriodRec(kind) {
+    const key = kind === "weekly" ? recordWeekKey : recordMonthKey;
+    const raw = state.records[kind][key];
+    return normalizeGoalListRecord(raw);
+  }
+  function ensurePeriodRec(kind) {
+    const key = kind === "weekly" ? recordWeekKey : recordMonthKey;
+    const rec = normalizeGoalListRecord(state.records[kind][key]);
+    state.records[kind][key] = rec;
+    return rec;
+  }
+  function refreshGoalListContainer(kind) {
+    const rec = getPeriodRec(kind);
+    const listWrap = document.getElementById(kind === "weekly" ? "weeklyGoalsList" : "monthlyGoalsList");
+    if (listWrap) listWrap.innerHTML = buildGoalCheckListHtml(rec.goals, kind);
+    const statusEl = document.getElementById(kind === "weekly" ? "weeklyRecordStatus" : "monthlyRecordStatus");
+    const key = kind === "weekly" ? recordWeekKey : recordMonthKey;
+    if (statusEl) statusEl.textContent = state.records[kind][key] ? "✓ 保存済み" : "未保存";
+  }
+  window.addPeriodGoal = function(kind) {
+    const input = document.getElementById(kind === "weekly" ? "newWeeklyGoalText" : "newMonthlyGoalText");
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    const rec = ensurePeriodRec(kind);
+    rec.goals.push({ id: uid(), text, done: false });
+    rec.updatedAt = Date.now();
+    input.value = "";
+    saveState();
+    refreshGoalListContainer(kind);
+  };
+  window.togglePeriodGoal = function(kind, goalId) {
+    const rec = ensurePeriodRec(kind);
+    const target = rec.goals.find(g => g.id === goalId);
+    if (!target) return;
+    target.done = !target.done;
+    rec.updatedAt = Date.now();
+    saveState();
+    refreshGoalListContainer(kind);
+  };
+  window.deletePeriodGoal = function(kind, goalId) {
+    const key = kind === "weekly" ? recordWeekKey : recordMonthKey;
+    const rec = ensurePeriodRec(kind);
+    rec.goals = rec.goals.filter(g => g.id !== goalId);
+    rec.updatedAt = Date.now();
+    if (rec.goals.length === 0 && !rec.summary.trim()) delete state.records[kind][key];
+    saveState();
+    refreshGoalListContainer(kind);
+  };
+  function formatGoalsForCopy(goals) {
+    if (!goals || goals.length === 0) return "（未入力）";
+    return goals.map(g => `${g.done ? "[✓]" : "[ ]"} ${g.text}`).join("\n");
+  }
+
   function getWeekRangeLabel(weekStartKey) {
     const start = parseDateKey(weekStartKey), end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
     return { label: `${start.getFullYear()}/${start.getMonth() + 1}/${start.getDate()}(月) 〜 ${end.getMonth() + 1}/${end.getDate()}(日)`, endKey: formatDateKey(end) };
   }
   function renderWeeklyRecordSection() {
-    const area = document.getElementById("weeklyRecordArea"), rec = state.records.weekly[recordWeekKey] || {};
+    const area = document.getElementById("weeklyRecordArea");
+    const rec = getPeriodRec("weekly");
     const { label, endKey } = getWeekRangeLabel(recordWeekKey), stats = getDailyStatsInRange(recordWeekKey, endKey);
     area.innerHTML = `
       <div class="record-card">
@@ -1675,31 +2311,49 @@ html
           <button class="mini-btn" onclick="shiftRecordWeek(1)">翌週 ▶</button>
         </div>
         ${stats.count > 0 ? `<div class="record-summary-pill">📊 この週の日次記録：${stats.count}日分（平均 ${stats.avg}点）</div>` : ""}
-        <div><label class="field-label">🎯 週の目標</label><textarea id="weeklyRecordGoal" placeholder="今週達成したい目標やテーマを入力">${escapeHtml(rec.goal || "")}</textarea></div>
+        <div>
+          <label class="field-label">🎯 週の目標（チェックボックス）</label>
+          <div id="weeklyGoalsList">${buildGoalCheckListHtml(rec.goals, "weekly")}</div>
+          <div class="input-row" style="margin-bottom:0;">
+            <input type="text" id="newWeeklyGoalText" placeholder="週の目標を追加（例：毎日15分作業する）" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault(); addPeriodGoal('weekly');}" />
+            <button type="button" class="btn-small" onclick="addPeriodGoal('weekly')">追加</button>
+          </div>
+        </div>
         <div>
           <div class="record-field-header"><label class="field-label" style="margin:0;">📝 週のまとめ（振り返り）</label><div class="mini-btns"><button type="button" class="mini-btn primary" onclick="copyWeeklySummary()">📋 まとめをコピー</button><button type="button" class="mini-btn" onclick="copyWeeklyForAI()">🤖 目標も一緒にコピー</button></div></div>
           <textarea id="weeklyRecordSummary" style="min-height:110px;" placeholder="今週できたこと・改善したいこと・気づきなどを書いて、コピーしてAIにフィードバックをもらいましょう">${escapeHtml(rec.summary || "")}</textarea>
         </div>
-        <div class="record-footer-row"><span class="record-status">${state.records.weekly[recordWeekKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveWeeklyRecord()">保存する</button></div>
+        <div class="record-footer-row"><span class="record-status" id="weeklyRecordStatus">${state.records.weekly[recordWeekKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveWeeklyRecord()">保存する</button></div>
       </div>`;
   }
   window.selectRecordWeek = function(weekKey) { recordWeekKey = weekKey; renderWeeklyRecordSection(); };
   window.shiftRecordWeek = function(delta) { const d = parseDateKey(recordWeekKey); d.setDate(d.getDate() + delta * 7); recordWeekKey = formatDateKey(d); renderWeeklyRecordSection(); };
   window.saveWeeklyRecord = function() {
-    const goal = document.getElementById("weeklyRecordGoal").value.trim(), summary = document.getElementById("weeklyRecordSummary").value.trim();
-    if (!goal && !summary) delete state.records.weekly[recordWeekKey];
-    else state.records.weekly[recordWeekKey] = { goal, summary, updatedAt: Date.now() };
+    const goalInput = document.getElementById("newWeeklyGoalText");
+    const pendingGoal = goalInput ? goalInput.value.trim() : "";
+    const summary = document.getElementById("weeklyRecordSummary").value.trim();
+    const rec = ensurePeriodRec("weekly");
+    if (pendingGoal) {
+      rec.goals.push({ id: uid(), text: pendingGoal, done: false });
+      goalInput.value = "";
+    }
+    rec.summary = summary;
+    rec.updatedAt = Date.now();
+    if (rec.goals.length === 0 && !rec.summary) delete state.records.weekly[recordWeekKey];
     saveState(); renderWeeklyRecordSection(); showToast("週次記録を保存しました ✓");
   };
   window.copyWeeklySummary = function() { copyToClipboard(document.getElementById("weeklyRecordSummary").value.trim(), "週のまとめをコピーしました 📋"); };
   window.copyWeeklyForAI = function() {
-    const { label } = getWeekRangeLabel(recordWeekKey), goal = document.getElementById("weeklyRecordGoal").value.trim(), summary = document.getElementById("weeklyRecordSummary").value.trim();
-    if (!goal && !summary) { showToast("コピーする内容が入力されていません"); return; }
-    copyToClipboard(`【週次振り返り：${label}】\n\n■ 週の目標\n${goal || "（未入力）"}\n\n■ 週のまとめ\n${summary || "（未入力）"}`, "目標と週のまとめをコピーしました 🤖");
+    const { label } = getWeekRangeLabel(recordWeekKey);
+    const rec = getPeriodRec("weekly");
+    const summary = document.getElementById("weeklyRecordSummary").value.trim();
+    if (rec.goals.length === 0 && !summary) { showToast("コピーする内容が入力されていません"); return; }
+    copyToClipboard(`【週次振り返り：${label}】\n\n■ 週の目標\n${formatGoalsForCopy(rec.goals)}\n\n■ 週のまとめ\n${summary || "（未入力）"}`, "目標と週のまとめをコピーしました 🤖");
   };
 
   function renderMonthlyRecordSection() {
-    const area = document.getElementById("monthlyRecordArea"), rec = state.records.monthly[recordMonthKey] || {};
+    const area = document.getElementById("monthlyRecordArea");
+    const rec = getPeriodRec("monthly");
     const [y, m] = recordMonthKey.split("-").map(Number), lastDay = new Date(y, m, 0).getDate();
     const stats = getDailyStatsInRange(`${recordMonthKey}-01`, `${recordMonthKey}-${String(lastDay).padStart(2, "0")}`);
     area.innerHTML = `
@@ -1710,27 +2364,44 @@ html
           <button class="mini-btn" onclick="shiftRecordMonth(1)">翌月 ▶</button>
         </div>
         ${stats.count > 0 ? `<div class="record-summary-pill">📊 この月の日次記録：${stats.count}日分（平均 ${stats.avg}点）</div>` : ""}
-        <div><label class="field-label">🎯 月の目標</label><textarea id="monthlyRecordGoal" placeholder="今月達成したい目標やマイルストーンとの連動を入力">${escapeHtml(rec.goal || "")}</textarea></div>
+        <div>
+          <label class="field-label">🎯 月の目標（チェックボックス）</label>
+          <div id="monthlyGoalsList">${buildGoalCheckListHtml(rec.goals, "monthly")}</div>
+          <div class="input-row" style="margin-bottom:0;">
+            <input type="text" id="newMonthlyGoalText" placeholder="月の目標を追加（例：試作品をリリースする）" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault(); addPeriodGoal('monthly');}" />
+            <button type="button" class="btn-small" onclick="addPeriodGoal('monthly')">追加</button>
+          </div>
+        </div>
         <div>
           <div class="record-field-header"><label class="field-label" style="margin:0;">📝 月のまとめ（振り返り）</label><div class="mini-btns"><button type="button" class="mini-btn primary" onclick="copyMonthlySummary()">📋 まとめをコピー</button><button type="button" class="mini-btn" onclick="copyMonthlyForAI()">🤖 目標も一緒にコピー</button></div></div>
           <textarea id="monthlyRecordSummary" style="min-height:110px;" placeholder="今月の成果・反省・来月へ活かしたいことを書いて、コピーしてAIにフィードバックをもらえます">${escapeHtml(rec.summary || "")}</textarea>
         </div>
-        <div class="record-footer-row"><span class="record-status">${state.records.monthly[recordMonthKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveMonthlyRecord()">保存する</button></div>
+        <div class="record-footer-row"><span class="record-status" id="monthlyRecordStatus">${state.records.monthly[recordMonthKey] ? "✓ 保存済み" : "未保存"}</span><button class="btn-small" onclick="saveMonthlyRecord()">保存する</button></div>
       </div>`;
   }
   window.selectRecordMonth = function(monthKey) { recordMonthKey = monthKey; renderMonthlyRecordSection(); };
   window.shiftRecordMonth = function(delta) { const [y, m] = recordMonthKey.split("-").map(Number); recordMonthKey = formatMonthKey(new Date(y, m - 1 + delta, 1)); renderMonthlyRecordSection(); };
   window.saveMonthlyRecord = function() {
-    const goal = document.getElementById("monthlyRecordGoal").value.trim(), summary = document.getElementById("monthlyRecordSummary").value.trim();
-    if (!goal && !summary) delete state.records.monthly[recordMonthKey];
-    else state.records.monthly[recordMonthKey] = { goal, summary, updatedAt: Date.now() };
+    const goalInput = document.getElementById("newMonthlyGoalText");
+    const pendingGoal = goalInput ? goalInput.value.trim() : "";
+    const summary = document.getElementById("monthlyRecordSummary").value.trim();
+    const rec = ensurePeriodRec("monthly");
+    if (pendingGoal) {
+      rec.goals.push({ id: uid(), text: pendingGoal, done: false });
+      goalInput.value = "";
+    }
+    rec.summary = summary;
+    rec.updatedAt = Date.now();
+    if (rec.goals.length === 0 && !rec.summary) delete state.records.monthly[recordMonthKey];
     saveState(); renderMonthlyRecordSection(); showToast("月次記録を保存しました ✓");
   };
   window.copyMonthlySummary = function() { copyToClipboard(document.getElementById("monthlyRecordSummary").value.trim(), "月のまとめをコピーしました 📋"); };
   window.copyMonthlyForAI = function() {
-    const [y, m] = recordMonthKey.split("-").map(Number), goal = document.getElementById("monthlyRecordGoal").value.trim(), summary = document.getElementById("monthlyRecordSummary").value.trim();
-    if (!goal && !summary) { showToast("コピーする内容が入力されていません"); return; }
-    copyToClipboard(`【月次振り返り：${y}年${m}月】\n\n■ 月の目標\n${goal || "（未入力）"}\n\n■ 月のまとめ\n${summary || "（未入力）"}`, "目標と月のまとめをコピーしました 🤖");
+    const [y, m] = recordMonthKey.split("-").map(Number);
+    const rec = getPeriodRec("monthly");
+    const summary = document.getElementById("monthlyRecordSummary").value.trim();
+    if (rec.goals.length === 0 && !summary) { showToast("コピーする内容が入力されていません"); return; }
+    copyToClipboard(`【月次振り返り：${y}年${m}月】\n\n■ 月の目標\n${formatGoalsForCopy(rec.goals)}\n\n■ 月のまとめ\n${summary || "（未入力）"}`, "目標と月のまとめをコピーしました 🤖");
   };
   function renderRecords() { renderDailyRecordSection(); renderWeeklyRecordSection(); renderMonthlyRecordSection(); }
 
