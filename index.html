@@ -135,22 +135,36 @@ html
     .welcome-illustration { flex-shrink: 0; width: 210px; height: 132px; display: flex; align-items: center; justify-content: center; }
     @media (max-width: 640px) { .welcome-banner { padding: 18px; } .welcome-illustration { display: none; } }
 
-    /* TODAY'S FOCUS */
+    /* TODAY'S FOCUS & 2カラム横並び行 */
     .focus-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .focus-section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--muted); }
     .focus-section-hint { font-size: 11px; color: var(--muted); }
     .home-focus-grid { display: flex; flex-direction: column; gap: 22px; }
-    .focus-panel-card { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .home-dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 700px) { .home-dual-row { grid-template-columns: 1fr; } }
+    .focus-panel-card { width: 100%; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
     .focus-panel-card.pink-top { border-top: 3.5px solid var(--primary); }
     .focus-panel-card.sage-top { border-top: 3.5px solid var(--sage); }
-    .panel-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-    .panel-title-group { display: flex; align-items: center; gap: 12px; }
+    .focus-panel-card.mint-top { border-top: 3.5px solid #5ac89d; }
+    .focus-panel-card.teal-top { border-top: 3.5px solid var(--teal); }
+    .focus-panel-card.flipping { animation: cardFlipIn 0.28s ease; }
+    .panel-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .panel-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .panel-icon-badge { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .panel-icon-badge.pink { background: #fff0f3; color: var(--primary); }
     .panel-icon-badge.sage { background: #eef4eb; color: var(--sage); }
+    .panel-icon-badge.mint { background: #eafaf3; color: #1f7a58; }
+    .panel-icon-badge.teal { background: #e8f5f1; color: var(--teal); }
     .panel-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
-    .panel-heading { font-size: 17px; font-weight: 800; color: var(--text); margin-top: 1px; }
+    .panel-heading { font-size: 16.5px; font-weight: 800; color: var(--text); margin-top: 1px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .panel-count-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 11.5px; font-weight: 700; color: #4b5563; white-space: nowrap; }
+
+    /* HOME ○○の時にすること（コンパクト表示） */
+    .home-situations-list { display: flex; flex-direction: column; gap: 10px; }
+    .home-sit-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+    .home-sit-title { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .home-sit-items { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .home-sit-item { font-size: 12.5px; color: #374151; line-height: 1.45; word-break: break-word; }
 
     /* タスク・お掃除・カスタム予定カード */
     .home-task-area { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
@@ -264,7 +278,7 @@ html
     .input-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
     input:focus, textarea:focus, select:focus { outline: none; border-color: #97e3c4; box-shadow: 0 0 0 3px rgba(151, 227, 196, 0.35); }
-    .input-row input[type="text"] { flex: 1; min-width: 180px; width: auto; }
+    .input-row input[type="text"] { flex: 1; min-width: 140px; width: auto; }
     textarea { resize: vertical; min-height: 64px; }
     .btn-small { padding: 10px 18px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-small:hover { background: var(--primary-hover); }
@@ -280,24 +294,24 @@ html
     .situation-add-row input { min-width: 0; flex: 1; padding: 8px 10px; font-size: 13px; }
 
     /* 買い物リスト & 裏面やることリスト */
-    .btn-flip-side { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #82d7b6; background: #e9f8f1; font-size: 12.5px; font-weight: 700; font-family: inherit; color: #165941; cursor: pointer; transition: background 0.16s, border-color 0.16s; white-space: nowrap; }
+    .btn-flip-side { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid #82d7b6; background: #e9f8f1; font-size: 12px; font-weight: 700; font-family: inherit; color: #165941; cursor: pointer; transition: background 0.16s, border-color 0.16s; white-space: nowrap; }
     .btn-flip-side:hover { background: #d4f3e5; }
     .btn-flip-side.is-back { background: #fff0f3; border-color: #fecdd3; color: #be123c; }
     .btn-flip-side.is-back:hover { background: #ffe4e9; }
-    .side-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
+    .side-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
     .side-pill.back { background: #e6f7f0; color: #1f6f54; }
-    .shopping-group { margin-bottom: 16px; }
+    .shopping-group { margin-bottom: 14px; }
     .shopping-group:last-child { margin-bottom: 0; }
     .shopping-group-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .shopping-group-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+    .shopping-group-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 8px; }
     .shopping-group-badge.daily { background: #fff0f3; color: #c8143e; }
     .shopping-group-badge.someday { background: #e9f8f1; color: #1f6f54; }
     .shopping-group-count { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .shopping-item { transition: opacity 0.18s ease, transform 0.18s ease; }
+    .shopping-item { transition: opacity 0.18s ease, transform 0.18s ease; padding: 10px 12px; }
     .shopping-item.removing { opacity: 0; transform: translateX(10px); text-decoration: line-through; }
     .shopping-check-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
-    .shopping-checkbox { width: 19px; height: 19px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
-    .shopping-empty { padding: 12px 14px; border: 1px dashed var(--border); border-radius: 12px; font-size: 13px; color: var(--muted); text-align: center; background: var(--surface-subtle); }
+    .shopping-checkbox { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .shopping-empty { padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; font-size: 12.5px; color: var(--muted); text-align: center; background: var(--surface-subtle); }
 
     /* 試着室 */
     .vibe-table-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; }
@@ -454,6 +468,7 @@ html
           <span class="focus-section-hint">1つずつ完了＆タップで編集</span>
         </div>
         <div class="home-focus-grid">
+          <!-- 今日のタスク -->
           <div class="focus-panel-card pink-top">
             <div class="panel-card-head">
               <div class="panel-title-group">
@@ -465,6 +480,69 @@ html
             <div class="home-task-area" id="homeTaskArea" style="flex:1;"></div>
           </div>
 
+          <!-- 今日のタスクの下：一列に二つの枠（横並び） -->
+          <div class="home-dual-row">
+            <!-- 左枠：〇〇の時にすること -->
+            <div class="focus-panel-card mint-top">
+              <div class="panel-card-head">
+                <div class="panel-title-group">
+                  <div class="panel-icon-badge mint">⚡</div>
+                  <div><div class="panel-eyebrow">SITUATIONS</div><div class="panel-heading">〇〇の時にすること</div></div>
+                </div>
+                <button type="button" class="btn-edit-open" onclick="openSituationsFromHome()">✎ 編集</button>
+              </div>
+              <div id="homeSituationsArea" class="home-situations-list" style="flex:1;"></div>
+            </div>
+
+            <!-- 右枠：やること・買うものリスト（表裏切り替え） -->
+            <div class="focus-panel-card teal-top" id="homeShoppingFlipPanel">
+              <div id="homeShoppingFrontView">
+                <div class="panel-card-head">
+                  <div class="panel-title-group">
+                    <div class="panel-icon-badge teal">🛒</div>
+                    <div>
+                      <div class="panel-eyebrow">SHOPPING &amp; TODO</div>
+                      <div class="panel-heading">買い物リスト <span class="side-pill">表面</span></div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-flip-side" onclick="flipShoppingSide()">↻ 裏面：やること</button>
+                </div>
+                <div class="input-row" style="margin-bottom:12px;">
+                  <select id="homeNewShoppingCategory" style="width:auto; flex-shrink:0; padding:8px 10px; font-size:13px;">
+                    <option value="daily">日常</option>
+                    <option value="someday">いつか</option>
+                  </select>
+                  <input type="text" id="homeNewShoppingText" placeholder="買うものを入力..." style="padding:8px 10px; font-size:13px;" />
+                  <button type="button" class="btn-small" id="homeAddShoppingBtn" style="padding:8px 14px; font-size:13px;">追加</button>
+                </div>
+                <div id="homeShoppingListArea"></div>
+              </div>
+
+              <div id="homeTodoBackView" style="display:none;">
+                <div class="panel-card-head">
+                  <div class="panel-title-group">
+                    <div class="panel-icon-badge teal">✅</div>
+                    <div>
+                      <div class="panel-eyebrow">SHOPPING &amp; TODO</div>
+                      <div class="panel-heading">やることリスト <span class="side-pill back">裏面</span></div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-flip-side is-back" onclick="flipShoppingSide()">↻ 表面：買うもの</button>
+                </div>
+                <div class="input-row" style="margin-bottom:12px;">
+                  <select id="homeNewTodoCategory" style="width:auto; flex-shrink:0; padding:8px 10px; font-size:13px;">
+                    <option value="now">今</option>
+                    <option value="someday">いつか</option>
+                  </select>
+                  <input type="text" id="homeNewTodoText" placeholder="やることを入力..." style="padding:8px 10px; font-size:13px;" />
+                  <button type="button" class="btn-small" id="homeAddTodoBtn" style="background:var(--teal); padding:8px 14px; font-size:13px;">追加</button>
+                </div>
+                <div id="homeTodoListArea"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MILESTONE -->
           <div class="focus-panel-card sage-top">
             <div class="panel-card-head">
               <div class="panel-title-group">
@@ -631,7 +709,6 @@ html
               <div class="section-heading">👗 試着室</div>
             </div>
             <p class="section-sub">曜日ごとの服の雰囲気と、手持ちの服を種類別に一覧管理できます。</p>
-
             <div class="vibe-table-card">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:12.5px; font-weight:800; color:var(--text);">📅 曜日ごとの服の雰囲気</span>
@@ -639,7 +716,6 @@ html
               </div>
               <div class="vibe-week-grid" id="fittingVibeGrid"></div>
             </div>
-
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
               <span style="font-size:14px; font-weight:800;">👚 手持ちの服リスト</span>
               <div style="display:flex; gap:6px; align-items:center;">
@@ -647,15 +723,12 @@ html
                 <button type="button" class="mini-btn" id="addClothesCategoryBtn">＋ 種類を追加</button>
               </div>
             </div>
-
             <div class="template-pills" id="clothesCategoryPills" style="margin-bottom:12px;"></div>
-
             <div class="input-row">
               <select id="newClothesCategorySelect" style="width:auto; min-width:130px; flex-shrink:0;"></select>
               <input type="text" id="newClothesName" placeholder="手持ちの服を入力（例：白のリブニット）" />
               <button class="btn-small" id="addClothesBtn">追加</button>
             </div>
-
             <div id="clothesListArea"></div>
           </div>
         </div>
@@ -1143,6 +1216,13 @@ html
     window.switchTab("records");
     activateSubTab("records-daily");
   };
+  window.openSituationsFromHome = function() {
+    isEditingSituations = true;
+    editingSituationId = null;
+    window.switchTab("schedule");
+    activateSubTab("schedule-situations");
+    renderSituations();
+  };
   window.openCalendarAtDate = function(dateKey) {
     if (dateKey) {
       selectedDateKey = dateKey;
@@ -1305,15 +1385,11 @@ html
     return state.customDayPlans[dateKey];
   }
 
-  window.toggleHomeCustomEditor = function() {
-    isEditingHomeCustom = !isEditingHomeCustom;
-    renderHomeTasks();
-  };
+  window.toggleHomeCustomEditor = function() { isEditingHomeCustom = !isEditingHomeCustom; renderHomeTasks(); };
   window.setCustomDayStartTime = function(dateKey, timeVal) {
     const plan = ensureCustomDayPlan(dateKey);
     plan.startTime = timeVal || "";
-    saveState();
-    renderCurrentTab();
+    saveState(); renderCurrentTab();
     showToast(plan.startTime ? `開始時間を ${plan.startTime} に設定しました ✓` : "開始時間をクリアしました");
   };
   window.addCustomDayTask = function(dateKey, inputId) {
@@ -1324,8 +1400,7 @@ html
     const plan = ensureCustomDayPlan(dateKey);
     plan.tasks.push({ id: uid(), text });
     input.value = "";
-    saveState();
-    renderCurrentTab();
+    saveState(); renderCurrentTab();
   };
   window.updateCustomDayTaskText = function(dateKey, index, val) {
     const plan = ensureCustomDayPlan(dateKey);
@@ -1333,29 +1408,24 @@ html
     const trimmed = val.trim();
     if (!trimmed) { renderCurrentTab(); return; }
     plan.tasks[index].text = trimmed;
-    saveState();
-    renderCurrentTab();
+    saveState(); renderCurrentTab();
   };
   window.moveCustomDayTask = function(dateKey, index, dir) {
     const plan = ensureCustomDayPlan(dateKey);
     const target = index + dir;
     if (target < 0 || target >= plan.tasks.length) return;
     [plan.tasks[index], plan.tasks[target]] = [plan.tasks[target], plan.tasks[index]];
-    saveState();
-    renderCurrentTab();
+    saveState(); renderCurrentTab();
   };
   window.deleteCustomDayTask = function(dateKey, index) {
     const plan = ensureCustomDayPlan(dateKey);
     plan.tasks.splice(index, 1);
-    saveState();
-    renderCurrentTab();
+    saveState(); renderCurrentTab();
   };
   window.resetCustomDayPlanToDefault = function(dateKey) {
     if (!confirm("この日のカスタム内容をテンプレートの初期ひな形に戻しますか？")) return;
     if (state.customDayPlans) delete state.customDayPlans[dateKey];
-    saveState();
-    renderCurrentTab();
-    showToast("初期ひな形に戻しました");
+    saveState(); renderCurrentTab(); showToast("初期ひな形に戻しました");
   };
 
   function buildCustomDayEditorHtml(dateKey, startTime, tasks, doneIds, inputId, isHome) {
@@ -1446,9 +1516,7 @@ html
     }
     return `
       <div class="week-strip-wrap">
-        <div class="week-strip-title">
-          <span>今週のカレンダー（月〜日）</span>
-        </div>
+        <div class="week-strip-title"><span>今週のカレンダー（月〜日）</span></div>
         <div class="week-strip-grid">${cells}</div>
       </div>`;
   }
@@ -1554,6 +1622,24 @@ html
     saveState();
     renderHomeTasks();
   };
+
+  // HOME: ○○の時にすること（コンパクト閲覧表示）
+  function renderHomeSituations() {
+    const area = document.getElementById("homeSituationsArea");
+    if (!area) return;
+    const cards = state.situationCards || [];
+    if (cards.length === 0) {
+      area.innerHTML = `<div class="shopping-empty">まだカードがありません。「✎ 編集」から追加できます。</div>`;
+      return;
+    }
+    area.innerHTML = cards.map(card => `
+      <div class="home-sit-card">
+        <div class="home-sit-title">📌 ${escapeHtml(card.title)}</div>
+        ${card.items.length === 0
+          ? `<div style="font-size:12px; color:var(--muted);">登録なし</div>`
+          : `<ul class="home-sit-items">${card.items.map(it => `<li class="home-sit-item">・${escapeHtml(it.text)}</li>`).join("")}</ul>`}
+      </div>`).join("");
+  }
 
   // MILESTONE 段階ヘルパー
   function getCurrentMilestoneInfo(div) {
@@ -1699,7 +1785,14 @@ html
         }).join("")}
       </div>`;
   }
-  function renderHome() { renderStarCountdown(); renderWelcomeBanner(); renderHomeTasks(); renderHomeMilestones(); }
+  function renderHome() {
+    renderStarCountdown();
+    renderWelcomeBanner();
+    renderHomeTasks();
+    renderHomeSituations();
+    renderShoppingAndTodo();
+    renderHomeMilestones();
+  }
 
   // 事業部タブ
   function renderDivisions() {
@@ -2184,28 +2277,41 @@ html
   document.getElementById("addCleaningBtn").addEventListener("click", addNewCleaningTask);
   document.getElementById("newCleaningText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewCleaningTask(); });
 
-  // 会社管理：買い物リスト ⇄ 裏面：やることリスト
+  // HOME & 会社管理 共通：買い物リスト ⇄ 裏面：やることリスト
   window.flipShoppingSide = function() {
-    const panel = document.getElementById("shoppingFlipPanel");
     shoppingSide = shoppingSide === "shopping" ? "todo" : "shopping";
-    panel.classList.remove("flipping");
-    void panel.offsetWidth;
-    panel.classList.add("flipping");
+    ["shoppingFlipPanel", "homeShoppingFlipPanel"].forEach(pid => {
+      const panel = document.getElementById(pid);
+      if (!panel) return;
+      panel.classList.remove("flipping");
+      void panel.offsetWidth;
+      panel.classList.add("flipping");
+    });
     renderShoppingAndTodo();
   };
   function renderShoppingAndTodo() {
-    const panel = document.getElementById("shoppingFlipPanel");
-    const front = document.getElementById("shoppingFrontView");
-    const back = document.getElementById("todoBackView");
-    if (shoppingSide === "todo") {
-      panel.classList.add("is-todo-back"); front.style.display = "none"; back.style.display = "block";
-    } else {
-      panel.classList.remove("is-todo-back"); front.style.display = "block"; back.style.display = "none";
+    const isTodo = shoppingSide === "todo";
+    const cPanel = document.getElementById("shoppingFlipPanel");
+    const cFront = document.getElementById("shoppingFrontView");
+    const cBack = document.getElementById("todoBackView");
+    if (cPanel && cFront && cBack) {
+      cPanel.classList.toggle("is-todo-back", isTodo);
+      cFront.style.display = isTodo ? "none" : "block";
+      cBack.style.display = isTodo ? "block" : "none";
+    }
+    const hPanel = document.getElementById("homeShoppingFlipPanel");
+    const hFront = document.getElementById("homeShoppingFrontView");
+    const hBack = document.getElementById("homeTodoBackView");
+    if (hPanel && hFront && hBack) {
+      hPanel.classList.toggle("teal-top", !isTodo);
+      hPanel.classList.toggle("pink-top", isTodo);
+      hFront.style.display = isTodo ? "none" : "block";
+      hBack.style.display = isTodo ? "block" : "none";
     }
     renderShoppingList();
     renderTodoList();
   }
-  function renderShoppingSection(title, badgeClass, icon, targetCategory) {
+  function renderShoppingSection(title, badgeClass, icon, targetCategory, prefix) {
     const items = (state.shoppingList || []).filter(item => item.category === targetCategory);
     const moveLabel = targetCategory === "daily" ? "→ いつか" : "→ 日常", nextCategory = targetCategory === "daily" ? "someday" : "daily";
     return `
@@ -2216,7 +2322,7 @@ html
             ${items.map(item => {
               const isRemoving = removingShoppingIds.has(item.id);
               return `
-                <li class="item-card shopping-item ${isRemoving ? "removing" : ""}" id="shoppingItem_${item.id}">
+                <li class="item-card shopping-item ${isRemoving ? "removing" : ""}" id="${prefix}ShoppingItem_${item.id}">
                   <label class="shopping-check-label">
                     <input type="checkbox" class="shopping-checkbox" ${isRemoving ? "checked disabled" : ""} onchange="completeShoppingItem('${item.id}')" />
                     <span class="item-text">${escapeHtml(item.text)}</span>
@@ -2228,11 +2334,15 @@ html
       </div>`;
   }
   function renderShoppingList() {
-    const area = document.getElementById("shoppingListArea");
-    if (area) area.innerHTML = renderShoppingSection("日常", "daily", "📌", "daily") + renderShoppingSection("いつか", "someday", "🌱", "someday");
+    const cArea = document.getElementById("shoppingListArea");
+    if (cArea) cArea.innerHTML = renderShoppingSection("日常", "daily", "📌", "daily", "comp") + renderShoppingSection("いつか", "someday", "🌱", "someday", "comp");
+    const hArea = document.getElementById("homeShoppingListArea");
+    if (hArea) hArea.innerHTML = renderShoppingSection("日常", "daily", "📌", "daily", "home") + renderShoppingSection("いつか", "someday", "🌱", "someday", "home");
   }
-  function addNewShoppingItem() {
-    const input = document.getElementById("newShoppingText"), categoryEl = document.getElementById("newShoppingCategory"), text = input.value.trim();
+  function addShoppingItemFrom(inputId, catId) {
+    const input = document.getElementById(inputId), categoryEl = document.getElementById(catId);
+    if (!input || !categoryEl) return;
+    const text = input.value.trim();
     if (!text) return;
     if (!Array.isArray(state.shoppingList)) state.shoppingList = [];
     state.shoppingList.push({ id: uid(), text, category: categoryEl.value === "someday" ? "someday" : "daily" });
@@ -2241,8 +2351,10 @@ html
   window.completeShoppingItem = function(id) {
     if (removingShoppingIds.has(id)) return;
     removingShoppingIds.add(id);
-    const row = document.getElementById(`shoppingItem_${id}`);
-    if (row) row.classList.add("removing");
+    ["comp", "home"].forEach(prefix => {
+      const row = document.getElementById(`${prefix}ShoppingItem_${id}`);
+      if (row) row.classList.add("removing");
+    });
     const target = (state.shoppingList || []).find(item => item.id === id);
     setTimeout(() => {
       removingShoppingIds.delete(id);
@@ -2257,10 +2369,12 @@ html
     target.category = nextCategory === "someday" ? "someday" : "daily";
     saveState(); renderShoppingList(); showToast(target.category === "daily" ? "「日常」へ移動しました" : "「いつか」へ移動しました");
   };
-  document.getElementById("addShoppingBtn").addEventListener("click", addNewShoppingItem);
-  document.getElementById("newShoppingText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewShoppingItem(); });
+  document.getElementById("addShoppingBtn").addEventListener("click", () => addShoppingItemFrom("newShoppingText", "newShoppingCategory"));
+  document.getElementById("newShoppingText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addShoppingItemFrom("newShoppingText", "newShoppingCategory"); });
+  document.getElementById("homeAddShoppingBtn").addEventListener("click", () => addShoppingItemFrom("homeNewShoppingText", "homeNewShoppingCategory"));
+  document.getElementById("homeNewShoppingText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addShoppingItemFrom("homeNewShoppingText", "homeNewShoppingCategory"); });
 
-  function renderTodoSection(title, badgeClass, icon, targetCategory) {
+  function renderTodoSection(title, badgeClass, icon, targetCategory, prefix) {
     const items = (state.todoList || []).filter(item => item.category === targetCategory);
     const moveLabel = targetCategory === "now" ? "→ いつか" : "→ 今", nextCategory = targetCategory === "now" ? "someday" : "now";
     return `
@@ -2271,7 +2385,7 @@ html
             ${items.map(item => {
               const isRemoving = removingTodoIds.has(item.id);
               return `
-                <li class="item-card shopping-item ${isRemoving ? "removing" : ""}" id="todoItem_${item.id}">
+                <li class="item-card shopping-item ${isRemoving ? "removing" : ""}" id="${prefix}TodoItem_${item.id}">
                   <label class="shopping-check-label">
                     <input type="checkbox" class="shopping-checkbox" ${isRemoving ? "checked disabled" : ""} onchange="completeTodoItem('${item.id}')" />
                     <span class="item-text">${escapeHtml(item.text)}</span>
@@ -2283,11 +2397,15 @@ html
       </div>`;
   }
   function renderTodoList() {
-    const area = document.getElementById("todoListArea");
-    if (area) area.innerHTML = renderTodoSection("今", "daily", "🔥", "now") + renderTodoSection("いつか", "someday", "🌱", "someday");
+    const cArea = document.getElementById("todoListArea");
+    if (cArea) cArea.innerHTML = renderTodoSection("今", "daily", "🔥", "now", "comp") + renderTodoSection("いつか", "someday", "🌱", "someday", "comp");
+    const hArea = document.getElementById("homeTodoListArea");
+    if (hArea) hArea.innerHTML = renderTodoSection("今", "daily", "🔥", "now", "home") + renderTodoSection("いつか", "someday", "🌱", "someday", "home");
   }
-  function addNewTodoItem() {
-    const input = document.getElementById("newTodoText"), categoryEl = document.getElementById("newTodoCategory"), text = input.value.trim();
+  function addTodoItemFrom(inputId, catId) {
+    const input = document.getElementById(inputId), categoryEl = document.getElementById(catId);
+    if (!input || !categoryEl) return;
+    const text = input.value.trim();
     if (!text) return;
     if (!Array.isArray(state.todoList)) state.todoList = [];
     state.todoList.push({ id: uid(), text, category: categoryEl.value === "someday" ? "someday" : "now" });
@@ -2296,8 +2414,10 @@ html
   window.completeTodoItem = function(id) {
     if (removingTodoIds.has(id)) return;
     removingTodoIds.add(id);
-    const row = document.getElementById(`todoItem_${id}`);
-    if (row) row.classList.add("removing");
+    ["comp", "home"].forEach(prefix => {
+      const row = document.getElementById(`${prefix}TodoItem_${id}`);
+      if (row) row.classList.add("removing");
+    });
     const target = (state.todoList || []).find(item => item.id === id);
     setTimeout(() => {
       removingTodoIds.delete(id);
@@ -2312,8 +2432,10 @@ html
     target.category = nextCategory === "someday" ? "someday" : "now";
     saveState(); renderTodoList(); showToast(target.category === "now" ? "「今」へ移動しました" : "「いつか」へ移動しました");
   };
-  document.getElementById("addTodoBtn").addEventListener("click", addNewTodoItem);
-  document.getElementById("newTodoText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewTodoItem(); });
+  document.getElementById("addTodoBtn").addEventListener("click", () => addTodoItemFrom("newTodoText", "newTodoCategory"));
+  document.getElementById("newTodoText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addTodoItemFrom("newTodoText", "newTodoCategory"); });
+  document.getElementById("homeAddTodoBtn").addEventListener("click", () => addTodoItemFrom("homeNewTodoText", "homeNewTodoCategory"));
+  document.getElementById("homeNewTodoText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addTodoItemFrom("homeNewTodoText", "homeNewTodoCategory"); });
 
   // 会社管理：試着室
   function renderFittingRoom() {
@@ -2334,11 +2456,11 @@ html
     const pillsEl = document.getElementById("clothesCategoryPills");
     const totalCount = (fr.items || []).length;
     pillsEl.innerHTML = `
-      <button type="button" class="pill ${selectedClothesFilter === "ALL" ? "active" : ""}" style="${selectedClothesFilter === "ALL" ? "background:var(--teal);" : ""}" onclick="selectClothesFilter('ALL')">すべて (${totalCount})</button>
-      ${categories.map(cat => {
+      <button type="button" class="pill ${selectedClothesFilter === "ALL" ? "active" : ""}" style="${selectedClothesFilter === "ALL" ? "background:var(--teal);" : ""}" onclick="selectClothesFilterByIndex(-1)">すべて (${totalCount})</button>
+      ${categories.map((cat, idx) => {
         const cnt = (fr.items || []).filter(it => it.category === cat).length;
         const active = selectedClothesFilter === cat;
-        return `<button type="button" class="pill ${active ? "active" : ""}" style="${active ? "background:var(--teal);" : ""}" onclick="selectClothesFilter('${escapeHtml(cat)}')">${escapeHtml(cat)} (${cnt})</button>`;
+        return `<button type="button" class="pill ${active ? "active" : ""}" style="${active ? "background:var(--teal);" : ""}" onclick="selectClothesFilterByIndex(${idx})">${escapeHtml(cat)} (${cnt})</button>`;
       }).join("")}`;
 
     const selectEl = document.getElementById("newClothesCategorySelect");
@@ -2354,13 +2476,14 @@ html
       return;
     }
     area.innerHTML = targetCategories.map(cat => {
+      const catIdx = categories.indexOf(cat);
       const catItems = (fr.items || []).filter(it => it.category === cat);
       if (selectedClothesFilter === "ALL" && catItems.length === 0) return "";
       return `
         <div class="clothes-group">
           <div class="clothes-group-header">
             <span class="clothes-group-title">🏷️ ${escapeHtml(cat)} <span style="font-size:12px; color:var(--muted); font-weight:600;">(${catItems.length})</span></span>
-            ${categories.length > 1 ? `<button type="button" class="mini-btn danger" style="padding:3px 8px; font-size:11px;" onclick="deleteClothesCategory('${escapeHtml(cat)}')">種類を削除</button>` : ""}
+            ${categories.length > 1 ? `<button type="button" class="mini-btn danger" style="padding:3px 8px; font-size:11px;" onclick="deleteClothesCategoryByIndex(${catIdx})">種類を削除</button>` : ""}
           </div>
           ${catItems.length === 0
             ? `<div class="shopping-empty">「${escapeHtml(cat)}」に登録されている服はありません</div>`
@@ -2386,7 +2509,10 @@ html
     state.fittingRoom.weekdayVibes[dow] = val.trim();
     saveState(); showToast(`${WEEKDAYS[dow]}曜日の雰囲気を保存しました ✓`);
   };
-  window.selectClothesFilter = function(cat) { selectedClothesFilter = cat; renderFittingRoom(); };
+  window.selectClothesFilterByIndex = function(idx) {
+    selectedClothesFilter = idx === -1 ? "ALL" : (state.fittingRoom.categories[idx] || "ALL");
+    renderFittingRoom();
+  };
   window.changeClothesCategory = function(itemId, nextCat) {
     const item = state.fittingRoom.items.find(it => it.id === itemId);
     if (!item) return;
@@ -2396,11 +2522,13 @@ html
     state.fittingRoom.items = state.fittingRoom.items.filter(it => it.id !== itemId);
     saveState(); renderFittingRoom();
   };
-  window.deleteClothesCategory = function(cat) {
+  window.deleteClothesCategoryByIndex = function(catIdx) {
+    const cat = state.fittingRoom.categories[catIdx];
+    if (!cat) return;
     if (state.fittingRoom.categories.length <= 1) { alert("種類は最低1つ必要です。"); return; }
     const count = state.fittingRoom.items.filter(it => it.category === cat).length;
     if (count > 0 && !confirm(`「${cat}」には ${count} 着の服が登録されています。削除して別の種類へ移動しますか？`)) return;
-    state.fittingRoom.categories = state.fittingRoom.categories.filter(c => c !== cat);
+    state.fittingRoom.categories.splice(catIdx, 1);
     const fallback = state.fittingRoom.categories[0];
     state.fittingRoom.items.forEach(it => { if (it.category === cat) it.category = fallback; });
     if (selectedClothesFilter === cat) selectedClothesFilter = "ALL";
