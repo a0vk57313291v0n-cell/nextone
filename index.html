@@ -145,56 +145,26 @@ html
     .panel-icon-badge.teal { background: #e8f5f1; color: var(--teal); }
     .panel-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
     .panel-heading { font-size: 16.5px; font-weight: 800; color: var(--text); margin-top: 1px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .panel-count-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 11.5px; font-weight: 700; color: #4b5563; white-space: nowrap; }
 
-    /* HOME ○○の時にすること */
-    .home-situations-list { display: flex; flex-direction: column; gap: 10px; }
-    .home-sit-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
-    .home-sit-title { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
-    .home-sit-items { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .home-sit-item { font-size: 12.5px; color: #374151; line-height: 1.45; word-break: break-word; }
-
-    /* Googleカレンダー風タイムライン（カスタム予定） */
-    .gcal-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-    .gcal-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: #fdf7fa; border: 1px solid #fbcfe8; border-radius: 12px; padding: 9px 12px; }
-    .gcal-hint { font-size: 11.5px; color: #831843; font-weight: 600; }
-    .gcal-scroll-wrap { height: 440px; overflow-y: auto; border: 1px solid var(--border); border-radius: 14px; background: #ffffff; position: relative; user-select: none; -webkit-user-select: none; }
-    .gcal-grid { position: relative; height: 1440px; display: flex; }
-    .gcal-hours-col { width: 50px; flex-shrink: 0; border-right: 1px solid var(--border); background: var(--surface-subtle); position: relative; }
-    .gcal-hour-label { height: 60px; font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: right; padding-right: 6px; padding-top: 2px; border-bottom: 1px solid #f0ece1; }
-    .gcal-events-col { flex: 1; position: relative; min-width: 0; }
-    .gcal-hour-slot { height: 60px; border-bottom: 1px solid #f0ece1; position: relative; cursor: pointer; }
-    .gcal-hour-slot::after { content: ""; position: absolute; left: 0; right: 0; top: 30px; border-bottom: 1px dashed #f5f2ea; pointer-events: none; }
-    .gcal-hour-slot:hover { background: rgba(151, 227, 196, 0.14); }
-    .gcal-now-line { position: absolute; left: 0; right: 0; height: 2px; background: var(--primary); z-index: 6; pointer-events: none; }
-    .gcal-now-dot { position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
-    .gcal-block { position: absolute; border-radius: 9px; padding: 4px 8px 10px; color: #fff; font-size: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.14); border: 1px solid rgba(255,255,255,0.38); overflow: hidden; cursor: grab; z-index: 4; display: flex; flex-direction: column; gap: 2px; transition: box-shadow 0.12s; }
-    .gcal-block:hover { box-shadow: 0 5px 14px rgba(0,0,0,0.2); z-index: 5; }
-    .gcal-block.is-dragging { opacity: 0.92; cursor: grabbing; z-index: 20; box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
-    .gcal-block.is-done { opacity: 0.56; filter: saturate(0.65); }
-    .gcal-block-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
-    .gcal-block-title { font-weight: 800; font-size: 12px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
-    .gcal-block.is-done .gcal-block-title { text-decoration: line-through; }
-    .gcal-block-time { font-size: 10.5px; font-weight: 700; opacity: 0.95; white-space: nowrap; }
-    .gcal-block-memo { font-size: 10.5px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gcal-touch-handle { display: inline-flex; align-items: center; justify-content: center; padding: 1px 4px; border-radius: 5px; background: rgba(255,255,255,0.25); font-size: 10px; font-weight: 800; cursor: grab; touch-action: none; flex-shrink: 0; }
-    .gcal-block-check { width: 14px; height: 14px; accent-color: #fff; cursor: pointer; flex-shrink: 0; }
-    .gcal-resize-handle { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; cursor: ns-resize; touch-action: none; display: flex; align-items: center; justify-content: center; }
-    .gcal-resize-handle::after { content: ""; width: 28px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.65); }
-
-    /* タスク・お掃除カード */
+    /* HOME Googleカレンダー今のタスク */
     .home-task-area { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
     .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .template-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #fff; }
-    .streak-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; }
-    .task-card { width: 100%; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; margin-bottom: 14px; animation: fadeSlideIn 0.3s ease; }
+    .allday-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .task-card { width: 100%; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 12px; animation: fadeSlideIn 0.3s ease; }
+    .task-card.is-live { background: #fff5f7; border: 1.5px solid #fda4af; }
     .task-card.cleaning-theme { background: #f2fbf7; border-color: #bcebd7; }
     @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .task-step-label { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .task-step-label { font-size: 11.5px; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .task-card.cleaning-theme .task-step-label { color: var(--teal); }
-    .task-title { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; line-height: 1.45; margin-bottom: 20px; color: var(--text); word-break: break-word; }
+    .task-title { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; line-height: 1.45; margin-bottom: 10px; color: var(--text); word-break: break-word; }
+    .task-memo-box { background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #374151; line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin-top: 8px; }
+    .today-schedule-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .today-sched-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 13px; }
+    .today-sched-row.is-now { border-color: var(--primary); background: #fff5f7; font-weight: 700; }
+    .today-sched-row.is-past { opacity: 0.52; }
+    .today-sched-time { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; min-width: 88px; }
+    .today-sched-row.is-now .today-sched-time { color: var(--primary); }
     .btn-complete { width: 100%; max-width: 360px; padding: 13px 20px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(244, 30, 78, 0.2); }
-    .btn-complete:hover { background: var(--primary-hover); }
     .btn-complete.cleaning-btn { background: var(--teal); box-shadow: 0 4px 12px rgba(42, 140, 114, 0.2); }
     .btn-complete.cleaning-btn:hover { background: var(--teal-hover); }
     .progress-box { width: 100%; margin-top: auto; }
@@ -202,7 +172,14 @@ html
     .progress-bar-fill { height: 100%; background: #4ab88d; transition: width 0.3s ease; }
     .home-sub-actions { margin-top: 12px; display: flex; gap: 16px; justify-content: flex-start; }
     .btn-text { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
-    .all-done-box { width: 100%; background: #f0fdf6; border: 1px solid #bcebd3; border-radius: 16px; padding: 24px 16px; text-align: center; }
+    .all-done-box { width: 100%; background: #f0fdf6; border: 1px solid #bcebd3; border-radius: 16px; padding: 20px 16px; text-align: center; }
+
+    /* HOME ○○の時にすること */
+    .home-situations-list { display: flex; flex-direction: column; gap: 10px; }
+    .home-sit-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+    .home-sit-title { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .home-sit-items { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .home-sit-item { font-size: 12.5px; color: #374151; line-height: 1.45; word-break: break-word; }
 
     /* 今週1週間（月〜日）日付バー */
     .week-strip-wrap { width: 100%; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
@@ -268,7 +245,7 @@ html
     .mini-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .mini-btn.danger { color: #dc2626; }
     .input-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
     input:focus, textarea:focus, select:focus { outline: none; border-color: #97e3c4; box-shadow: 0 0 0 3px rgba(151, 227, 196, 0.35); }
     .input-row input[type="text"] { flex: 1; min-width: 120px; width: auto; }
     textarea { resize: vertical; min-height: 64px; }
@@ -354,23 +331,35 @@ html
     .goal-check-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
     .goal-checkbox { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
-    /* カレンダー＆🌟シール */
-    .cal-wrapper { max-width: 660px; margin: 0 auto; }
-    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+    /* カレンダー（Googleカレンダー予定の概要表示＋詳細） */
+    .cal-wrapper { max-width: 820px; margin: 0 auto; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 16px; }
     .cal-weekday { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0; font-weight: 700; }
-    .cal-day { position: relative; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; background: var(--surface); color: var(--text); }
+    .cal-day { position: relative; min-height: 78px; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 5px; font-size: 12px; cursor: pointer; background: var(--surface); color: var(--text); text-align: left; overflow: hidden; }
+    .cal-day:hover { background: var(--surface-subtle); }
     .cal-day.selected { border: 2px solid var(--primary); background: #fff5f7; }
-    .cal-day.today { font-weight: 800; }
-    .cal-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
-    .cal-star { position: absolute; top: 3px; right: 4px; font-size: 12px; line-height: 1; pointer-events: none; }
-    @media (max-width: 480px) { .cal-star { top: 2px; right: 2px; font-size: 10px; } }
-    .day-editor { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 20px; }
+    .cal-day.today .cal-day-num { color: var(--primary); font-weight: 900; }
+    .cal-day-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .cal-day-num { font-size: 12px; font-weight: 700; }
+    .cal-star { font-size: 11px; line-height: 1; pointer-events: none; }
+    .cal-ev-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .cal-ev-chip { font-size: 10px; line-height: 1.25; padding: 1.5px 4px; border-radius: 4px; background: #e8f5f1; color: #165941; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-ev-chip.allday { background: #fef3c7; color: #92400e; }
+    .cal-ev-more { font-size: 9.5px; color: var(--muted); font-weight: 700; padding-left: 2px; }
+    @media (max-width: 560px) {
+      .cal-grid { gap: 3px; }
+      .cal-day { min-height: 58px; padding: 3px; border-radius: 8px; }
+      .cal-ev-chip { font-size: 9px; padding: 1px 2px; }
+    }
+    .day-editor { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .day-detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
+    .day-detail-time { font-size: 11.5px; font-weight: 800; color: var(--teal); margin-bottom: 3px; }
+    .day-detail-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .day-detail-meta { font-size: 12px; color: var(--muted); margin-top: 4px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
     .btn-star-toggle { padding: 7px 14px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .btn-star-toggle:hover { background: #fef3c7; }
     .btn-star-toggle.active { background: #fde68a; border-color: #f59e0b; color: #78350f; }
-    .weekday-rules { display: flex; flex-direction: column; gap: 8px; }
-    .rule-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
 
     /* モーダル・トースト */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.45); backdrop-filter: blur(2px); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100; }
@@ -399,7 +388,7 @@ html
     <nav class="sidebar-nav">
       <button class="nav-btn active" data-tab="home">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
-        <span class="nav-text-group"><span class="nav-title">HOME</span><span class="nav-sub">今日のタスクと予定</span></span>
+        <span class="nav-text-group"><span class="nav-title">HOME</span><span class="nav-sub">今のタスクと予定</span></span>
         <span class="nav-active-dot"></span>
       </button>
       <button class="nav-btn" data-tab="divisions">
@@ -409,7 +398,7 @@ html
       </button>
       <button class="nav-btn" data-tab="schedule">
         <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-        <span class="nav-text-group"><span class="nav-title">予定</span><span class="nav-sub">カレンダー・テンプレ・○○の時</span></span>
+        <span class="nav-text-group"><span class="nav-title">予定</span><span class="nav-sub">カレンダー・○○の時</span></span>
         <span class="nav-active-dot"></span>
       </button>
       <button class="nav-btn" data-tab="company">
@@ -465,16 +454,18 @@ html
         <div id="welcomeBannerArea"></div>
         <div class="focus-section-header">
           <span class="focus-section-label">TODAY'S FOCUS</span>
-          <span class="focus-section-hint">1つずつ完了＆ブロック移動・編集</span>
+          <span class="focus-section-hint">Googleカレンダーと自動連動</span>
         </div>
         <div class="home-focus-grid">
           <div class="focus-panel-card pink-top">
             <div class="panel-card-head">
               <div class="panel-title-group">
-                <div class="panel-icon-badge pink"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-                <div><div class="panel-eyebrow">TODAY'S TASK</div><div class="panel-heading">今日のタスク</div></div>
+                <div class="panel-icon-badge pink"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div>
+                <div><div class="panel-eyebrow">NOW &amp; TODAY'S SCHEDULE</div><div class="panel-heading">今のタスク</div></div>
               </div>
-              <span class="panel-count-pill" id="homeTaskCountPill">0 / 0</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" class="mini-btn" onclick="syncGoogleCalendar(true)">↻ 更新</button>
+              </div>
             </div>
             <div class="home-task-area" id="homeTaskArea" style="flex:1;"></div>
           </div>
@@ -550,20 +541,22 @@ html
       <section id="tab-schedule" class="tab-content">
         <div class="page-hero" style="margin-bottom:14px;">
           <div>
-            <div class="hero-eyebrow">SCHEDULE &amp; TEMPLATES</div>
+            <div class="hero-eyebrow">SCHEDULE &amp; CALENDAR</div>
             <h2 class="hero-title" style="font-size:26px;">予定<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">カレンダーのモード・🌟シール・カスタム予定タイムライン、テンプレート、○○の時にすることを管理できます。</p>
+            <p class="hero-subtitle">Googleカレンダーの予定一覧・詳細確認と🌟シールの貼付、○○の時にすることを管理できます。</p>
           </div>
         </div>
         <div class="subtab-bar">
           <button type="button" class="subtab-btn active" data-subtab="schedule-calendar">カレンダー</button>
-          <button type="button" class="subtab-btn" data-subtab="schedule-templates">テンプレート</button>
           <button type="button" class="subtab-btn" data-subtab="schedule-situations">○○の時にすること</button>
         </div>
         <div id="subtab-schedule-calendar" class="subtab-panel active">
           <div class="content-panel">
             <div class="cal-wrapper">
-              <div class="section-heading" style="margin-bottom:14px;">📅 カレンダー連携</div>
+              <div class="section-header-row" style="margin-bottom:12px;">
+                <div class="section-heading">📅 カレンダー</div>
+                <button type="button" class="mini-btn" onclick="syncGoogleCalendar(true)">↻ Googleカレンダー更新</button>
+              </div>
               <div class="cal-header">
                 <button class="mini-btn" id="prevMonthBtn">◀</button>
                 <strong id="calMonthLabel"></strong>
@@ -571,30 +564,6 @@ html
               </div>
               <div class="cal-grid" id="calGrid"></div>
               <div class="day-editor" id="dayEditor"></div>
-              <div class="section-title">基本の曜日ルール（自動適用）</div>
-              <div class="weekday-rules" id="weekdayRules"></div>
-            </div>
-          </div>
-        </div>
-        <div id="subtab-schedule-templates" class="subtab-panel">
-          <div class="content-panel">
-            <div class="section-heading" style="margin-bottom:14px;">📋 テンプレート管理</div>
-            <div class="template-pills" id="templatePills"></div>
-            <div class="input-row">
-              <input type="text" id="newTemplateName" placeholder="新しいテンプレート名（例：試験前日）" />
-              <button class="btn-small" id="addTemplateBtn">追加</button>
-            </div>
-            <div id="customTemplateHintBox" style="display:none; background:#fdf2f8; border:1px solid #fbcfe8; color:#831843; border-radius:12px; padding:10px 14px; font-size:12.5px; line-height:1.5; margin-bottom:14px;">
-              ✨ これは<strong>Googleカレンダー式の「カスタム予定」</strong>テンプレートです。このテンプレを設定した日は、HOMEやカレンダー上で時間ブロックを自由に作成・ドラッグ移動・編集できます。
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-              <div class="section-title" style="margin:0;" id="editingTemplateTitle">タスク編集</div>
-              <button class="mini-btn danger" id="deleteTemplateBtn">このテンプレを削除</button>
-            </div>
-            <ul class="item-list" id="templateTaskList"></ul>
-            <div class="input-row" style="margin-bottom:0;">
-              <input type="text" id="newTaskText" placeholder="やるべきことを入力" />
-              <button class="btn-small" id="addTaskBtn">追加</button>
             </div>
           </div>
         </div>
@@ -750,36 +719,6 @@ html
   </div>
 </div>
 
-<!-- カスタム予定 ブロック作成・編集モーダル -->
-<div class="modal-backdrop" id="calBlockModal">
-  <div class="modal-card">
-    <div class="modal-title"><span id="calBlockModalHeading">📅 予定ブロックを編集</span><button class="mini-btn" onclick="closeCalBlockModal()">✕</button></div>
-    <div style="font-size:12px; font-weight:700; color:var(--muted);" id="calBlockDateLabel"></div>
-    <div><label class="field-label">予定のタイトル</label><input type="text" id="calBlockTitle" placeholder="例：1時間掃除をする" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault(); saveCalBlockModal();}" /></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-      <div><label class="field-label">開始時間</label><input type="time" id="calBlockStart" /></div>
-      <div><label class="field-label">終了時間</label><input type="time" id="calBlockEnd" /></div>
-    </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      <span style="font-size:11.5px; color:var(--muted); font-weight:700;">長さ：</span>
-      <button type="button" class="mini-btn" onclick="setCalBlockDuration(30)">30分</button>
-      <button type="button" class="mini-btn" onclick="setCalBlockDuration(60)">1時間</button>
-      <button type="button" class="mini-btn" onclick="setCalBlockDuration(90)">1.5時間</button>
-      <button type="button" class="mini-btn" onclick="setCalBlockDuration(120)">2時間</button>
-    </div>
-    <div><label class="field-label">カラー</label><div class="color-dots" id="calBlockColorDots"></div></div>
-    <div><label class="field-label">詳細の説明メモ</label><textarea id="calBlockMemo" placeholder="場所、持ち物、やる内容のメモなど（任意）" style="min-height:84px;"></textarea></div>
-    <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;"><input type="checkbox" id="calBlockDone" style="width:17px; height:17px;" />この予定を完了にする</label>
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px; flex-wrap:wrap;">
-      <button type="button" class="mini-btn danger" id="calBlockDeleteBtn" onclick="deleteCalBlockFromModal()">🗑 削除</button>
-      <div style="display:flex; gap:8px; margin-left:auto;">
-        <button type="button" class="mini-btn" onclick="closeCalBlockModal()">キャンセル</button>
-        <button type="button" class="btn-small" onclick="saveCalBlockModal()">保存する</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- 事業部 / 最終目標 / MILESTONE 編集モーダル -->
 <div class="modal-backdrop" id="divisionEditModal">
   <div class="modal-card">
@@ -850,12 +789,24 @@ html
   </div>
 </div>
 
-<!-- クラウド同期＆バックアップモーダル -->
+<!-- クラウド同期・Googleカレンダー連携・バックアップモーダル -->
 <div class="modal-backdrop" id="syncModal">
   <div class="modal-card">
-    <div class="modal-title"><span>☁️ PC・スマホ データ共有</span><button class="mini-btn" onclick="closeSyncModal()">✕</button></div>
+    <div class="modal-title"><span>☁️ 同期・Googleカレンダー設定</span><button class="mini-btn" onclick="closeSyncModal()">✕</button></div>
+
     <div class="sync-box">
-      <div style="font-size:13px; font-weight:700;">1. Firebase設定（接続先）</div>
+      <div style="font-size:13px; font-weight:700;">📅 Googleカレンダー連携（GAS）</div>
+      <p style="font-size:12px; color:var(--muted); line-height:1.5;">Google Apps Scriptで発行したウェブアプリのURLと合言葉を入力すると、予定を自動取得します。</p>
+      <div><label class="field-label">ウェブアプリのURL</label><input type="text" id="gcalGasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12.5px;" /></div>
+      <div><label class="field-label">合言葉（SECRET_KEY）</label><input type="text" id="gcalGasKeyInput" placeholder="例：azuma2026" style="font-size:12.5px;" /></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-small" id="saveGcalBtn" style="background:var(--teal);">保存してカレンダーを取得</button>
+      </div>
+      <div id="gcalStatusMsg" style="font-size:12px; color:var(--muted);"></div>
+    </div>
+
+    <div class="sync-box">
+      <div style="font-size:13px; font-weight:700;">1. Firebase設定（PC・スマホ同期）</div>
       <p style="font-size:12px; color:var(--muted); line-height:1.5;">Firebaseコンソールでコピーした <code>firebaseConfig</code> をそのまま貼り付けてください。</p>
       <textarea id="fbConfigInput" placeholder='const firebaseConfig = { apiKey: "...", ... };' style="font-size:12px; min-height:76px;"></textarea>
       <button class="btn-small" id="saveFbConfigBtn">設定を保存して接続</button>
@@ -898,8 +849,8 @@ html
   const DEFAULT_FIREBASE_CONFIG = null;
   const STORAGE_KEY = "nextone_goal_app_v5";
   const FB_CONFIG_KEY = "nextone_fb_config_v1";
+  const GCAL_CACHE_KEY = "nextone_gcal_cache_v1";
   const COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
-  const BLOCK_COLORS = ["#ec4899", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#06b6d4"];
   const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
   const MONDAY_FIRST_INDICES = [1, 2, 3, 4, 5, 6, 0];
   const TAB_LABELS = { home: "HOME", divisions: "事業部", schedule: "予定", company: "会社管理", records: "記録" };
@@ -914,18 +865,7 @@ html
     return formatDateKey(d);
   }
   function formatMonthKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`; }
-  function minsToTimeStr(mins) {
-    const m = Math.max(0, Math.min(1440, Math.round(mins)));
-    return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-  }
-  function timeStrToMins(str) {
-    if (!str || !str.includes(":")) return null;
-    const [hh, mm] = str.split(":").map(Number);
-    return (Number.isNaN(hh) || Number.isNaN(mm)) ? null : Math.max(0, Math.min(1440, hh * 60 + mm));
-  }
-  function escapeHtml(str) {
-    return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg; el.classList.add("show");
@@ -944,28 +884,12 @@ html
   }
 
   const defaultData = {
-    templates: [
-      { id: "work", name: "仕事の日", color: "#3b82f6", tasks: [
-        { id: "w1", text: "朝コップ1杯の水を飲む" },
-        { id: "w2", text: "今日の最優先タスクを1つ確認する" },
-        { id: "w3", text: "目標に向けた作業を15分だけやる" },
-        { id: "w4", text: "寝る前に明日の準備をする" }
-      ]},
-      { id: "event", name: "予定がある日", color: "#f59e0b", tasks: [
-        { id: "e1", text: "持ち物と移動時間をチェックする" },
-        { id: "e2", text: "スキマ時間で5分だけインプットする" },
-        { id: "e3", text: "帰宅後に今日の振り返りを1行書く" }
-      ]},
-      { id: "custom", name: "カスタム予定", color: "#ec4899", isCustom: true, tasks: [{ id: "cu1", text: "1時間掃除をする" }] }
-    ],
-    weekdayRules: { 0: "custom", 1: "work", 2: "work", 3: "work", 4: "work", 5: "work", 6: "custom" },
-    cleanedOldTemplatesV1: true,
-    calendarOverrides: {}, customDayPlans: {}, calendarStars: {},
+    gcalConfig: { url: "", key: "" },
+    calendarStars: {},
     situationCards: [
       { id: "sit1", title: "やる気が出ない時", items: [{ id: "si1", text: "とりあえず1分だけ机に座ってみる" }, { id: "si2", text: "好きな飲み物を淹れて深呼吸する" }] },
       { id: "sit2", title: "5分スキマ時間ができた時", items: [{ id: "si3", text: "お掃除マップを1つだけ進める" }, { id: "si4", text: "名言集を1つ読み返す" }] }
     ],
-    progress: {}, completedWorkDays: {},
     quotes: [
       { id: "q1", text: "小さなことを重ねることが、とんでもないところへ行くただ一つの道。", author: "イチロー" },
       { id: "q2", text: "完璧を目指すより、まず終わらせろ。", author: "マーク・ザッカーバーグ" },
@@ -992,16 +916,6 @@ html
     updatedAt: 0
   };
 
-  function isWorkTemplate(tpl) { return !!(tpl && (tpl.id === "work" || tpl.name === "仕事の日")); }
-  function getTemplateFromData(dataObj, dateKey) {
-    const overrideId = dataObj.calendarOverrides[dateKey];
-    let tpl = dataObj.templates.find(t => t.id === overrideId);
-    if (!tpl) {
-      const dayOfWeek = parseDateKey(dateKey).getDay();
-      tpl = dataObj.templates.find(t => t.id === dataObj.weekdayRules[dayOfWeek]) || dataObj.templates[0];
-    }
-    return tpl;
-  }
   function normalizeGoalListRecord(rec) {
     if (!rec || typeof rec !== "object") return { goals: [], summary: "", updatedAt: 0 };
     let goals = [];
@@ -1009,52 +923,11 @@ html
     else if (typeof rec.goal === "string" && rec.goal.trim()) goals = rec.goal.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(text => ({ id: uid(), text, done: false }));
     return { goals, summary: rec.summary || "", updatedAt: rec.updatedAt || 0 };
   }
-  function normalizeCustomBlock(b) {
-    const startMin = Math.max(0, Math.min(1425, Number.isFinite(Number(b?.startMin)) ? Number(b.startMin) : 540));
-    const endMin = Math.max(startMin + 15, Math.min(1440, Number.isFinite(Number(b?.endMin)) ? Number(b.endMin) : startMin + 60));
-    return { id: b?.id || uid(), title: String(b?.title || "予定"), startMin, endMin, memo: String(b?.memo || ""), color: b?.color || BLOCK_COLORS[0], done: !!b?.done };
-  }
   function migrateState(parsed) {
     const base = JSON.parse(JSON.stringify(defaultData));
     const merged = Object.assign({}, base, parsed || {});
-    if (!Array.isArray(merged.templates) || merged.templates.length === 0) merged.templates = base.templates;
-    merged.templates = merged.templates.map(t => Object.assign({}, t, { isCustom: !!(t.isCustom || t.id === "custom") }));
-    if (!merged.templates.some(t => t.isCustom)) {
-      merged.templates.push({ id: "custom", name: "カスタム予定", color: "#ec4899", isCustom: true, tasks: [{ id: uid(), text: "1時間掃除をする" }] });
-    }
-    if (!parsed || !parsed.cleanedOldTemplatesV1) {
-      const removedIds = new Set();
-      const filtered = merged.templates.filter(t => {
-        const rm = (t.id === "off" || t.name === "休みの日" || t.name === "予定あり（半日）" || t.name === "予定あり(半日)");
-        if (rm) removedIds.add(t.id);
-        return !rm;
-      });
-      if (filtered.length > 0) merged.templates = filtered;
-      const customTpl = merged.templates.find(t => t.isCustom) || merged.templates[0];
-      const fallbackId = merged.templates[0].id;
-      for (let i = 0; i < 7; i++) {
-        const cur = merged.weekdayRules[i];
-        if (!cur || removedIds.has(cur) || !merged.templates.some(t => t.id === cur)) merged.weekdayRules[i] = (i === 0 || i === 6) ? customTpl.id : fallbackId;
-      }
-      Object.keys(merged.calendarOverrides || {}).forEach(k => {
-        const ov = merged.calendarOverrides[k];
-        if (removedIds.has(ov) || !merged.templates.some(t => t.id === ov)) delete merged.calendarOverrides[k];
-      });
-      merged.cleanedOldTemplatesV1 = true;
-    }
-    if (!merged.customDayPlans || typeof merged.customDayPlans !== "object") merged.customDayPlans = {};
-    Object.keys(merged.customDayPlans).forEach(dk => {
-      const plan = merged.customDayPlans[dk];
-      if (!plan || typeof plan !== "object") { merged.customDayPlans[dk] = { blocks: [] }; return; }
-      if (Array.isArray(plan.blocks)) plan.blocks = plan.blocks.map(normalizeCustomBlock);
-      else if (Array.isArray(plan.tasks)) {
-        const cursor = timeStrToMins(plan.startTime) ?? 540;
-        plan.blocks = plan.tasks.map((t, idx) => {
-          const s = Math.min(1380, cursor + idx * 60);
-          return normalizeCustomBlock({ id: t.id || uid(), title: t.text || "予定", startMin: s, endMin: Math.min(1440, s + 60), memo: "", color: BLOCK_COLORS[idx % BLOCK_COLORS.length], done: false });
-        });
-      } else plan.blocks = [];
-    });
+    if (!merged.gcalConfig || typeof merged.gcalConfig !== "object") merged.gcalConfig = { url: "", key: "" };
+    merged.gcalConfig = { url: String(merged.gcalConfig.url || ""), key: String(merged.gcalConfig.key || "") };
     if (!Array.isArray(merged.quotes)) merged.quotes = base.quotes;
     if (!Array.isArray(merged.divisions) || merged.divisions.length !== 3) merged.divisions = base.divisions;
     else {
@@ -1093,23 +966,17 @@ html
     });
     Object.keys(merged.records.weekly).forEach(k => { merged.records.weekly[k] = normalizeGoalListRecord(merged.records.weekly[k]); });
     Object.keys(merged.records.monthly).forEach(k => { merged.records.monthly[k] = normalizeGoalListRecord(merged.records.monthly[k]); });
-    if (!merged.completedWorkDays || typeof merged.completedWorkDays !== "object") merged.completedWorkDays = {};
-    for (const [dateKey, doneIds] of Object.entries(merged.progress || {})) {
-      if (merged.completedWorkDays[dateKey]) continue;
-      const tpl = getTemplateFromData(merged, dateKey);
-      if (isWorkTemplate(tpl) && tpl.tasks.length > 0 && Array.isArray(doneIds) && tpl.tasks.every(t => doneIds.includes(t.id))) merged.completedWorkDays[dateKey] = true;
-    }
     if (!merged.updatedAt) merged.updatedAt = 0;
     return merged;
   }
 
   let state = loadState();
-  let selectedTemplateId = state.templates[0]?.id;
+  let gcalCache = loadGcalCache();
+  let gcalSyncing = false, gcalErrorMsg = "";
   let editingQuoteId = null, editingCleaningId = null, editingDivisionId = null, memoModalDivisionId = null;
   let modalMilestonesDraft = [], editingSituationId = null, isEditingSituations = false, modalSelectedColor = COLORS[0];
   let shoppingSide = "todo", selectedClothesFilter = "ALL";
-  let editingBlockContext = { dateKey: null, blockId: null }, calBlockSelectedColor = BLOCK_COLORS[0];
-  const timelineScrollMap = {}, removingItemKeys = new Set();
+  const removingItemKeys = new Set();
   let today = new Date(), todayKey = formatDateKey(today), currentWeekKey = getWeekStartKey(today), currentMonthKey = formatMonthKey(today);
   let calViewDate = new Date(today.getFullYear(), today.getMonth(), 1), selectedDateKey = todayKey;
   let recordDayKey = todayKey, recordWeekKey = currentWeekKey, recordMonthKey = currentMonthKey;
@@ -1126,6 +993,20 @@ html
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     if (!skipCloud) pushToCloud();
   }
+  function loadGcalCache() {
+    try {
+      const raw = localStorage.getItem(GCAL_CACHE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.events)) return { events: p.events, fetchedAt: p.fetchedAt || 0 };
+      }
+    } catch (e) {}
+    return { events: [], fetchedAt: 0 };
+  }
+  function saveGcalCache() {
+    try { localStorage.setItem(GCAL_CACHE_KEY, JSON.stringify(gcalCache)); } catch (e) {}
+  }
+
   function getActiveTab() { return document.querySelector(".nav-btn.active")?.dataset.tab || "home"; }
   window.switchTab = function(tab) { document.querySelector(`.nav-btn[data-tab="${tab}"]`)?.click(); };
   function activateSubTab(subtabName) { document.querySelector(`.subtab-btn[data-subtab="${subtabName}"]`)?.click(); }
@@ -1134,6 +1015,14 @@ html
   window.openCalendarAtDate = function(dateKey) {
     if (dateKey) { selectedDateKey = dateKey; const d = parseDateKey(dateKey); calViewDate = new Date(d.getFullYear(), d.getMonth(), 1); }
     window.switchTab("schedule"); activateSubTab("schedule-calendar");
+  };
+  window.openGcalSetupModal = function() {
+    document.getElementById("gcalGasUrlInput").value = state.gcalConfig?.url || "";
+    document.getElementById("gcalGasKeyInput").value = state.gcalConfig?.key || "";
+    document.getElementById("gcalStatusMsg").textContent = gcalErrorMsg || (gcalCache.fetchedAt ? `最終取得：${new Date(gcalCache.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}（${gcalCache.events.length}件）` : "");
+    const cfg = getSavedFbConfig();
+    if (cfg) document.getElementById("fbConfigInput").value = JSON.stringify(cfg, null, 2);
+    document.getElementById("syncModal").classList.add("open");
   };
   function renderCurrentTab() {
     const tab = getActiveTab();
@@ -1152,6 +1041,56 @@ html
       document.getElementById(`subtab-${btn.dataset.subtab}`)?.classList.add("active");
     });
   });
+
+  // Googleカレンダー同期（GAS GET）
+  function getEventsForDate(dateKey) {
+    return (gcalCache.events || []).filter(ev => ev.startDateKey <= dateKey && dateKey <= ev.endDateKey)
+      .sort((a, b) => (a.isAllDay === b.isAllDay ? a.startMs - b.startMs : (a.isAllDay ? -1 : 1)));
+  }
+  async function syncGoogleCalendar(manual = false) {
+    const url = (state.gcalConfig?.url || "").trim();
+    const key = (state.gcalConfig?.key || "").trim();
+    if (!url || !key) {
+      if (manual) window.openGcalSetupModal();
+      return false;
+    }
+    if (gcalSyncing) return false;
+    gcalSyncing = true;
+    gcalErrorMsg = "";
+    const statusEl = document.getElementById("gcalStatusMsg");
+    if (statusEl) statusEl.textContent = "取得中...";
+
+    try {
+      const calStart = new Date(calViewDate.getFullYear(), calViewDate.getMonth(), 1);
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7);
+      const rangeStart = calStart < todayStart ? calStart : todayStart;
+
+      const calEnd = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 0);
+      const futureEnd = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 35);
+      const rangeEnd = calEnd > futureEnd ? calEnd : futureEnd;
+
+      const sep = url.includes("?") ? "&" : "?";
+      const reqUrl = `${url}${sep}key=${encodeURIComponent(key)}&start=${formatDateKey(rangeStart)}&end=${formatDateKey(rangeEnd)}`;
+      const res = await fetch(reqUrl);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "取得に失敗しました");
+      gcalCache = { events: Array.isArray(data.events) ? data.events : [], fetchedAt: Date.now() };
+      saveGcalCache();
+      if (statusEl) statusEl.textContent = `✓ ${gcalCache.events.length}件の予定を取得しました`;
+      if (manual) showToast("Googleカレンダーを更新しました ✓");
+      renderCurrentTab();
+      return true;
+    } catch (err) {
+      gcalErrorMsg = "取得エラー: " + err.message;
+      if (statusEl) statusEl.textContent = gcalErrorMsg;
+      if (manual) showToast("Googleカレンダーの取得に失敗しました");
+      renderCurrentTab();
+      return false;
+    } finally {
+      gcalSyncing = false;
+    }
+  }
+  window.syncGoogleCalendar = syncGoogleCalendar;
 
   // HOME: 🌟直近カウントダウン & 名言
   function getNearestStarredDateInfo() {
@@ -1196,228 +1135,6 @@ html
     bannerArea.innerHTML = `<div class="welcome-banner"><div class="welcome-main"><div class="welcome-top"><div class="welcome-greeting"><span class="welcome-eyebrow-dot"></span>おかえりなさい</div><button class="btn-reroll" onclick="rerollTodayQuote()">↻ 別の名言</button></div><div class="quote-display">「${escapeHtml(quote.text)}」</div>${quote.author ? `<div class="quote-author">― ${escapeHtml(quote.author)}</div>` : ""}</div>${WELCOME_SVG}</div>`;
   }
 
-  // Googleカレンダー風 カスタム予定タイムライン
-  function getTemplateForDate(dateKey) { return getTemplateFromData(state, dateKey); }
-  function getCustomDayBlocks(dateKey, tpl) {
-    if (!state.customDayPlans) state.customDayPlans = {};
-    const plan = state.customDayPlans[dateKey];
-    if (plan && Array.isArray(plan.blocks)) return plan.blocks;
-    if (tpl && Array.isArray(tpl.tasks) && tpl.tasks.length > 0) {
-      return tpl.tasks.map((t, idx) => normalizeCustomBlock({ id: t.id || uid(), title: t.text, startMin: 540 + idx * 60, endMin: 600 + idx * 60, memo: "", color: BLOCK_COLORS[idx % BLOCK_COLORS.length], done: false }));
-    }
-    return [];
-  }
-  function ensureCustomDayPlan(dateKey) {
-    const tpl = getTemplateForDate(dateKey);
-    if (!state.customDayPlans || typeof state.customDayPlans !== "object") state.customDayPlans = {};
-    if (!state.customDayPlans[dateKey] || !Array.isArray(state.customDayPlans[dateKey].blocks)) {
-      state.customDayPlans[dateKey] = { blocks: getCustomDayBlocks(dateKey, tpl).map(b => Object.assign({}, b)) };
-    }
-    return state.customDayPlans[dateKey];
-  }
-  function layoutDayBlocks(blocks) {
-    const sorted = [...blocks].sort((a, b) => a.startMin - b.startMin || (b.endMin - b.startMin) - (a.endMin - a.startMin));
-    const placed = [];
-    for (const b of sorted) {
-      let col = 0;
-      while (placed.some(p => p.col === col && p.endMin > b.startMin && p.startMin < b.endMin)) col++;
-      placed.push({ block: b, startMin: b.startMin, endMin: b.endMin, col });
-    }
-    return placed.map(p => {
-      const cols = placed.filter(q => q.endMin > p.startMin && q.startMin < p.endMin).map(q => q.col);
-      return { block: p.block, col: p.col, totalCols: Math.max(1, Math.max(...cols) + 1) };
-    });
-  }
-  function renderGoogleCalendarTimeline(containerId, scrollKey, dateKey) {
-    const host = document.getElementById(containerId);
-    if (!host) return;
-    const prevWrap = host.querySelector(".gcal-scroll-wrap");
-    if (prevWrap) timelineScrollMap[scrollKey] = prevWrap.scrollTop;
-    const tpl = getTemplateForDate(dateKey), blocks = getCustomDayBlocks(dateKey, tpl), layout = layoutDayBlocks(blocks);
-    const isToday = dateKey === todayKey, nowMin = new Date().getHours() * 60 + new Date().getMinutes();
-    let hoursHtml = "", slotsHtml = "";
-    for (let h = 0; h < 24; h++) {
-      hoursHtml += `<div class="gcal-hour-label">${String(h).padStart(2, "0")}:00</div>`;
-      slotsHtml += `<div class="gcal-hour-slot" onclick="openNewCalBlockModal('${dateKey}', ${h * 60})"></div>`;
-    }
-    const blocksHtml = layout.map(({ block, col, totalCols }) => {
-      const top = block.startMin, height = Math.max(24, block.endMin - block.startMin), widthPct = 100 / totalCols, leftPct = col * widthPct;
-      return `
-        <div class="gcal-block ${block.done ? "is-done" : ""}" data-block-id="${block.id}" data-date-key="${dateKey}"
-             style="top:${top}px; height:${height}px; left:calc(${leftPct}% + 2px); width:calc(${widthPct}% - 4px); background:${block.color || BLOCK_COLORS[0]};">
-          <div class="gcal-block-top">
-            <input type="checkbox" class="gcal-block-check" ${block.done ? "checked" : ""} onclick="event.stopPropagation(); toggleCalBlockDone('${dateKey}', '${block.id}')" />
-            <span class="gcal-block-title">${escapeHtml(block.title)}</span>
-            <span class="gcal-touch-handle" title="ドラッグして移動">⠿</span>
-          </div>
-          ${height >= 36 ? `<div class="gcal-block-time">${minsToTimeStr(block.startMin)} - ${minsToTimeStr(block.endMin)}</div>` : ""}
-          ${height >= 54 && block.memo ? `<div class="gcal-block-memo">${escapeHtml(block.memo)}</div>` : ""}
-          <div class="gcal-resize-handle" title="下端をドラッグして長さ変更"></div>
-        </div>`;
-    }).join("");
-    host.innerHTML = `
-      <div class="gcal-wrap">
-        <div class="gcal-toolbar">
-          <span class="gcal-hint">🕒 空き枠タップで追加 ／ ブロック移動・下端で時間変更 ／ タップで編集</span>
-          <button type="button" class="btn-small" style="padding:6px 12px; font-size:12px;" onclick="openNewCalBlockModal('${dateKey}', 540)">＋ 予定を追加</button>
-        </div>
-        <div class="gcal-scroll-wrap" id="${scrollKey}_scrollWrap">
-          <div class="gcal-grid">
-            <div class="gcal-hours-col">${hoursHtml}</div>
-            <div class="gcal-events-col">${slotsHtml}${isToday ? `<div class="gcal-now-line" style="top:${nowMin}px;"><span class="gcal-now-dot"></span></div>` : ""}${blocksHtml}</div>
-          </div>
-        </div>
-      </div>`;
-    const wrap = document.getElementById(`${scrollKey}_scrollWrap`);
-    if (wrap) {
-      if (timelineScrollMap[scrollKey] !== undefined) wrap.scrollTop = timelineScrollMap[scrollKey];
-      else wrap.scrollTop = Math.max(0, (blocks.length > 0 ? Math.min(...blocks.map(b => b.startMin)) : 480) - 60);
-      wrap.addEventListener("scroll", () => { timelineScrollMap[scrollKey] = wrap.scrollTop; });
-    }
-    bindTimelineDragHandlers(host, dateKey);
-  }
-  function bindTimelineDragHandlers(host, dateKey) {
-    host.querySelectorAll(".gcal-block").forEach(el => {
-      el.addEventListener("pointerdown", e => {
-        if (e.target.closest(".gcal-block-check")) return;
-        const isResize = !!e.target.closest(".gcal-resize-handle"), isTouchHandle = !!e.target.closest(".gcal-touch-handle");
-        if (e.pointerType === "touch" && !isResize && !isTouchHandle) return;
-        e.preventDefault(); e.stopPropagation();
-        const blockId = el.dataset.blockId, plan = ensureCustomDayPlan(dateKey), block = plan.blocks.find(b => b.id === blockId);
-        if (!block) return;
-        const startY = e.clientY, origStart = block.startMin, origEnd = block.endMin, duration = origEnd - origStart;
-        let moved = false, newStart = origStart, newEnd = origEnd;
-        const timeEl = el.querySelector(".gcal-block-time");
-        el.classList.add("is-dragging");
-        try { el.setPointerCapture(e.pointerId); } catch (err) {}
-        function onMove(ev) {
-          const dy = ev.clientY - startY;
-          if (Math.abs(dy) > 4) moved = true;
-          const snapDelta = Math.round(dy / 15) * 15;
-          if (isResize) {
-            newEnd = Math.max(origStart + 15, Math.min(1440, origEnd + snapDelta));
-            el.style.height = Math.max(24, newEnd - origStart) + "px";
-            if (timeEl) timeEl.textContent = `${minsToTimeStr(origStart)} - ${minsToTimeStr(newEnd)}`;
-          } else {
-            newStart = Math.max(0, Math.min(1440 - duration, origStart + snapDelta));
-            newEnd = newStart + duration;
-            el.style.top = newStart + "px";
-            if (timeEl) timeEl.textContent = `${minsToTimeStr(newStart)} - ${minsToTimeStr(newEnd)}`;
-          }
-        }
-        function onUp() {
-          el.classList.remove("is-dragging");
-          el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerup", onUp); el.removeEventListener("pointercancel", onUp);
-          if (moved && (newStart !== origStart || newEnd !== origEnd)) {
-            block.startMin = newStart; block.endMin = newEnd; saveState(); renderCurrentTab();
-          } else if (!moved && !isResize && !isTouchHandle) {
-            openEditCalBlockModal(dateKey, blockId);
-          }
-        }
-        el.addEventListener("pointermove", onMove); el.addEventListener("pointerup", onUp); el.addEventListener("pointercancel", onUp);
-      });
-      el.addEventListener("click", e => {
-        if (e.target.closest(".gcal-block-check") || e.target.closest(".gcal-touch-handle") || e.target.closest(".gcal-resize-handle")) return;
-        if (e.pointerType === "mouse") return;
-        openEditCalBlockModal(dateKey, el.dataset.blockId);
-      });
-    });
-  }
-  window.toggleCalBlockDone = function(dateKey, blockId) {
-    const plan = ensureCustomDayPlan(dateKey), block = plan.blocks.find(b => b.id === blockId);
-    if (!block) return;
-    block.done = !block.done; saveState(); renderCurrentTab();
-  };
-  function renderCalBlockColorDots() {
-    document.getElementById("calBlockColorDots").innerHTML = BLOCK_COLORS.map(c => `<button type="button" class="color-dot-btn ${calBlockSelectedColor === c ? "selected" : ""}" style="background:${c};" onclick="selectCalBlockColor('${c}')"></button>`).join("");
-  }
-  window.selectCalBlockColor = function(color) { calBlockSelectedColor = color; renderCalBlockColorDots(); };
-  window.setCalBlockDuration = function(mins) {
-    const s = timeStrToMins(document.getElementById("calBlockStart").value);
-    if (s !== null) document.getElementById("calBlockEnd").value = minsToTimeStr(Math.min(1440, s + mins));
-  };
-  window.openNewCalBlockModal = function(dateKey, startMin) {
-    editingBlockContext = { dateKey, blockId: null };
-    const s = Math.max(0, Math.min(1380, Number(startMin) || 540));
-    calBlockSelectedColor = BLOCK_COLORS[0];
-    document.getElementById("calBlockModalHeading").textContent = "📅 新しい予定を追加";
-    document.getElementById("calBlockDateLabel").textContent = `日付：${dateKey}`;
-    document.getElementById("calBlockTitle").value = "";
-    document.getElementById("calBlockStart").value = minsToTimeStr(s);
-    document.getElementById("calBlockEnd").value = minsToTimeStr(Math.min(1440, s + 60));
-    document.getElementById("calBlockMemo").value = "";
-    document.getElementById("calBlockDone").checked = false;
-    document.getElementById("calBlockDeleteBtn").style.display = "none";
-    renderCalBlockColorDots();
-    document.getElementById("calBlockModal").classList.add("open");
-    setTimeout(() => document.getElementById("calBlockTitle").focus(), 40);
-  };
-  window.openEditCalBlockModal = function(dateKey, blockId) {
-    const block = ensureCustomDayPlan(dateKey).blocks.find(b => b.id === blockId);
-    if (!block) return;
-    editingBlockContext = { dateKey, blockId };
-    calBlockSelectedColor = block.color || BLOCK_COLORS[0];
-    document.getElementById("calBlockModalHeading").textContent = "📅 予定を編集";
-    document.getElementById("calBlockDateLabel").textContent = `日付：${dateKey}`;
-    document.getElementById("calBlockTitle").value = block.title || "";
-    document.getElementById("calBlockStart").value = minsToTimeStr(block.startMin);
-    document.getElementById("calBlockEnd").value = minsToTimeStr(block.endMin);
-    document.getElementById("calBlockMemo").value = block.memo || "";
-    document.getElementById("calBlockDone").checked = !!block.done;
-    document.getElementById("calBlockDeleteBtn").style.display = "inline-block";
-    renderCalBlockColorDots();
-    document.getElementById("calBlockModal").classList.add("open");
-  };
-  window.closeCalBlockModal = function() { editingBlockContext = { dateKey: null, blockId: null }; document.getElementById("calBlockModal").classList.remove("open"); };
-  window.saveCalBlockModal = function() {
-    const { dateKey, blockId } = editingBlockContext;
-    if (!dateKey) return;
-    const title = document.getElementById("calBlockTitle").value.trim() || "予定";
-    const startMin = timeStrToMins(document.getElementById("calBlockStart").value), endRaw = timeStrToMins(document.getElementById("calBlockEnd").value);
-    if (startMin === null || endRaw === null) { alert("開始時間と終了時間を入力してください。"); return; }
-    const endMin = Math.max(startMin + 15, endRaw), memo = document.getElementById("calBlockMemo").value.trim(), done = document.getElementById("calBlockDone").checked;
-    const plan = ensureCustomDayPlan(dateKey);
-    if (blockId) {
-      const target = plan.blocks.find(b => b.id === blockId);
-      if (target) Object.assign(target, { title, startMin, endMin, memo, color: calBlockSelectedColor, done });
-    } else plan.blocks.push({ id: uid(), title, startMin, endMin, memo, color: calBlockSelectedColor, done });
-    saveState(); closeCalBlockModal(); renderCurrentTab();
-  };
-  window.deleteCalBlockFromModal = function() {
-    const { dateKey, blockId } = editingBlockContext;
-    if (!dateKey || !blockId) return;
-    const plan = ensureCustomDayPlan(dateKey);
-    plan.blocks = plan.blocks.filter(b => b.id !== blockId);
-    saveState(); closeCalBlockModal(); renderCurrentTab(); showToast("予定を削除しました");
-  };
-  document.getElementById("calBlockModal").addEventListener("click", e => { if (e.target.id === "calBlockModal") closeCalBlockModal(); });
-
-  function isWorkDayCompleted(dateKey) {
-    if (state.completedWorkDays && state.completedWorkDays[dateKey]) return true;
-    const tpl = getTemplateForDate(dateKey);
-    if (!isWorkTemplate(tpl) || tpl.tasks.length === 0) return false;
-    const doneIds = state.progress[dateKey] || [];
-    return tpl.tasks.every(t => doneIds.includes(t.id));
-  }
-  function getWorkDayStreak() {
-    let streak = 0;
-    if (isWorkTemplate(getTemplateForDate(todayKey)) && isWorkDayCompleted(todayKey)) streak++;
-    for (let i = 1; i <= 365; i++) {
-      const key = formatDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - i));
-      const tpl = getTemplateForDate(key);
-      if (!isWorkTemplate(tpl)) continue;
-      if (isWorkDayCompleted(key)) streak++;
-      else break;
-    }
-    return streak;
-  }
-  function syncTodayWorkDayStatus() {
-    const tpl = getTemplateForDate(todayKey);
-    if (!isWorkTemplate(tpl) || tpl.tasks.length === 0) return;
-    const doneIds = state.progress[todayKey] || [];
-    if (tpl.tasks.every(t => doneIds.includes(t.id))) state.completedWorkDays[todayKey] = true;
-    else delete state.completedWorkDays[todayKey];
-  }
   function buildWeekStripHtml() {
     const weekStart = parseDateKey(currentWeekKey);
     let cells = "";
@@ -1429,40 +1146,104 @@ html
     return `<div class="week-strip-wrap"><div class="week-strip-title"><span>今週のカレンダー（月〜日）</span></div><div class="week-strip-grid">${cells}</div></div>`;
   }
 
+  // HOME: Googleカレンダー連携「今のタスク」
   function renderHomeTasks() {
-    const container = document.getElementById("homeTaskArea"), countPill = document.getElementById("homeTaskCountPill");
-    const tpl = getTemplateForDate(todayKey), weekStripHtml = buildWeekStripHtml();
-    if (tpl && tpl.isCustom) {
-      const blocks = getCustomDayBlocks(todayKey, tpl);
-      if (countPill) countPill.textContent = `${blocks.filter(b => b.done).length} / ${blocks.length}`;
-      container.innerHTML = `<div class="badge-row"><div class="template-badge" style="background:${tpl.color}">本日のモード：${escapeHtml(tpl.name)}</div></div><div id="homeCustomTimelineHost"></div>${weekStripHtml}`;
-      renderGoogleCalendarTimeline("homeCustomTimelineHost", "home", todayKey);
+    const container = document.getElementById("homeTaskArea");
+    const weekStripHtml = buildWeekStripHtml();
+    const hasConfig = !!(state.gcalConfig?.url && state.gcalConfig?.key);
+
+    if (!hasConfig) {
+      container.innerHTML = `
+        <div class="all-done-box" style="background:#fffbeb; border-color:#fde68a;">
+          <div style="font-size:28px; margin-bottom:6px;">📅</div>
+          <h3 style="margin-bottom:6px; font-size:16px;">Googleカレンダーと連携しましょう</h3>
+          <p style="color:var(--muted); font-size:13px; margin-bottom:14px;">設定すると、Googleカレンダーで入れた予定の時間になったら、自動でここに「今やること」が表示されます。</p>
+          <button type="button" class="btn-small" onclick="openGcalSetupModal()">⚙ Googleカレンダー連携を設定する</button>
+        </div>
+        ${weekStripHtml}`;
       return;
     }
-    if (!tpl || tpl.tasks.length === 0) {
-      if (countPill) countPill.textContent = "0 / 0";
-      container.innerHTML = `<div class="all-done-box"><p style="font-size:14px;">今日のテンプレートにタスクがありません。「予定」タブから追加してください。</p></div>${weekStripHtml}`;
-      return;
+
+    const todayEvents = getEventsForDate(todayKey);
+    const allDayEvents = todayEvents.filter(e => e.isAllDay);
+    const timedEvents = todayEvents.filter(e => !e.isAllDay);
+    const nowMs = Date.now();
+    const activeEvents = timedEvents.filter(e => e.startMs <= nowMs && nowMs < e.endMs);
+    const upcomingEvents = timedEvents.filter(e => e.startMs > nowMs);
+
+    const allDayHtml = allDayEvents.length === 0 ? "" : `
+      <div class="badge-row">
+        ${allDayEvents.map(ev => `<span class="allday-chip">📌 終日：${escapeHtml(ev.title)}</span>`).join("")}
+      </div>`;
+
+    let nowCardHtml = "";
+    if (activeEvents.length > 0) {
+      nowCardHtml = activeEvents.map(ev => {
+        const remainMin = Math.max(1, Math.ceil((ev.endMs - nowMs) / 60000));
+        return `
+          <div class="task-card is-live">
+            <div class="task-step-label">
+              <span>🟢 今やること（${escapeHtml(ev.startTimeText)} 〜 ${escapeHtml(ev.endTimeText)}）</span>
+              <span>残り ${remainMin}分</span>
+            </div>
+            <div class="task-title">${escapeHtml(ev.title)}</div>
+            ${ev.location ? `<div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">📍 ${escapeHtml(ev.location)}</div>` : ""}
+            ${ev.description ? `<div class="task-memo-box">${escapeHtml(ev.description)}</div>` : ""}
+          </div>`;
+      }).join("");
+    } else if (upcomingEvents.length > 0) {
+      const next = upcomingEvents[0];
+      const untilMin = Math.max(1, Math.ceil((next.startMs - nowMs) / 60000));
+      nowCardHtml = `
+        <div class="all-done-box" style="background:var(--surface-subtle); border-color:var(--border);">
+          <div style="font-size:26px; margin-bottom:4px;">☕</div>
+          <div style="font-size:15px; font-weight:800; margin-bottom:4px;">今の時間帯に予定はありません</div>
+          <div style="font-size:13px; color:var(--muted);">⏭ 次の予定：<strong>${escapeHtml(next.startTimeText)}〜 ${escapeHtml(next.title)}</strong>（あと${untilMin}分）</div>
+        </div>`;
+    } else if (timedEvents.length > 0) {
+      nowCardHtml = `
+        <div class="all-done-box">
+          <div style="font-size:28px; margin-bottom:4px;">🎉</div>
+          <div style="font-size:15px; font-weight:800;">今日の時間指定の予定はすべて終了しました！</div>
+        </div>`;
+    } else {
+      nowCardHtml = `
+        <div class="all-done-box" style="background:var(--surface-subtle); border-color:var(--border);">
+          <div style="font-size:26px; margin-bottom:4px;">🌿</div>
+          <div style="font-size:14px; font-weight:700; color:var(--muted);">今日の時間指定の予定はありません</div>
+        </div>`;
     }
-    const completedIds = state.progress[todayKey] || [], remainingTasks = tpl.tasks.filter(t => !completedIds.includes(t.id));
-    const completedCount = tpl.tasks.length - remainingTasks.length, progressPercent = Math.round((completedCount / tpl.tasks.length) * 100);
-    if (countPill) countPill.textContent = `${completedCount} / ${tpl.tasks.length}`;
-    const showWorkStreak = isWorkTemplate(tpl);
-    const badgeRowHtml = `<div class="badge-row"><div class="template-badge" style="background:${tpl.color}">本日のモード：${escapeHtml(tpl.name)}</div>${showWorkStreak ? `<div class="streak-badge">🔥 仕事の日 連続達成：${getWorkDayStreak()}日</div>` : ""}</div>`;
-    if (remainingTasks.length === 0) {
-      container.innerHTML = `${badgeRowHtml}<div class="all-done-box"><div style="font-size:36px; margin-bottom:6px;">🎉</div><h3 style="margin-bottom:4px;">今日のタスクはすべて完了！</h3><p style="color:var(--muted); font-size:13px;">素晴らしい積み重ねです。</p><div class="home-sub-actions" style="margin-top:14px; justify-content:center;"><button class="btn-text" onclick="undoLastTask()">1つ前に戻す</button><button class="btn-text" onclick="resetTodayProgress()">最初からやり直す</button></div></div>${weekStripHtml}`;
-      return;
-    }
-    const currentTask = remainingTasks[0];
-    container.innerHTML = `${badgeRowHtml}<div class="task-card" key="${currentTask.id}"><div class="task-step-label">今やること (${completedCount + 1} / ${tpl.tasks.length})</div><div class="task-title">${escapeHtml(currentTask.text)}</div><button class="btn-complete" onclick="completeTask('${currentTask.id}')"><span>✓</span> 完了して次へ</button></div><div class="progress-box"><div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);"><span>今日の進捗</span><span>${completedCount} / ${tpl.tasks.length} 完了</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${progressPercent}%"></div></div></div>${completedCount > 0 ? `<div class="home-sub-actions"><button class="btn-text" onclick="undoLastTask()">1つ前のタスクに戻す</button></div>` : ""}${weekStripHtml}`;
+
+    const timelineHtml = timedEvents.length === 0 ? "" : `
+      <div style="margin-top:12px;">
+        <div style="font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:6px;">今日の予定一覧（${timedEvents.length}件）</div>
+        <ul class="today-schedule-list">
+          ${timedEvents.map(ev => {
+            const isNow = ev.startMs <= nowMs && nowMs < ev.endMs;
+            const isPast = ev.endMs <= nowMs;
+            return `
+              <li class="today-sched-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}">
+                <span class="today-sched-time">${escapeHtml(ev.startTimeText)}-${escapeHtml(ev.endTimeText)}</span>
+                <span class="item-text">${isNow ? "▶ " : ""}${escapeHtml(ev.title)}</span>
+              </li>`;
+          }).join("")}
+        </ul>
+      </div>`;
+
+    const syncNote = gcalCache.fetchedAt
+      ? `最終同期：${new Date(gcalCache.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+      : "未取得";
+
+    container.innerHTML = `
+      ${allDayHtml}
+      ${nowCardHtml}
+      ${timelineHtml}
+      <div style="margin-top:10px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <span>${gcalErrorMsg ? `<span style="color:#dc2626;">${escapeHtml(gcalErrorMsg)}</span>` : syncNote}</span>
+        <button type="button" class="btn-text" onclick="openGcalSetupModal()">連携設定</button>
+      </div>
+      ${weekStripHtml}`;
   }
-  window.completeTask = function(taskId) {
-    if (!state.progress[todayKey]) state.progress[todayKey] = [];
-    if (!state.progress[todayKey].includes(taskId)) { state.progress[todayKey].push(taskId); syncTodayWorkDayStatus(); saveState(); }
-    renderHomeTasks();
-  };
-  window.undoLastTask = function() { if (state.progress[todayKey]?.length) { state.progress[todayKey].pop(); syncTodayWorkDayStatus(); saveState(); renderHomeTasks(); } };
-  window.resetTodayProgress = function() { delete state.progress[todayKey]; delete state.completedWorkDays[todayKey]; saveState(); renderHomeTasks(); };
 
   function renderHomeSituations() {
     const area = document.getElementById("homeSituationsArea");
@@ -1589,7 +1370,7 @@ html
   };
   document.getElementById("divisionEditModal").addEventListener("click", e => { if (e.target.id === "divisionEditModal") closeDivisionModal(); });
 
-  // 予定タブ
+  // 予定タブ：Googleカレンダー表示＋🌟シール＋クリックで詳細表示
   function renderCalendar() {
     const year = calViewDate.getFullYear(), month = calViewDate.getMonth();
     document.getElementById("calMonthLabel").textContent = `${year}年 ${month + 1}月`;
@@ -1597,51 +1378,59 @@ html
     const firstDay = new Date(year, month, 1).getDay(), daysInMonth = new Date(year, month + 1, 0).getDate();
     for (let i = 0; i < firstDay; i++) html += `<div></div>`;
     for (let d = 1; d <= daysInMonth; d++) {
-      const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, tpl = getTemplateForDate(key), hasStar = !!(state.calendarStars?.[key]);
-      html += `<button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="selectCalendarDay('${key}')">${hasStar ? '<span class="cal-star">🌟</span>' : ''}<span>${d}</span><span class="cal-dot" style="background:${tpl.color}"></span></button>`;
+      const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const hasStar = !!(state.calendarStars?.[key]);
+      const dayEvents = getEventsForDate(key);
+      const previewChips = dayEvents.slice(0, 2).map(ev =>
+        `<div class="cal-ev-chip ${ev.isAllDay ? "allday" : ""}">${ev.isAllDay ? "" : escapeHtml(ev.startTimeText) + " "}${escapeHtml(ev.title)}</div>`
+      ).join("");
+      const moreHtml = dayEvents.length > 2 ? `<div class="cal-ev-more">+${dayEvents.length - 2}件</div>` : "";
+      html += `
+        <button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="selectCalendarDay('${key}')">
+          <div class="cal-day-top">
+            <span class="cal-day-num">${d}</span>
+            ${hasStar ? '<span class="cal-star">🌟</span>' : ''}
+          </div>
+          <div class="cal-ev-list">${previewChips}${moreHtml}</div>
+        </button>`;
     }
     document.getElementById("calGrid").innerHTML = html;
 
-    const overrideId = state.calendarOverrides[selectedDateKey], currentTpl = getTemplateForDate(selectedDateKey);
-    const hasSelectedStar = !!(state.calendarStars?.[selectedDateKey]), isCustomSelected = !!(currentTpl?.isCustom);
-    document.getElementById("dayEditor").innerHTML = `
-      <div style="font-size:13px; font-weight:700; margin-bottom:8px;">${selectedDateKey} のテンプレート設定 ${overrideId ? '<span style="color:var(--primary); font-size:11px;">(個別指定中)</span>' : '<span style="color:var(--muted); font-size:11px;">(曜日ルール適用)</span>'}</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${state.templates.map(t => `<button class="pill ${currentTpl.id === t.id ? "active" : ""}" style="${currentTpl.id === t.id ? `background:${t.color}` : ""}" onclick="setDateOverride('${selectedDateKey}', '${t.id}')">${escapeHtml(t.name)}</button>`).join("")}
-        ${overrideId ? `<button class="mini-btn" onclick="clearDateOverride('${selectedDateKey}')">基本ルールに戻す</button>` : ""}
-      </div>
-      ${isCustomSelected ? `<div id="calCustomTimelineHost" style="margin-top:12px;"></div>` : ""}
-      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <span style="font-size:12.5px; font-weight:700; color:var(--muted);">カレンダーシール</span>
-        <button type="button" class="btn-star-toggle ${hasSelectedStar ? "active" : ""}" onclick="toggleCalendarStar('${selectedDateKey}')">${hasSelectedStar ? "🌟 シールを貼っています（外す）" : "🌟 シールを貼る"}</button>
-      </div>`;
-    if (isCustomSelected) renderGoogleCalendarTimeline("calCustomTimelineHost", "cal_" + selectedDateKey, selectedDateKey);
+    const hasSelectedStar = !!(state.calendarStars?.[selectedDateKey]);
+    const selectedEvents = getEventsForDate(selectedDateKey);
+    const hasConfig = !!(state.gcalConfig?.url && state.gcalConfig?.key);
+    const dObj = parseDateKey(selectedDateKey);
+    const dateHeading = `${dObj.getMonth() + 1}月${dObj.getDate()}日(${WEEKDAYS[dObj.getDay()]})`;
 
-    document.getElementById("weekdayRules").innerHTML = WEEKDAYS.map((w, idx) => `<div class="rule-row"><strong>${w}曜日</strong><select onchange="setWeekdayRule(${idx}, this.value)" style="max-width:220px;">${state.templates.map(t => `<option value="${t.id}" ${state.weekdayRules[idx] === t.id ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("")}</select></div>`).join("");
+    document.getElementById("dayEditor").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <div style="font-size:14.5px; font-weight:800;">📅 ${dateHeading} の予定</div>
+        <button type="button" class="btn-star-toggle ${hasSelectedStar ? "active" : ""}" onclick="toggleCalendarStar('${selectedDateKey}')">
+          ${hasSelectedStar ? "🌟 シールを貼っています（外す）" : "🌟 シールを貼る"}
+        </button>
+      </div>
+      ${!hasConfig ? `
+        <div class="shopping-empty">Googleカレンダーが未連携です。<button type="button" class="btn-text" onclick="openGcalSetupModal()">連携設定を開く</button></div>
+      ` : selectedEvents.length === 0 ? `
+        <div class="shopping-empty">この日の予定はありません</div>
+      ` : selectedEvents.map(ev => `
+        <div class="day-detail-card">
+          <div class="day-detail-time">${ev.isAllDay ? "📌 終日" : `🕒 ${escapeHtml(ev.startTimeText)} 〜 ${escapeHtml(ev.endTimeText)}`}</div>
+          <div class="day-detail-title">${escapeHtml(ev.title)}</div>
+          ${ev.location ? `<div class="day-detail-meta">📍 ${escapeHtml(ev.location)}</div>` : ""}
+          ${ev.description ? `<div class="day-detail-meta">📝 ${escapeHtml(ev.description)}</div>` : ""}
+        </div>
+      `).join("")}`;
   }
   window.selectCalendarDay = function(key) { selectedDateKey = key; renderCalendar(); };
-  window.setDateOverride = function(dateKey, tplId) { state.calendarOverrides[dateKey] = tplId; saveState(); renderCalendar(); };
-  window.clearDateOverride = function(dateKey) { delete state.calendarOverrides[dateKey]; saveState(); renderCalendar(); };
   window.toggleCalendarStar = function(dateKey) {
     if (!state.calendarStars || typeof state.calendarStars !== "object") state.calendarStars = {};
     if (state.calendarStars[dateKey]) { delete state.calendarStars[dateKey]; showToast("🌟 シールを外しました"); }
     else { state.calendarStars[dateKey] = true; showToast("🌟 シールを貼りました！"); }
     saveState(); renderCalendar();
   };
-  window.setWeekdayRule = function(dayIdx, tplId) { state.weekdayRules[dayIdx] = tplId; saveState(); renderCalendar(); };
-  document.getElementById("prevMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderCalendar(); });
-  document.getElementById("nextMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderCalendar(); });
-
-  function renderTemplates() {
-    const pillsEl = document.getElementById("templatePills");
-    if (!state.templates.find(t => t.id === selectedTemplateId)) selectedTemplateId = state.templates[0]?.id;
-    pillsEl.innerHTML = state.templates.map(t => `<button class="pill ${t.id === selectedTemplateId ? "active" : ""}" style="${t.id === selectedTemplateId ? `background:${t.color}` : ""}" onclick="selectTemplate('${t.id}')">${t.isCustom ? "✨ " : ""}${escapeHtml(t.name)}</button>`).join("");
-    const tpl = state.templates.find(t => t.id === selectedTemplateId), listEl = document.getElementById("templateTaskList");
-    document.getElementById("customTemplateHintBox").style.display = tpl.isCustom ? "block" : "none";
-    document.getElementById("deleteTemplateBtn").style.display = tpl.isCustom ? "none" : "inline-block";
-    document.getElementById("editingTemplateTitle").textContent = tpl.isCustom ? `「${tpl.name}」の初期ひな形タスク` : `「${tpl.name}」のタスク順`;
-    listEl.innerHTML = tpl.tasks.length === 0 ? `<li style="color:var(--muted); font-size:13px;">まだタスクがありません</li>` : tpl.tasks.map((task, idx) => `<li class="item-card"><span style="color:var(--muted); font-size:12px; width:20px;">${idx + 1}.</span><span class="item-text">${escapeHtml(task.text)}</span><div class="mini-btns"><button class="mini-btn" onclick="moveTask(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button><button class="mini-btn" onclick="moveTask(${idx}, 1)" ${idx === tpl.tasks.length - 1 ? "disabled" : ""}>↓</button><button class="mini-btn danger" onclick="deleteTask(${idx})">✕</button></div></li>`).join("");
-  }
+  document.getElementById("prevMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderCalendar(); syncGoogleCalendar(false); });
+  document.getElementById("nextMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderCalendar(); syncGoogleCalendar(false); });
 
   // ○○の時にすること
   window.enterSituationsEditMode = function() { isEditingSituations = true; editingSituationId = null; renderSituations(); };
@@ -1707,39 +1496,7 @@ html
     const card = (state.situationCards || []).find(c => c.id === cardId);
     if (card) { card.items = card.items.filter(it => it.id !== itemId); saveState(); renderSituations(); }
   };
-
-  function renderSchedule() { renderCalendar(); renderTemplates(); renderSituations(); }
-  window.selectTemplate = function(id) { selectedTemplateId = id; renderTemplates(); };
-  window.moveTask = function(index, dir) {
-    const tpl = state.templates.find(t => t.id === selectedTemplateId), target = index + dir;
-    if (target < 0 || target >= tpl.tasks.length) return;
-    [tpl.tasks[index], tpl.tasks[target]] = [tpl.tasks[target], tpl.tasks[index]];
-    saveState(); renderTemplates();
-  };
-  window.deleteTask = function(index) { state.templates.find(t => t.id === selectedTemplateId).tasks.splice(index, 1); syncTodayWorkDayStatus(); saveState(); renderTemplates(); };
-  function addNewTask() {
-    const input = document.getElementById("newTaskText"), text = input.value.trim();
-    if (!text) return;
-    state.templates.find(t => t.id === selectedTemplateId).tasks.push({ id: uid(), text });
-    input.value = ""; syncTodayWorkDayStatus(); saveState(); renderTemplates();
-  }
-  document.getElementById("addTaskBtn").addEventListener("click", addNewTask);
-  document.getElementById("newTaskText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewTask(); });
-  function addNewTemplate() {
-    const input = document.getElementById("newTemplateName"), name = input.value.trim();
-    if (!name) return;
-    const newTpl = { id: uid(), name, color: COLORS[state.templates.length % COLORS.length], isCustom: false, tasks: [] };
-    state.templates.push(newTpl); selectedTemplateId = newTpl.id; input.value = ""; saveState(); renderSchedule();
-  }
-  document.getElementById("addTemplateBtn").addEventListener("click", addNewTemplate);
-  document.getElementById("newTemplateName").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewTemplate(); });
-  document.getElementById("deleteTemplateBtn").addEventListener("click", () => {
-    const tpl = state.templates.find(t => t.id === selectedTemplateId);
-    if (tpl?.isCustom) { alert("カスタム予定テンプレートは削除できません。"); return; }
-    if (state.templates.length <= 1) { alert("テンプレートは最低1つ必要です。"); return; }
-    state.templates = state.templates.filter(t => t.id !== selectedTemplateId);
-    selectedTemplateId = state.templates[0].id; saveState(); renderSchedule();
-  });
+  function renderSchedule() { renderCalendar(); renderSituations(); }
 
   // 会社管理：お掃除マップ
   function renderCleaningView() {
@@ -1952,7 +1709,7 @@ html
   document.getElementById("newQuoteAuthor").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addNewQuote(); });
   function renderCompany() { renderCleaningView(); renderShoppingAndTodo(); renderFittingRoom(); renderQuotesView(); }
 
-  // 記録タブ（日次Good/Bad ＋ 週次・月次チェックボックス）
+  // 記録タブ
   function getDailyStatsInRange(startDateKey, endDateKey) {
     const entries = Object.entries(state.records.daily || {}).filter(([k, v]) => k >= startDateKey && k <= endDateKey && v && v.score !== null && v.score !== undefined && v.score !== "");
     if (entries.length === 0) return { count: 0, avg: null };
@@ -2013,8 +1770,7 @@ html
   function getPeriodRec(kind) { return normalizeGoalListRecord(state.records[kind][getPeriodKey(kind)]); }
   function ensurePeriodRec(kind) { const k = getPeriodKey(kind); const r = normalizeGoalListRecord(state.records[kind][k]); state.records[kind][k] = r; return r; }
   function refreshGoalListContainer(kind) {
-    const rec = getPeriodRec(kind);
-    const listWrap = document.getElementById(`${kind}GoalsList`), statusEl = document.getElementById(`${kind}RecordStatus`);
+    const rec = getPeriodRec(kind), listWrap = document.getElementById(`${kind}GoalsList`), statusEl = document.getElementById(`${kind}RecordStatus`);
     if (listWrap) listWrap.innerHTML = buildGoalCheckListHtml(rec.goals, kind);
     if (statusEl) statusEl.textContent = state.records[kind][getPeriodKey(kind)] ? "✓ 保存済み" : "未保存";
   }
@@ -2093,8 +1849,7 @@ html
   window.copyPeriodForAI = function(kind) {
     const isW = kind === "weekly", rec = getPeriodRec(kind), summary = document.getElementById(`${kind}RecordSummary`).value.trim();
     if (rec.goals.length === 0 && !summary) { showToast("コピーする内容が入力されていません"); return; }
-    const title = isW ? `週次振り返り：${getWeekRangeLabel(recordWeekKey).label}` : `月次振り返り：${recordMonthKey.replace("-", "年")}月`;
-    const lbl = isW ? "週" : "月";
+    const title = isW ? `週次振り返り：${getWeekRangeLabel(recordWeekKey).label}` : `月次振り返り：${recordMonthKey.replace("-", "年")}月`, lbl = isW ? "週" : "月";
     copyToClipboard(`【${title}】\n\n■ ${lbl}の目標\n${formatGoalsForCopy(rec.goals)}\n\n■ ${lbl}のまとめ\n${summary || "（未入力）"}`, `目標と${lbl}のまとめをコピーしました 🤖`);
   };
   function renderRecords() { renderDailyRecordSection(); renderPeriodRecordSection("weekly"); renderPeriodRecordSection("monthly"); }
@@ -2143,7 +1898,9 @@ html
     if (!data || !data.stateJson) return false;
     if ((data.updatedAt || 0) > (state.updatedAt || 0)) {
       try {
+        const hadGcalUrl = state.gcalConfig?.url;
         state = migrateState(JSON.parse(data.stateJson)); saveState(true); renderCurrentTab();
+        if (!hadGcalUrl && state.gcalConfig?.url) syncGoogleCalendar(false);
         if (document.getElementById("cleaningEditModal").classList.contains("open")) renderCleaningModalList();
         if (document.getElementById("quotesEditModal").classList.contains("open")) renderQuotesModalList();
         if (showFeedback) showToast("他端末の最新データを反映しました ☁️");
@@ -2221,16 +1978,23 @@ html
     const now = new Date(), nowKey = formatDateKey(now);
     if (nowKey !== todayKey) { today = now; todayKey = nowKey; currentWeekKey = getWeekStartKey(now); currentMonthKey = formatMonthKey(now); updateHeaderDates(); renderCurrentTab(); }
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refreshDateIfChanged(); pullFromCloudIfNewer(true); } });
-  window.addEventListener("online", () => { pullFromCloudIfNewer(true); });
-
-  document.getElementById("openSyncBtn").addEventListener("click", () => {
-    const cfg = getSavedFbConfig();
-    if (cfg) document.getElementById("fbConfigInput").value = JSON.stringify(cfg, null, 2);
-    document.getElementById("syncModal").classList.add("open");
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") { refreshDateIfChanged(); pullFromCloudIfNewer(true); syncGoogleCalendar(false); }
   });
+  window.addEventListener("online", () => { pullFromCloudIfNewer(true); syncGoogleCalendar(false); });
+
+  document.getElementById("openSyncBtn").addEventListener("click", window.openGcalSetupModal);
   window.closeSyncModal = function() { document.getElementById("syncModal").classList.remove("open"); };
   document.getElementById("syncModal").addEventListener("click", e => { if (e.target.id === "syncModal") closeSyncModal(); });
+  document.getElementById("saveGcalBtn").addEventListener("click", async () => {
+    const url = document.getElementById("gcalGasUrlInput").value.trim();
+    const key = document.getElementById("gcalGasKeyInput").value.trim();
+    if (!url || !key) { alert("ウェブアプリのURLと合言葉の両方を入力してください。"); return; }
+    state.gcalConfig = { url, key };
+    saveState();
+    const ok = await syncGoogleCalendar(true);
+    if (ok) closeSyncModal();
+  });
   document.getElementById("saveFbConfigBtn").addEventListener("click", () => {
     const parsed = parseFirebaseConfig(document.getElementById("fbConfigInput").value);
     if (!parsed) { alert("Firebase設定が正しく読み取れませんでした。apiKey や projectId を含む設定を貼り付けてください。"); return; }
@@ -2270,11 +2034,14 @@ html
     reader.readAsText(file);
   });
 
-  // 初期起動
+  // 初期起動＆自動更新タイマー
   updateHeaderDates();
   renderHome();
   const initialFbConfig = getSavedFbConfig();
   if (initialFbConfig) initFirebase(initialFbConfig);
+  syncGoogleCalendar(false);
+  setInterval(() => { if (getActiveTab() === "home") renderHomeTasks(); }, 30000);
+  setInterval(() => { syncGoogleCalendar(false); }, 300000);
 </script>
 </body>
 </html>
