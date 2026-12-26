@@ -1,3 +1,4 @@
+
 html
 <!DOCTYPE html>
 <html lang="ja">
@@ -331,35 +332,41 @@ html
     .goal-check-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
     .goal-checkbox { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
-    /* カレンダー（Googleカレンダー予定の概要表示＋詳細） */
+    /* カレンダー（大きな予定の帯・🌟シール・服とメモモーダル） */
     .cal-wrapper { max-width: 820px; margin: 0 auto; }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 16px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-weekday { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0; font-weight: 700; }
     .cal-day { position: relative; min-height: 78px; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 5px; font-size: 12px; cursor: pointer; background: var(--surface); color: var(--text); text-align: left; overflow: hidden; }
     .cal-day:hover { background: var(--surface-subtle); }
     .cal-day.selected { border: 2px solid var(--primary); background: #fff5f7; }
     .cal-day.today .cal-day-num { color: var(--primary); font-weight: 900; }
-    .cal-day-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .cal-day-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 2px; }
     .cal-day-num { font-size: 12px; font-weight: 700; }
-    .cal-star { font-size: 11px; line-height: 1; pointer-events: none; }
-    .cal-ev-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .cal-ev-chip { font-size: 10px; line-height: 1.25; padding: 1.5px 4px; border-radius: 4px; background: #e8f5f1; color: #165941; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cal-ev-chip.allday { background: #fef3c7; color: #92400e; }
-    .cal-ev-more { font-size: 9.5px; color: var(--muted); font-weight: 700; padding-left: 2px; }
+    .cal-day-badges { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; line-height: 1; }
+    .cal-band { font-size: 10.5px; line-height: 1.25; padding: 3px 5px; border-radius: 6px; color: #fff; font-weight: 800; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     @media (max-width: 560px) {
       .cal-grid { gap: 3px; }
-      .cal-day { min-height: 58px; padding: 3px; border-radius: 8px; }
-      .cal-ev-chip { font-size: 9px; padding: 1px 2px; }
+      .cal-day { min-height: 60px; padding: 3px; border-radius: 8px; }
+      .cal-band { font-size: 9px; padding: 2px 3px; }
     }
-    .day-editor { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .day-detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
-    .day-detail-time { font-size: 11.5px; font-weight: 800; color: var(--teal); margin-bottom: 3px; }
-    .day-detail-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
-    .day-detail-meta { font-size: 12px; color: var(--muted); margin-top: 4px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
     .btn-star-toggle { padding: 7px 14px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .btn-star-toggle:hover { background: #fef3c7; }
     .btn-star-toggle.active { background: #fde68a; border-color: #f59e0b; color: #78350f; }
+
+    /* カレンダー日付モーダル内のコーデ組み合わせ */
+    .outfit-section-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .outfit-selected-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .outfit-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #e9f8f1; border: 1px solid #82d7b6; color: #165941; font-size: 12px; font-weight: 700; }
+    .outfit-picker-group { margin-top: 4px; }
+    .outfit-picker-cat { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .outfit-picker-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .outfit-pick-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; font-family: inherit; color: var(--text); cursor: pointer; }
+    .outfit-pick-btn.selected { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .day-detail-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
+    .day-detail-time { font-size: 11px; font-weight: 800; color: var(--teal); margin-bottom: 2px; }
+    .day-detail-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .day-detail-meta { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: pre-wrap; word-break: break-word; line-height: 1.45; }
 
     /* モーダル・トースト */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.45); backdrop-filter: blur(2px); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100; }
@@ -463,9 +470,7 @@ html
                 <div class="panel-icon-badge pink"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div>
                 <div><div class="panel-eyebrow">NOW &amp; TODAY'S SCHEDULE</div><div class="panel-heading">今のタスク</div></div>
               </div>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <button type="button" class="mini-btn" onclick="syncGoogleCalendar(true)">↻ 更新</button>
-              </div>
+              <button type="button" class="mini-btn" onclick="syncGoogleCalendar(true)">↻ 更新</button>
             </div>
             <div class="home-task-area" id="homeTaskArea" style="flex:1;"></div>
           </div>
@@ -543,7 +548,7 @@ html
           <div>
             <div class="hero-eyebrow">SCHEDULE &amp; CALENDAR</div>
             <h2 class="hero-title" style="font-size:26px;">予定<span class="accent-dot">.</span></h2>
-            <p class="hero-subtitle">Googleカレンダーの予定一覧・詳細確認と🌟シールの貼付、○○の時にすることを管理できます。</p>
+            <p class="hero-subtitle">日付をタップすると、その日の大きな予定・服装（試着室連携）・メモ・🌟シールを設定できます。</p>
           </div>
         </div>
         <div class="subtab-bar">
@@ -555,7 +560,7 @@ html
             <div class="cal-wrapper">
               <div class="section-header-row" style="margin-bottom:12px;">
                 <div class="section-heading">📅 カレンダー</div>
-                <button type="button" class="mini-btn" onclick="syncGoogleCalendar(true)">↻ Googleカレンダー更新</button>
+                <span style="font-size:12px; color:var(--muted);">日付をタップして服・メモ・予定を編集</span>
               </div>
               <div class="cal-header">
                 <button class="mini-btn" id="prevMonthBtn">◀</button>
@@ -563,7 +568,6 @@ html
                 <button class="mini-btn" id="nextMonthBtn">▶</button>
               </div>
               <div class="cal-grid" id="calGrid"></div>
-              <div class="day-editor" id="dayEditor"></div>
             </div>
           </div>
         </div>
@@ -647,7 +651,7 @@ html
         <div id="subtab-company-fitting" class="subtab-panel">
           <div class="content-panel">
             <div class="section-header-row"><div class="section-heading">👗 試着室</div></div>
-            <p class="section-sub">曜日ごとの服の雰囲気と、手持ちの服を種類別に一覧管理できます。</p>
+            <p class="section-sub">曜日ごとの服の雰囲気と、手持ちの服を種類別に一覧管理できます。カレンダーの日付タップ画面でも組み合わせて選べます。</p>
             <div class="vibe-table-card">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:12.5px; font-weight:800; color:var(--text);">📅 曜日ごとの服の雰囲気</span>
@@ -716,6 +720,50 @@ html
         </div>
       </section>
     </main>
+  </div>
+</div>
+
+<!-- カレンダー日付タップ画面モーダル（大きな予定帯・服組み合わせ・メモ・🌟シール・Google詳細ボタン） -->
+<div class="modal-backdrop" id="calDayModal">
+  <div class="modal-card">
+    <div class="modal-title">
+      <span id="calDayModalTitle">📅 予定・コーデ・メモ</span>
+      <button type="button" class="mini-btn" onclick="closeCalDayModal()">✕</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:12px; font-weight:700; color:var(--muted);">カレンダーシール</span>
+      <button type="button" class="btn-star-toggle" id="calDayStarBtn" onclick="toggleCalDayModalStar()">🌟 シールを貼る</button>
+    </div>
+
+    <div>
+      <label class="field-label">🎀 この日の大きな予定（カレンダーの帯に表示）</label>
+      <input type="text" id="calDayTitleInput" placeholder="例：彼氏とデート、ダンス、旅行など" oninput="autoSaveCalDayFields()" />
+      <div class="color-dots" id="calDayColorDots" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="outfit-section-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:12.5px; font-weight:800;">👗 この日の服（試着室から組み合わせ）</span>
+        <span id="calDayVibeHint" style="font-size:11.5px; font-weight:700; color:var(--teal);"></span>
+      </div>
+      <div class="outfit-selected-chips" id="calDaySelectedOutfit"></div>
+      <div id="calDayOutfitPicker"></div>
+    </div>
+
+    <div>
+      <label class="field-label">📝 メモ</label>
+      <textarea id="calDayMemoInput" placeholder="持ち物や待ち合わせ時間など、その日のメモを自由に書けます" style="min-height:84px;" oninput="autoSaveCalDayFields()"></textarea>
+    </div>
+
+    <div style="border-top:1px dashed var(--border); padding-top:10px;">
+      <button type="button" class="mini-btn" id="calDayGcalToggleBtn" onclick="toggleCalDayGcalDetails()">📅 Googleカレンダーの予定を見る</button>
+      <div id="calDayGcalArea" style="display:none; margin-top:8px;"></div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" class="btn-small" onclick="closeCalDayModal()">保存して閉じる</button>
+    </div>
   </div>
 </div>
 
@@ -793,18 +841,14 @@ html
 <div class="modal-backdrop" id="syncModal">
   <div class="modal-card">
     <div class="modal-title"><span>☁️ 同期・Googleカレンダー設定</span><button class="mini-btn" onclick="closeSyncModal()">✕</button></div>
-
     <div class="sync-box">
       <div style="font-size:13px; font-weight:700;">📅 Googleカレンダー連携（GAS）</div>
       <p style="font-size:12px; color:var(--muted); line-height:1.5;">Google Apps Scriptで発行したウェブアプリのURLと合言葉を入力すると、予定を自動取得します。</p>
       <div><label class="field-label">ウェブアプリのURL</label><input type="text" id="gcalGasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12.5px;" /></div>
       <div><label class="field-label">合言葉（SECRET_KEY）</label><input type="text" id="gcalGasKeyInput" placeholder="例：azuma2026" style="font-size:12.5px;" /></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-small" id="saveGcalBtn" style="background:var(--teal);">保存してカレンダーを取得</button>
-      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn-small" id="saveGcalBtn" style="background:var(--teal);">保存してカレンダーを取得</button></div>
       <div id="gcalStatusMsg" style="font-size:12px; color:var(--muted);"></div>
     </div>
-
     <div class="sync-box">
       <div style="font-size:13px; font-weight:700;">1. Firebase設定（PC・スマホ同期）</div>
       <p style="font-size:12px; color:var(--muted); line-height:1.5;">Firebaseコンソールでコピーした <code>firebaseConfig</code> をそのまま貼り付けてください。</p>
@@ -851,6 +895,7 @@ html
   const FB_CONFIG_KEY = "nextone_fb_config_v1";
   const GCAL_CACHE_KEY = "nextone_gcal_cache_v1";
   const COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
+  const BAND_COLORS = ["#f41e4e", "#ec4899", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6"];
   const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
   const MONDAY_FIRST_INDICES = [1, 2, 3, 4, 5, 6, 0];
   const TAB_LABELS = { home: "HOME", divisions: "事業部", schedule: "予定", company: "会社管理", records: "記録" };
@@ -886,6 +931,7 @@ html
   const defaultData = {
     gcalConfig: { url: "", key: "" },
     calendarStars: {},
+    calendarDays: {},
     situationCards: [
       { id: "sit1", title: "やる気が出ない時", items: [{ id: "si1", text: "とりあえず1分だけ机に座ってみる" }, { id: "si2", text: "好きな飲み物を淹れて深呼吸する" }] },
       { id: "sit2", title: "5分スキマ時間ができた時", items: [{ id: "si3", text: "お掃除マップを1つだけ進める" }, { id: "si4", text: "名言集を1つ読み返す" }] }
@@ -928,6 +974,17 @@ html
     const merged = Object.assign({}, base, parsed || {});
     if (!merged.gcalConfig || typeof merged.gcalConfig !== "object") merged.gcalConfig = { url: "", key: "" };
     merged.gcalConfig = { url: String(merged.gcalConfig.url || ""), key: String(merged.gcalConfig.key || "") };
+    if (!merged.calendarDays || typeof merged.calendarDays !== "object") merged.calendarDays = {};
+    Object.keys(merged.calendarDays).forEach(dk => {
+      const cd = merged.calendarDays[dk];
+      if (!cd || typeof cd !== "object") { delete merged.calendarDays[dk]; return; }
+      merged.calendarDays[dk] = {
+        title: String(cd.title || ""),
+        color: cd.color || BAND_COLORS[0],
+        outfitIds: Array.isArray(cd.outfitIds) ? cd.outfitIds : [],
+        memo: String(cd.memo || "")
+      };
+    });
     if (!Array.isArray(merged.quotes)) merged.quotes = base.quotes;
     if (!Array.isArray(merged.divisions) || merged.divisions.length !== 3) merged.divisions = base.divisions;
     else {
@@ -976,6 +1033,7 @@ html
   let editingQuoteId = null, editingCleaningId = null, editingDivisionId = null, memoModalDivisionId = null;
   let modalMilestonesDraft = [], editingSituationId = null, isEditingSituations = false, modalSelectedColor = COLORS[0];
   let shoppingSide = "todo", selectedClothesFilter = "ALL";
+  let calModalDateKey = null, calModalGcalExpanded = false;
   const removingItemKeys = new Set();
   let today = new Date(), todayKey = formatDateKey(today), currentWeekKey = getWeekStartKey(today), currentMonthKey = formatMonthKey(today);
   let calViewDate = new Date(today.getFullYear(), today.getMonth(), 1), selectedDateKey = todayKey;
@@ -996,22 +1054,18 @@ html
   function loadGcalCache() {
     try {
       const raw = localStorage.getItem(GCAL_CACHE_KEY);
-      if (raw) {
-        const p = JSON.parse(raw);
-        if (p && Array.isArray(p.events)) return { events: p.events, fetchedAt: p.fetchedAt || 0 };
-      }
+      if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.events)) return { events: p.events, fetchedAt: p.fetchedAt || 0 }; }
     } catch (e) {}
     return { events: [], fetchedAt: 0 };
   }
-  function saveGcalCache() {
-    try { localStorage.setItem(GCAL_CACHE_KEY, JSON.stringify(gcalCache)); } catch (e) {}
-  }
+  function saveGcalCache() { try { localStorage.setItem(GCAL_CACHE_KEY, JSON.stringify(gcalCache)); } catch (e) {} }
 
   function getActiveTab() { return document.querySelector(".nav-btn.active")?.dataset.tab || "home"; }
   window.switchTab = function(tab) { document.querySelector(`.nav-btn[data-tab="${tab}"]`)?.click(); };
   function activateSubTab(subtabName) { document.querySelector(`.subtab-btn[data-subtab="${subtabName}"]`)?.click(); }
   window.openDailyRecordFromHome = function() { window.switchTab("records"); activateSubTab("records-daily"); };
   window.openSituationsFromHome = function() { isEditingSituations = true; editingSituationId = null; window.switchTab("schedule"); activateSubTab("schedule-situations"); renderSituations(); };
+  window.openFittingRoomFromCalModal = function() { closeCalDayModal(); window.switchTab("company"); activateSubTab("company-fitting"); };
   window.openCalendarAtDate = function(dateKey) {
     if (dateKey) { selectedDateKey = dateKey; const d = parseDateKey(dateKey); calViewDate = new Date(d.getFullYear(), d.getMonth(), 1); }
     window.switchTab("schedule"); activateSubTab("schedule-calendar");
@@ -1048,30 +1102,21 @@ html
       .sort((a, b) => (a.isAllDay === b.isAllDay ? a.startMs - b.startMs : (a.isAllDay ? -1 : 1)));
   }
   async function syncGoogleCalendar(manual = false) {
-    const url = (state.gcalConfig?.url || "").trim();
-    const key = (state.gcalConfig?.key || "").trim();
-    if (!url || !key) {
-      if (manual) window.openGcalSetupModal();
-      return false;
-    }
+    const url = (state.gcalConfig?.url || "").trim(), key = (state.gcalConfig?.key || "").trim();
+    if (!url || !key) { if (manual) window.openGcalSetupModal(); return false; }
     if (gcalSyncing) return false;
-    gcalSyncing = true;
-    gcalErrorMsg = "";
+    gcalSyncing = true; gcalErrorMsg = "";
     const statusEl = document.getElementById("gcalStatusMsg");
     if (statusEl) statusEl.textContent = "取得中...";
-
     try {
       const calStart = new Date(calViewDate.getFullYear(), calViewDate.getMonth(), 1);
       const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7);
       const rangeStart = calStart < todayStart ? calStart : todayStart;
-
       const calEnd = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 0);
       const futureEnd = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 35);
       const rangeEnd = calEnd > futureEnd ? calEnd : futureEnd;
-
       const sep = url.includes("?") ? "&" : "?";
-      const reqUrl = `${url}${sep}key=${encodeURIComponent(key)}&start=${formatDateKey(rangeStart)}&end=${formatDateKey(rangeEnd)}`;
-      const res = await fetch(reqUrl);
+      const res = await fetch(`${url}${sep}key=${encodeURIComponent(key)}&start=${formatDateKey(rangeStart)}&end=${formatDateKey(rangeEnd)}`);
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "取得に失敗しました");
       gcalCache = { events: Array.isArray(data.events) ? data.events : [], fetchedAt: Date.now() };
@@ -1086,9 +1131,7 @@ html
       if (manual) showToast("Googleカレンダーの取得に失敗しました");
       renderCurrentTab();
       return false;
-    } finally {
-      gcalSyncing = false;
-    }
+    } finally { gcalSyncing = false; }
   }
   window.syncGoogleCalendar = syncGoogleCalendar;
 
@@ -1148,101 +1191,37 @@ html
 
   // HOME: Googleカレンダー連携「今のタスク」
   function renderHomeTasks() {
-    const container = document.getElementById("homeTaskArea");
-    const weekStripHtml = buildWeekStripHtml();
+    const container = document.getElementById("homeTaskArea"), weekStripHtml = buildWeekStripHtml();
     const hasConfig = !!(state.gcalConfig?.url && state.gcalConfig?.key);
-
     if (!hasConfig) {
-      container.innerHTML = `
-        <div class="all-done-box" style="background:#fffbeb; border-color:#fde68a;">
-          <div style="font-size:28px; margin-bottom:6px;">📅</div>
-          <h3 style="margin-bottom:6px; font-size:16px;">Googleカレンダーと連携しましょう</h3>
-          <p style="color:var(--muted); font-size:13px; margin-bottom:14px;">設定すると、Googleカレンダーで入れた予定の時間になったら、自動でここに「今やること」が表示されます。</p>
-          <button type="button" class="btn-small" onclick="openGcalSetupModal()">⚙ Googleカレンダー連携を設定する</button>
-        </div>
-        ${weekStripHtml}`;
+      container.innerHTML = `<div class="all-done-box" style="background:#fffbeb; border-color:#fde68a;"><div style="font-size:28px; margin-bottom:6px;">📅</div><h3 style="margin-bottom:6px; font-size:16px;">Googleカレンダーと連携しましょう</h3><p style="color:var(--muted); font-size:13px; margin-bottom:14px;">設定すると、Googleカレンダーで入れた予定の時間になったら、自動でここに「今やること」が表示されます。</p><button type="button" class="btn-small" onclick="openGcalSetupModal()">⚙ Googleカレンダー連携を設定する</button></div>${weekStripHtml}`;
       return;
     }
-
-    const todayEvents = getEventsForDate(todayKey);
-    const allDayEvents = todayEvents.filter(e => e.isAllDay);
-    const timedEvents = todayEvents.filter(e => !e.isAllDay);
-    const nowMs = Date.now();
-    const activeEvents = timedEvents.filter(e => e.startMs <= nowMs && nowMs < e.endMs);
-    const upcomingEvents = timedEvents.filter(e => e.startMs > nowMs);
-
-    const allDayHtml = allDayEvents.length === 0 ? "" : `
-      <div class="badge-row">
-        ${allDayEvents.map(ev => `<span class="allday-chip">📌 終日：${escapeHtml(ev.title)}</span>`).join("")}
-      </div>`;
+    const todayEvents = getEventsForDate(todayKey), allDayEvents = todayEvents.filter(e => e.isAllDay), timedEvents = todayEvents.filter(e => !e.isAllDay), nowMs = Date.now();
+    const activeEvents = timedEvents.filter(e => e.startMs <= nowMs && nowMs < e.endMs), upcomingEvents = timedEvents.filter(e => e.startMs > nowMs);
+    const allDayHtml = allDayEvents.length === 0 ? "" : `<div class="badge-row">${allDayEvents.map(ev => `<span class="allday-chip">📌 終日：${escapeHtml(ev.title)}</span>`).join("")}</div>`;
 
     let nowCardHtml = "";
     if (activeEvents.length > 0) {
       nowCardHtml = activeEvents.map(ev => {
         const remainMin = Math.max(1, Math.ceil((ev.endMs - nowMs) / 60000));
-        return `
-          <div class="task-card is-live">
-            <div class="task-step-label">
-              <span>🟢 今やること（${escapeHtml(ev.startTimeText)} 〜 ${escapeHtml(ev.endTimeText)}）</span>
-              <span>残り ${remainMin}分</span>
-            </div>
-            <div class="task-title">${escapeHtml(ev.title)}</div>
-            ${ev.location ? `<div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">📍 ${escapeHtml(ev.location)}</div>` : ""}
-            ${ev.description ? `<div class="task-memo-box">${escapeHtml(ev.description)}</div>` : ""}
-          </div>`;
+        return `<div class="task-card is-live"><div class="task-step-label"><span>🟢 今やること（${escapeHtml(ev.startTimeText)} 〜 ${escapeHtml(ev.endTimeText)}）</span><span>残り ${remainMin}分</span></div><div class="task-title">${escapeHtml(ev.title)}</div>${ev.location ? `<div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">📍 ${escapeHtml(ev.location)}</div>` : ""}${ev.description ? `<div class="task-memo-box">${escapeHtml(ev.description)}</div>` : ""}</div>`;
       }).join("");
     } else if (upcomingEvents.length > 0) {
-      const next = upcomingEvents[0];
-      const untilMin = Math.max(1, Math.ceil((next.startMs - nowMs) / 60000));
-      nowCardHtml = `
-        <div class="all-done-box" style="background:var(--surface-subtle); border-color:var(--border);">
-          <div style="font-size:26px; margin-bottom:4px;">☕</div>
-          <div style="font-size:15px; font-weight:800; margin-bottom:4px;">今の時間帯に予定はありません</div>
-          <div style="font-size:13px; color:var(--muted);">⏭ 次の予定：<strong>${escapeHtml(next.startTimeText)}〜 ${escapeHtml(next.title)}</strong>（あと${untilMin}分）</div>
-        </div>`;
+      const next = upcomingEvents[0], untilMin = Math.max(1, Math.ceil((next.startMs - nowMs) / 60000));
+      nowCardHtml = `<div class="all-done-box" style="background:var(--surface-subtle); border-color:var(--border);"><div style="font-size:26px; margin-bottom:4px;">☕</div><div style="font-size:15px; font-weight:800; margin-bottom:4px;">今の時間帯に予定はありません</div><div style="font-size:13px; color:var(--muted);">⏭ 次の予定：<strong>${escapeHtml(next.startTimeText)}〜 ${escapeHtml(next.title)}</strong>（あと${untilMin}分）</div></div>`;
     } else if (timedEvents.length > 0) {
-      nowCardHtml = `
-        <div class="all-done-box">
-          <div style="font-size:28px; margin-bottom:4px;">🎉</div>
-          <div style="font-size:15px; font-weight:800;">今日の時間指定の予定はすべて終了しました！</div>
-        </div>`;
+      nowCardHtml = `<div class="all-done-box"><div style="font-size:28px; margin-bottom:4px;">🎉</div><div style="font-size:15px; font-weight:800;">今日の時間指定の予定はすべて終了しました！</div></div>`;
     } else {
-      nowCardHtml = `
-        <div class="all-done-box" style="background:var(--surface-subtle); border-color:var(--border);">
-          <div style="font-size:26px; margin-bottom:4px;">🌿</div>
-          <div style="font-size:14px; font-weight:700; color:var(--muted);">今日の時間指定の予定はありません</div>
-        </div>`;
+      nowCardHtml = `<div class="all-done-box" style="background:var(--surface-subtle); border-color:var(--border);"><div style="font-size:26px; margin-bottom:4px;">🌿</div><div style="font-size:14px; font-weight:700; color:var(--muted);">今日の時間指定の予定はありません</div></div>`;
     }
 
-    const timelineHtml = timedEvents.length === 0 ? "" : `
-      <div style="margin-top:12px;">
-        <div style="font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:6px;">今日の予定一覧（${timedEvents.length}件）</div>
-        <ul class="today-schedule-list">
-          ${timedEvents.map(ev => {
-            const isNow = ev.startMs <= nowMs && nowMs < ev.endMs;
-            const isPast = ev.endMs <= nowMs;
-            return `
-              <li class="today-sched-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}">
-                <span class="today-sched-time">${escapeHtml(ev.startTimeText)}-${escapeHtml(ev.endTimeText)}</span>
-                <span class="item-text">${isNow ? "▶ " : ""}${escapeHtml(ev.title)}</span>
-              </li>`;
-          }).join("")}
-        </ul>
-      </div>`;
-
-    const syncNote = gcalCache.fetchedAt
-      ? `最終同期：${new Date(gcalCache.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
-      : "未取得";
-
-    container.innerHTML = `
-      ${allDayHtml}
-      ${nowCardHtml}
-      ${timelineHtml}
-      <div style="margin-top:10px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <span>${gcalErrorMsg ? `<span style="color:#dc2626;">${escapeHtml(gcalErrorMsg)}</span>` : syncNote}</span>
-        <button type="button" class="btn-text" onclick="openGcalSetupModal()">連携設定</button>
-      </div>
-      ${weekStripHtml}`;
+    const timelineHtml = timedEvents.length === 0 ? "" : `<div style="margin-top:12px;"><div style="font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:6px;">今日の予定一覧（${timedEvents.length}件）</div><ul class="today-schedule-list">${timedEvents.map(ev => {
+      const isNow = ev.startMs <= nowMs && nowMs < ev.endMs, isPast = ev.endMs <= nowMs;
+      return `<li class="today-sched-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}"><span class="today-sched-time">${escapeHtml(ev.startTimeText)}-${escapeHtml(ev.endTimeText)}</span><span class="item-text">${isNow ? "▶ " : ""}${escapeHtml(ev.title)}</span></li>`;
+    }).join("")}</ul></div>`;
+    const syncNote = gcalCache.fetchedAt ? `最終同期：${new Date(gcalCache.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "未取得";
+    container.innerHTML = `${allDayHtml}${nowCardHtml}${timelineHtml}<div style="margin-top:10px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><span>${gcalErrorMsg ? `<span style="color:#dc2626;">${escapeHtml(gcalErrorMsg)}</span>` : syncNote}</span><button type="button" class="btn-text" onclick="openGcalSetupModal()">連携設定</button></div>${weekStripHtml}`;
   }
 
   function renderHomeSituations() {
@@ -1370,7 +1349,22 @@ html
   };
   document.getElementById("divisionEditModal").addEventListener("click", e => { if (e.target.id === "divisionEditModal") closeDivisionModal(); });
 
-  // 予定タブ：Googleカレンダー表示＋🌟シール＋クリックで詳細表示
+  // 予定タブ：月カレンダー（フリーの大きな予定の帯・🌟シール・タップで服/メモ/Google詳細ボタン）
+  function getCalDayData(dateKey) {
+    if (!state.calendarDays) state.calendarDays = {};
+    return state.calendarDays[dateKey] || { title: "", color: BAND_COLORS[0], outfitIds: [], memo: "" };
+  }
+  function ensureCalDayData(dateKey) {
+    if (!state.calendarDays) state.calendarDays = {};
+    if (!state.calendarDays[dateKey]) state.calendarDays[dateKey] = { title: "", color: BAND_COLORS[0], outfitIds: [], memo: "" };
+    return state.calendarDays[dateKey];
+  }
+  function cleanupCalDayIfEmpty(dateKey) {
+    const cd = state.calendarDays?.[dateKey];
+    if (!cd) return;
+    if (!cd.title.trim() && (!cd.outfitIds || cd.outfitIds.length === 0) && !cd.memo.trim()) delete state.calendarDays[dateKey];
+  }
+
   function renderCalendar() {
     const year = calViewDate.getFullYear(), month = calViewDate.getMonth();
     document.getElementById("calMonthLabel").textContent = `${year}年 ${month + 1}月`;
@@ -1380,55 +1374,157 @@ html
     for (let d = 1; d <= daysInMonth; d++) {
       const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const hasStar = !!(state.calendarStars?.[key]);
-      const dayEvents = getEventsForDate(key);
-      const previewChips = dayEvents.slice(0, 2).map(ev =>
-        `<div class="cal-ev-chip ${ev.isAllDay ? "allday" : ""}">${ev.isAllDay ? "" : escapeHtml(ev.startTimeText) + " "}${escapeHtml(ev.title)}</div>`
-      ).join("");
-      const moreHtml = dayEvents.length > 2 ? `<div class="cal-ev-more">+${dayEvents.length - 2}件</div>` : "";
+      const dayData = getCalDayData(key);
+      const validIds = new Set((state.fittingRoom?.items || []).map(it => it.id));
+      const hasOutfit = (dayData.outfitIds || []).some(id => validIds.has(id));
+      const hasMemo = !!(dayData.memo && dayData.memo.trim());
       html += `
-        <button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="selectCalendarDay('${key}')">
+        <button class="cal-day ${key === selectedDateKey ? "selected" : ""} ${key === todayKey ? "today" : ""}" onclick="openCalDayModal('${key}')">
           <div class="cal-day-top">
             <span class="cal-day-num">${d}</span>
-            ${hasStar ? '<span class="cal-star">🌟</span>' : ''}
+            <span class="cal-day-badges">${hasOutfit ? "👗" : ""}${hasMemo ? "📝" : ""}${hasStar ? "🌟" : ""}</span>
           </div>
-          <div class="cal-ev-list">${previewChips}${moreHtml}</div>
+          ${dayData.title ? `<div class="cal-band" style="background:${dayData.color || BAND_COLORS[0]};">${escapeHtml(dayData.title)}</div>` : ""}
         </button>`;
     }
     document.getElementById("calGrid").innerHTML = html;
+  }
 
-    const hasSelectedStar = !!(state.calendarStars?.[selectedDateKey]);
-    const selectedEvents = getEventsForDate(selectedDateKey);
+  window.openCalDayModal = function(dateKey) {
+    selectedDateKey = dateKey;
+    calModalDateKey = dateKey;
+    calModalGcalExpanded = false;
+    renderCalendar();
+
+    const dObj = parseDateKey(dateKey), dow = dObj.getDay();
+    document.getElementById("calDayModalTitle").textContent = `📅 ${dObj.getMonth() + 1}月${dObj.getDate()}日(${WEEKDAYS[dow]})`;
+    const dayData = getCalDayData(dateKey);
+    document.getElementById("calDayTitleInput").value = dayData.title || "";
+    document.getElementById("calDayMemoInput").value = dayData.memo || "";
+
+    const vibe = state.fittingRoom?.weekdayVibes?.[dow] || "";
+    document.getElementById("calDayVibeHint").textContent = vibe ? `💡 ${WEEKDAYS[dow]}曜の雰囲気：${vibe}` : "";
+
+    document.getElementById("calDayGcalArea").style.display = "none";
+    document.getElementById("calDayGcalToggleBtn").textContent = "📅 Googleカレンダーの予定を見る";
+
+    renderCalDayModalStarBtn();
+    renderCalDayModalColors();
+    renderCalDayModalOutfits();
+    document.getElementById("calDayModal").classList.add("open");
+  };
+  window.closeCalDayModal = function() {
+    if (calModalDateKey) cleanupCalDayIfEmpty(calModalDateKey);
+    calModalDateKey = null;
+    document.getElementById("calDayModal").classList.remove("open");
+    renderCalendar();
+  };
+  document.getElementById("calDayModal").addEventListener("click", e => { if (e.target.id === "calDayModal") closeCalDayModal(); });
+
+  function renderCalDayModalStarBtn() {
+    if (!calModalDateKey) return;
+    const hasStar = !!(state.calendarStars?.[calModalDateKey]);
+    const btn = document.getElementById("calDayStarBtn");
+    btn.classList.toggle("active", hasStar);
+    btn.textContent = hasStar ? "🌟 シールを貼っています（外す）" : "🌟 シールを貼る";
+  }
+  window.toggleCalDayModalStar = function() {
+    if (!calModalDateKey) return;
+    if (!state.calendarStars || typeof state.calendarStars !== "object") state.calendarStars = {};
+    if (state.calendarStars[calModalDateKey]) { delete state.calendarStars[calModalDateKey]; showToast("🌟 シールを外しました"); }
+    else { state.calendarStars[calModalDateKey] = true; showToast("🌟 シールを貼りました！"); }
+    saveState(); renderCalDayModalStarBtn(); renderCalendar();
+  };
+
+  function renderCalDayModalColors() {
+    if (!calModalDateKey) return;
+    const curColor = getCalDayData(calModalDateKey).color || BAND_COLORS[0];
+    document.getElementById("calDayColorDots").innerHTML = BAND_COLORS.map(c =>
+      `<button type="button" class="color-dot-btn ${curColor === c ? "selected" : ""}" style="background:${c};" onclick="selectCalDayColor('${c}')"></button>`
+    ).join("");
+  }
+  window.selectCalDayColor = function(color) {
+    if (!calModalDateKey) return;
+    const cd = ensureCalDayData(calModalDateKey);
+    cd.color = color; saveState(); renderCalDayModalColors(); renderCalendar();
+  };
+  window.autoSaveCalDayFields = function() {
+    if (!calModalDateKey) return;
+    const cd = ensureCalDayData(calModalDateKey);
+    cd.title = document.getElementById("calDayTitleInput").value;
+    cd.memo = document.getElementById("calDayMemoInput").value;
+    cleanupCalDayIfEmpty(calModalDateKey);
+    saveState(); renderCalendar();
+  };
+
+  function renderCalDayModalOutfits() {
+    if (!calModalDateKey) return;
+    const fr = state.fittingRoom, items = fr.items || [], categories = fr.categories || [];
+    const dayData = getCalDayData(calModalDateKey);
+    const validIds = (dayData.outfitIds || []).filter(id => items.some(it => it.id === id));
+
+    const chipsEl = document.getElementById("calDaySelectedOutfit");
+    chipsEl.innerHTML = validIds.length === 0
+      ? `<span style="font-size:12px; color:var(--muted);">まだ服が選ばれていません（下からタップで組み合わせ）</span>`
+      : validIds.map(id => {
+          const it = items.find(x => x.id === id);
+          return `<span class="outfit-chip">${escapeHtml(it.name)} <button type="button" style="border:none; background:none; color:#165941; font-weight:800; cursor:pointer;" onclick="toggleCalDayOutfit('${it.id}')">✕</button></span>`;
+        }).join("");
+
+    const pickerEl = document.getElementById("calDayOutfitPicker");
+    if (items.length === 0) {
+      pickerEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">試着室にまだ服が登録されていません。<button type="button" class="btn-text" onclick="openFittingRoomFromCalModal()">試着室で服を登録する →</button></div>`;
+      return;
+    }
+    const selectedSet = new Set(validIds);
+    pickerEl.innerHTML = categories.map(cat => {
+      const catItems = items.filter(it => it.category === cat);
+      if (catItems.length === 0) return "";
+      return `
+        <div class="outfit-picker-group">
+          <div class="outfit-picker-cat">${escapeHtml(cat)}</div>
+          <div class="outfit-picker-pills">
+            ${catItems.map(it => `<button type="button" class="outfit-pick-btn ${selectedSet.has(it.id) ? "selected" : ""}" onclick="toggleCalDayOutfit('${it.id}')">${escapeHtml(it.name)}</button>`).join("")}
+          </div>
+        </div>`;
+    }).join("");
+  }
+  window.toggleCalDayOutfit = function(itemId) {
+    if (!calModalDateKey) return;
+    const cd = ensureCalDayData(calModalDateKey);
+    const idx = cd.outfitIds.indexOf(itemId);
+    if (idx === -1) cd.outfitIds.push(itemId);
+    else cd.outfitIds.splice(idx, 1);
+    cleanupCalDayIfEmpty(calModalDateKey);
+    saveState(); renderCalDayModalOutfits(); renderCalendar();
+  };
+
+  window.toggleCalDayGcalDetails = function() {
+    if (!calModalDateKey) return;
+    calModalGcalExpanded = !calModalGcalExpanded;
+    const area = document.getElementById("calDayGcalArea"), btn = document.getElementById("calDayGcalToggleBtn");
+    if (!calModalGcalExpanded) {
+      area.style.display = "none"; btn.textContent = "📅 Googleカレンダーの予定を見る"; return;
+    }
+    btn.textContent = "▲ Googleカレンダーの予定を閉じる";
+    area.style.display = "block";
     const hasConfig = !!(state.gcalConfig?.url && state.gcalConfig?.key);
-    const dObj = parseDateKey(selectedDateKey);
-    const dateHeading = `${dObj.getMonth() + 1}月${dObj.getDate()}日(${WEEKDAYS[dObj.getDay()]})`;
-
-    document.getElementById("dayEditor").innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-        <div style="font-size:14.5px; font-weight:800;">📅 ${dateHeading} の予定</div>
-        <button type="button" class="btn-star-toggle ${hasSelectedStar ? "active" : ""}" onclick="toggleCalendarStar('${selectedDateKey}')">
-          ${hasSelectedStar ? "🌟 シールを貼っています（外す）" : "🌟 シールを貼る"}
-        </button>
-      </div>
-      ${!hasConfig ? `
-        <div class="shopping-empty">Googleカレンダーが未連携です。<button type="button" class="btn-text" onclick="openGcalSetupModal()">連携設定を開く</button></div>
-      ` : selectedEvents.length === 0 ? `
-        <div class="shopping-empty">この日の予定はありません</div>
-      ` : selectedEvents.map(ev => `
+    const events = getEventsForDate(calModalDateKey);
+    if (!hasConfig) {
+      area.innerHTML = `<div class="shopping-empty">Googleカレンダーが未連携です。<button type="button" class="btn-text" onclick="closeCalDayModal(); openGcalSetupModal();">連携設定を開く</button></div>`;
+    } else if (events.length === 0) {
+      area.innerHTML = `<div class="shopping-empty">この日のGoogleカレンダー予定はありません</div>`;
+    } else {
+      area.innerHTML = events.map(ev => `
         <div class="day-detail-card">
           <div class="day-detail-time">${ev.isAllDay ? "📌 終日" : `🕒 ${escapeHtml(ev.startTimeText)} 〜 ${escapeHtml(ev.endTimeText)}`}</div>
           <div class="day-detail-title">${escapeHtml(ev.title)}</div>
           ${ev.location ? `<div class="day-detail-meta">📍 ${escapeHtml(ev.location)}</div>` : ""}
           ${ev.description ? `<div class="day-detail-meta">📝 ${escapeHtml(ev.description)}</div>` : ""}
-        </div>
-      `).join("")}`;
-  }
-  window.selectCalendarDay = function(key) { selectedDateKey = key; renderCalendar(); };
-  window.toggleCalendarStar = function(dateKey) {
-    if (!state.calendarStars || typeof state.calendarStars !== "object") state.calendarStars = {};
-    if (state.calendarStars[dateKey]) { delete state.calendarStars[dateKey]; showToast("🌟 シールを外しました"); }
-    else { state.calendarStars[dateKey] = true; showToast("🌟 シールを貼りました！"); }
-    saveState(); renderCalendar();
+        </div>`).join("");
+    }
   };
+
   document.getElementById("prevMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderCalendar(); syncGoogleCalendar(false); });
   document.getElementById("nextMonthBtn").addEventListener("click", () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderCalendar(); syncGoogleCalendar(false); });
 
@@ -1987,11 +2083,9 @@ html
   window.closeSyncModal = function() { document.getElementById("syncModal").classList.remove("open"); };
   document.getElementById("syncModal").addEventListener("click", e => { if (e.target.id === "syncModal") closeSyncModal(); });
   document.getElementById("saveGcalBtn").addEventListener("click", async () => {
-    const url = document.getElementById("gcalGasUrlInput").value.trim();
-    const key = document.getElementById("gcalGasKeyInput").value.trim();
+    const url = document.getElementById("gcalGasUrlInput").value.trim(), key = document.getElementById("gcalGasKeyInput").value.trim();
     if (!url || !key) { alert("ウェブアプリのURLと合言葉の両方を入力してください。"); return; }
-    state.gcalConfig = { url, key };
-    saveState();
+    state.gcalConfig = { url, key }; saveState();
     const ok = await syncGoogleCalendar(true);
     if (ok) closeSyncModal();
   });
